@@ -1,168 +1,135 @@
-<div class="card">
-  <div class="card-body">
-    <!--Section: Contact v.2-->
-    <section class="mb-4">
-      <!--Section heading-->
-      <h2 class="h1-responsive font-weight-bold text-center my-4">
-        {{ 'contacto.me' | translate }}
-      </h2>
-
-      <div class="row">
-        <!--Grid column-->
-        <div class="col-md-9 mb-md-0 mb-5">
-          <form id="contact-form" name="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()">
-            <!--Grid row-->
-            <div class="row">
-              <!--Grid column-->
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label for="name" class="">
-                    {{ 'contacto.name' | translate }}
-                  </label>
-                  <input
-                    type="text"
-                    formControlName="name"
-                    class="form-control"
-                    [ngClass]="{ 'is-invalid': submitted && f['name'].errors }"
-                  />
-                  <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
-                    <div *ngIf="f['name'].errors['required']">
-                      {{ 'contacto.name.required' | translate }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!--Grid column-->
-
-              <!--Grid column-->
-
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label for="email" class="">
-                    {{ 'contacto.email' | translate }}
-                  </label>
-                  <input
-                    type="text"
-                    formControlName="email"
-                    class="form-control"
-                    [ngClass]="{ 'is-invalid': submitted && f['email'].errors }"
-                  />
-                  <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
-                    <div *ngIf="f['email'].errors['required']">
-                      {{ 'contacto.email.required' | translate }}
-                    </div>
-                    <div *ngIf="f['email'].errors['email']">
-                      {{ 'contacto.email.email' | translate }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <!--Grid column-->
-            </div>
-            <!--Grid row-->
-
-            <!--Grid row-->
-            <div class="row">
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label for="subject" class="">
-                    {{ 'contacto.subject' | translate }}
-                  </label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="subject"
-                    [ngClass]="{ 'is-invalid': submitted && f['subject'].errors }"
-                  />
-                  <div *ngIf="submitted && f['subject'].errors" class="invalid-feedback">
-                    <div *ngIf="f['subject'].errors['required']">
-                      {{ 'contacto.subject.required' | translate }}
-                    </div>
-                    <div *ngIf="f['subject'].errors['minlength']">
-                      {{ 'contacto.subject.minlength' | translate }}
-                    </div>
-                    <div *ngIf="f['subject'].errors['maxlength']">
-                      {{ 'contacto.subject.maxlength' | translate }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!--Grid row-->
-
-            <!--Grid row-->
-            <div class="row">
-              <!--Grid column-->
-              <div class="col-md-12">
-                <div class="form-group">
-                  <label for="message">
-                    {{ 'contacto.message' | translate }}
-                  </label>
-                  <textarea
-                    type="text"
-                    formControlName="message"
-                    [ngClass]="{ 'is-invalid': submitted && f['message'].errors }"
-                    rows="3"
-                    class="form-control md-textarea"
-                  ></textarea>
-                  <div *ngIf="submitted && f['message'].errors" class="invalid-feedback">
-                    <div *ngIf="f['message'].errors['required']">
-                      {{ 'contacto.message.required' | translate }}
-                    </div>
-                    <div *ngIf="f['message'].errors['minlength']">
-                      {{ 'contacto.message.minlength' | translate }}
-                    </div>
-                    <div *ngIf="f['message'].errors['maxlength']">
-                      {{ 'contacto.message.maxlength' | translate }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!--Grid row-->
-
-            <div class="text-center text-md-left">
-              <button class="btn btn-primary" type="submit">
-                <div
-                  class="spinner-border float-right spinner-border-sm"
-                  role="status"
-                  *ngIf="enviando"
-                >
-                  <span class="sr-only">Loading...</span>
-                </div>
-                <span *ngIf="!enviando">
-                  {{ 'contacto.send' | translate }}
-                </span>
-              </button>
-            </div>
-          </form>
-
-          <div class="status"></div>
-        </div>
-        <!--Grid column-->
-
-        <!--Grid column-->
-        <div class="col-md-3 text-center">
-          <ul class="list-unstyled mb-0">
-            <li>
-              <i class="fas fa-map-marker-alt fa-2x"></i>
-              <p>Oaxaca de Juárez, Oax 68120, MX</p>
-            </li>
-            <li>
-              <i class="fas fa-phone mt-4 fa-2x"></i>
-              <p>+ 951 194 21 11</p>
-            </li>
-            <li>
-              <i class="fas fa-envelope mt-4 fa-2x"></i>
-              <p>albon_marvel&#64;hotmail.com</p>
-            </li>
-          </ul>
-        </div>
-        <!--Grid column-->
-      </div>
-    </section>
-    <!-- End Section: Contact v.2 -->
+<section class="contact-block" aria-labelledby="contact-title">
+  <div class="contact-heading">
+    <p class="contact-eyebrow"><span></span>{{ 'landing.contact.eyebrow' | translate }}</p>
+    <h2 id="contact-title">{{ 'contacto.me' | translate }}</h2>
+    <p>{{ 'landing.contact.description' | translate }}</p>
   </div>
-  <!-- end .card-body -->
-</div>
-<!-- end .card -->
+
+  <div class="contact-layout">
+    <aside class="contact-aside">
+      <div class="contact-aside-mark" aria-hidden="true"><i class="fas fa-paper-plane"></i></div>
+      <h3>{{ 'landing.contact.asideTitle' | translate }}</h3>
+      <p>{{ 'landing.contact.asideDescription' | translate }}</p>
+
+      <a class="contact-detail" href="mailto:albon_marvel@hotmail.com">
+        <span class="contact-detail-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+        <span
+          ><small>{{ 'contacto.email' | translate }}</small
+          >albon_marvel&#64;hotmail.com</span
+        >
+      </a>
+      <a class="contact-detail" href="tel:+529511942111">
+        <span class="contact-detail-icon"><i class="fas fa-phone" aria-hidden="true"></i></span>
+        <span
+          ><small>{{ 'landing.contact.phone' | translate }}</small
+          >+52 951 194 21 11</span
+        >
+      </a>
+      <div class="contact-detail">
+        <span class="contact-detail-icon"
+          ><i class="fas fa-location-dot" aria-hidden="true"></i
+        ></span>
+        <span
+          ><small>{{ 'landing.contact.location' | translate }}</small
+          >Oaxaca de Juárez, México</span
+        >
+      </div>
+    </aside>
+
+    <form
+      id="contact-form"
+      name="contact-form"
+      class="contact-form"
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      novalidate
+    >
+      <div class="contact-fields-row">
+        <div class="contact-field">
+          <label for="contact-name">{{ 'contacto.name' | translate }}</label>
+          <input
+            id="contact-name"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            [ngClass]="{ 'is-invalid': submitted && f['name'].errors }"
+          />
+          <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+            <span *ngIf="f['name'].errors['required']">{{
+              'contacto.name.required' | translate
+            }}</span>
+          </div>
+        </div>
+        <div class="contact-field">
+          <label for="contact-email">{{ 'contacto.email' | translate }}</label>
+          <input
+            id="contact-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            [ngClass]="{ 'is-invalid': submitted && f['email'].errors }"
+          />
+          <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+            <span *ngIf="f['email'].errors['required']">{{
+              'contacto.email.required' | translate
+            }}</span>
+            <span *ngIf="f['email'].errors['email']">{{ 'contacto.email.email' | translate }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-field">
+        <label for="contact-subject">{{ 'contacto.subject' | translate }}</label>
+        <input
+          id="contact-subject"
+          type="text"
+          formControlName="subject"
+          [ngClass]="{ 'is-invalid': submitted && f['subject'].errors }"
+        />
+        <div *ngIf="submitted && f['subject'].errors" class="invalid-feedback">
+          <span *ngIf="f['subject'].errors['required']">{{
+            'contacto.subject.required' | translate
+          }}</span>
+          <span *ngIf="f['subject'].errors['minlength']">{{
+            'contacto.subject.minlength' | translate
+          }}</span>
+          <span *ngIf="f['subject'].errors['maxlength']">{{
+            'contacto.subject.maxlength' | translate
+          }}</span>
+        </div>
+      </div>
+
+      <div class="contact-field">
+        <label for="contact-message">{{ 'contacto.message' | translate }}</label>
+        <textarea
+          id="contact-message"
+          formControlName="message"
+          rows="4"
+          [ngClass]="{ 'is-invalid': submitted && f['message'].errors }"
+        ></textarea>
+        <div *ngIf="submitted && f['message'].errors" class="invalid-feedback">
+          <span *ngIf="f['message'].errors['required']">{{
+            'contacto.message.required' | translate
+          }}</span>
+          <span *ngIf="f['message'].errors['minlength']">{{
+            'contacto.message.minlength' | translate
+          }}</span>
+          <span *ngIf="f['message'].errors['maxlength']">{{
+            'contacto.message.maxlength' | translate
+          }}</span>
+        </div>
+      </div>
+
+      <button class="contact-submit" type="submit" [disabled]="enviando">
+        <span
+          *ngIf="enviando"
+          class="contact-spinner"
+          role="status"
+          [attr.aria-label]="'contacto.sending' | translate"
+        ></span>
+        <span>{{ (enviando ? 'contacto.sending' : 'contacto.send') | translate }}</span>
+        <i *ngIf="!enviando" class="fas fa-arrow-right" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+</section>

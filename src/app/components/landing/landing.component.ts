@@ -11,6 +11,7 @@ import { LanguageService } from 'src/app/services/language/language.service';
 import { SocialIconService } from 'src/app/services/social-icon/social-icon.service';
 import { ThemeService } from 'src/app/services/theme/theme.service';
 import { UserService } from 'src/app/services/user/user.service';
+import { FormulariosModule } from 'src/app/modules/formularios/formularios.module';
 
 interface Skill {
   name: string;
@@ -31,7 +32,7 @@ interface SocialLink {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, RouterModule, FontAwesomeModule, TranslateModule],
+  imports: [CommonModule, RouterModule, FontAwesomeModule, TranslateModule, FormulariosModule],
   templateUrl: './landing.component.html',
   styleUrl: './landing.component.css',
 })

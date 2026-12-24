@@ -36,6 +36,7 @@
   "contacto.subject": "Asunto",
   "contacto.message": "Mensaje",
   "contacto.send":"Enviar",
+  "contacto.sending":"Enviando…",
   "contacto.me" : "Contáctame",
   "contacto.subject.required":"El asunto es requerido",
   "contacto.subject.minlength":"El asunto deberia tener al menos 6 caracteres",
@@ -77,6 +78,14 @@
       "pointTwoText": "Exploro herramientas y buenas prácticas para seguir creciendo y aportar soluciones actuales.",
       "pointThreeTitle": "Trabajo colaborativo",
       "pointThreeText": "Valoro la comunicación, la colaboración y la atención al detalle durante cada etapa del desarrollo."
+    },
+    "contact": {
+      "eyebrow": "Hablemos",
+      "description": "¿Tienes una idea, un proyecto o una oportunidad? Cuéntame y conversemos.",
+      "asideTitle": "Conectemos",
+      "asideDescription": "Estoy abierto a conversar sobre proyectos, colaboración y nuevas oportunidades.",
+      "phone": "Teléfono",
+      "location": "Ubicación"
     },
     "languageToggle": "Cambiar idioma",
     "themeToggle": "Cambiar tema",

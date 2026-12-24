@@ -749,6 +749,10 @@
 .about-section {
   background: var(--landing-bg);
 }
+
+.contact-section {
+  background: color-mix(in srgb, var(--landing-card) 45%, var(--landing-bg));
+}
 .about-layout {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;

@@ -18,25 +18,24 @@ describe('ContactoComponent', () => {
   const contactoServiceMock = jasmine.createSpyObj('ContactoService', ['enviarFormulario']);
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [ContactoComponent],
-    imports: [
+      declarations: [ContactoComponent],
+      imports: [
         // Módulos de formularios (lo necesitas para los FormBuilders, etc.)
         FormsModule,
         ReactiveFormsModule,
         TranslateModule.forRoot(),
         // Toastr: Para que funcione sin error "No provider for ToastConfig!"
         BrowserAnimationsModule,
-        ToastrModule.forRoot()],
-    providers: [
+        ToastrModule.forRoot(),
+      ],
+      providers: [
         { provide: ToastrService, useValue: toastrMock },
         { provide: ContactoService, useValue: contactoServiceMock },
         provideHttpClient(withInterceptorsFromDi()),
-        provideHttpClientTesting()
-    ]
-}).compileComponents();
+        provideHttpClientTesting(),
+      ],
+    }).compileComponents();
   });
-
-
 
   beforeEach(() => {
     fixture = TestBed.createComponent(ContactoComponent);
@@ -58,7 +57,6 @@ describe('ContactoComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
-
 
   it('should have a form with 4 controls', () => {
     expect(component.form.contains('name')).toBeTruthy();
@@ -92,7 +90,6 @@ describe('ContactoComponent', () => {
   });
 
   it('should call enviarFormulario and set submitted to true when form is valid', fakeAsync(() => {
-
     contactoServiceMock.enviarFormulario.and.returnValue(Promise.resolve());
     component.form.setValue({
       name: 'Nombre',
@@ -103,23 +100,38 @@ describe('ContactoComponent', () => {
     component.onSubmit();
     expect(contactoServiceMock.enviarFormulario).toHaveBeenCalled();
     tick();
-    expect(toastrMock.success).toHaveBeenCalledWith('Mensaje enviado correctamente', 'Aviso');
-    flush()
+    expect(toastrMock.success).toHaveBeenCalledWith(
+      'Mensaje registrado correctamente en Firebase',
+      'Aviso',
+    );
+    const savedMessage = contactoServiceMock.enviarFormulario.calls.mostRecent().args[0];
+    expect(savedMessage).toEqual(
+      jasmine.objectContaining({
+        name: 'Nombre',
+        email: 'email@test.com',
+        subject: 'Un Asunto',
+        message: 'Mensaje para todos',
+      }),
+    );
+    expect(Number.isNaN(Date.parse(savedMessage.fecha))).toBeFalse();
+    expect(component.form.pristine).toBeTrue();
+    flush();
   }));
-
 
   it('should not call enviarFormulario if form is invalid', () => {
     component.form.setValue({
       name: '',
       email: 'correo@invalido',
       subject: '',
-      message: ''
+      message: '',
     });
 
     expect(component.form.valid).toBeFalse();
     component.onSubmit();
 
     expect(contactoServiceMock.enviarFormulario).not.toHaveBeenCalled();
+    expect(component.submitted).toBeTrue();
+    expect(component.form.get('name')?.touched).toBeTrue();
     expect(toastrMock.error).toHaveBeenCalledWith('Formulario invalido', 'Error');
   });
 
@@ -129,7 +141,7 @@ describe('ContactoComponent', () => {
       name: null,
       email: null,
       subject: null,
-      message: null
+      message: null,
     });
   });
 
@@ -160,13 +172,16 @@ describe('ContactoComponent', () => {
       name: 'Nombre',
       email: 'email@test.com',
       subject: 'Asunto',
-      message: 'Mensaje válido'
+      message: 'Mensaje válido',
     });
 
     component.onSubmit();
     tick();
 
-    expect(toastrMock.error).toHaveBeenCalledWith('No fue posible enviar su mensaje', 'Importante');
+    expect(toastrMock.error).toHaveBeenCalledWith(
+      'No fue posible guardar su mensaje en Firebase',
+      'Importante',
+    );
     expect(component.enviando).toBeFalse();
     flush();
   }));
@@ -176,7 +191,7 @@ describe('ContactoComponent', () => {
       name: 'Nombre',
       email: 'email@test.com',
       subject: 'Asunto',
-      message: 'Mensaje válido'
+      message: 'Mensaje válido',
     });
 
     component.submitted = true;
@@ -186,7 +201,7 @@ describe('ContactoComponent', () => {
       name: null,
       email: null,
       subject: null,
-      message: null
+      message: null,
     });
     expect(component.submitted).toBeFalse();
   });
@@ -198,7 +213,7 @@ describe('ContactoComponent', () => {
       name: 'Nombre',
       email: 'email@test.com',
       subject: 'Asunto',
-      message: 'Mensaje válido'
+      message: 'Mensaje válido',
     });
 
     component.onSubmit();
@@ -208,7 +223,4 @@ describe('ContactoComponent', () => {
     expect(component.enviando).toBeFalse();
     flush();
   }));
-
-
-
 });

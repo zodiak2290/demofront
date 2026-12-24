@@ -13,6 +13,9 @@
         <button type="button" class="nav-link" (click)="scrollTo('about')">
           {{ 'landing.about.nav' | translate }}
         </button>
+        <button type="button" class="nav-link" (click)="scrollTo('contact')">
+          {{ 'menu.contacto' | translate }}
+        </button>
       </nav>
 
       <div class="nav-actions">
@@ -217,6 +220,12 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section id="contact" class="content-section contact-section">
+      <div class="landing-container">
+        <app-contacto></app-contacto>
       </div>
     </section>
 
