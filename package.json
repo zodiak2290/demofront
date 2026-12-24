@@ -63,7 +63,7 @@
     "eslint": "^9.23.0",
     "husky": "^9.1.7",
     "jasmine-spec-reporter": "~5.0.0",
-    "jscpd": "^4.0.5",
+    "jscpd": "4.1.0",
     "karma": "^6.3.10",
     "karma-chrome-launcher": "~3.1.0",
     "karma-coverage": "^2.2.1",
