@@ -1,0 +1,23 @@
+.landing-route {
+  display: block;
+  min-height: 100vh;
+}
+
+.landing-route .sidebar,
+.landing-route app-top-bar,
+.landing-route .sticky-footer,
+.landing-route #fb-root,
+.landing-route .fb-customerchat {
+  display: none !important;
+}
+
+.landing-route #content-wrapper,
+.landing-route #content {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.landing-route #content > .container-fluid {
+  margin: 0 !important;
+  padding: 0;
+}
