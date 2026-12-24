@@ -20,7 +20,7 @@ La estructura concreta de los documentos y los nombres de sus campos deben verif
    - Añadir a cada documento de experiencia únicamente el campo opcional `logoUrl` cuando se actualice el documento para este propósito; no cambiar otros campos, colecciones ni reglas de seguridad.
    - Buscar los logos oficiales en el sitio oficial de la empresa o Wikimedia Commons. Descargar los recursos confiables como PNG o SVG transparente en `src/assets/logos/`, conservar sus colores y proporciones originales y documentar para cada archivo la empresa, URL de origen y licencia/atribución requerida, si aplica.
    - Mostrar los logos pequeños, en escala de grises y con opacidad reducida junto al nombre de la empresa, solo como identificación. No estirar ni deformar la imagen.
-   - Para el empleo actual en NEORIS / Santander no mostrar logo; mostrar solo el nombre de la empresa.
+   - Mostrar el logo oficial de Santander asociado al empleo en NEORIS / Santander. Si la descripción del documento identifica a CEMEX como cliente (como en el registro de NEORIS), mostrar también su logo oficial junto al de Santander; cuando haya logo visible no repetir el nombre como texto.
    - Si no se encuentra una fuente confiable para un empleador, mostrar sus iniciales en un círculo con color del tema y dejar constancia de que se usó el fallback.
    - Incluir en el resumen del PR una lista de cada empresa, el logo o fallback aplicado y su fuente verificable.
 6. Mantener el estilo visual de la landing (tarjetas, tipografía y colores); no trasladar el estilo del panel admin. La sección debe adaptarse a móvil sin desbordamiento ni pérdida de contenido.
@@ -43,7 +43,7 @@ La estructura concreta de los documentos y los nombres de sus campos deben verif
 - [ ] El menú principal de la landing muestra «Experiencia» y su acción desplaza al ancla de la nueva sección sin navegar fuera de la landing.
 - [ ] Solo se añadieron los `logoUrl` opcionales autorizados; no se crearon colecciones ni se modificaron reglas ni otros campos de Firestore.
 - [ ] Los logos mostrados proceden de fuentes oficiales o Wikimedia Commons, están guardados en `src/assets/logos/`, conservan proporción y color originales como archivos, y se renderizan pequeños en escala de grises y con opacidad reducida.
-- [ ] NEORIS / Santander se muestra sin logo. Cada empresa sin fuente confiable se muestra con iniciales en un círculo de color temático.
+- [ ] El registro de NEORIS muestra los logos oficiales de Santander y CEMEX cuando sus datos de Firestore identifican esa relación; si hay logo visible, no se repite el nombre de la empresa como texto. Cada empresa sin fuente confiable se muestra con iniciales en un círculo de color temático.
 - [ ] La descripción del PR lista por empresa el logo/fallback y su URL de origen; si no hubo cambios de Firestore autorizados o no se pudo verificar una fuente, lo indica explícitamente.
 - [ ] La sección respeta la tipografía, colores y tarjetas de la landing y funciona en anchos móviles sin desbordamiento horizontal.
 - [ ] Se ve un estado de carga durante la lectura; con colección vacía se muestra un estado vacío y el resto de la landing no falla.

@@ -13,6 +13,9 @@
         <button type="button" class="nav-link" (click)="scrollTo('about')">
           {{ 'landing.about.nav' | translate }}
         </button>
+        <button type="button" class="nav-link" (click)="scrollTo('experience')">
+          {{ 'landing.experience.nav' | translate }}
+        </button>
         <button type="button" class="nav-link" (click)="scrollTo('contact')">
           {{ 'menu.contacto' | translate }}
         </button>
@@ -187,6 +190,102 @@
             </div>
           </ng-template>
         </ng-container>
+      </div>
+    </section>
+
+    <section id="experience" class="content-section experience-section">
+      <div class="landing-container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-accent">{{ 'landing.experience.eyebrow' | translate }}</p>
+          <h2>{{ 'landing.experience.title' | translate }}</h2>
+          <p>{{ 'landing.experience.description' | translate }}</p>
+        </div>
+
+        <div class="experience-loading" *ngIf="loadingExperiences()" role="status">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span>{{ 'landing.experience.loading' | translate }}</span>
+        </div>
+
+        <ng-container *ngIf="!loadingExperiences()">
+          <div class="experience-grid" *ngIf="latestExperiences().length; else noExperiences">
+            <article class="experience-card" *ngFor="let experience of latestExperiences()">
+              <div class="experience-card-topline">
+                <div
+                  class="experience-company"
+                  [class.experience-company-centered]="!shouldShowCompanyName(experience)"
+                >
+                  <ng-container *ngFor="let logo of experienceLogos(experience)">
+                    <img
+                      *ngIf="shouldShowCompanyLogo(experience, logo)"
+                      class="experience-company-logo"
+                      [src]="logo.src"
+                      [alt]="logo.alt"
+                      loading="lazy"
+                      (error)="companyLogoFailed(experience, logo)"
+                    />
+                  </ng-container>
+                  <span
+                    *ngIf="shouldShowCompanyMonogram(experience)"
+                    class="company-monogram"
+                    aria-hidden="true"
+                  >
+                    {{ companyInitials(experience.nombre) }}
+                  </span>
+                  <span class="experience-company-name" *ngIf="shouldShowCompanyName(experience)">
+                    {{ experience.nombre }}
+                  </span>
+                </div>
+                <span class="experience-current" *ngIf="experienceIsCurrent(experience)">
+                  {{ 'landing.experience.current' | translate }}
+                </span>
+              </div>
+
+              <h3 class="experience-position">
+                {{
+                  experience.puesto ||
+                    experience.cargo ||
+                    ('landing.experience.positionUnavailable' | translate)
+                }}
+              </h3>
+              <p class="experience-dates">
+                {{ experienceDate(experience.fechaInicial) || '—' }}
+                <span aria-hidden="true">—</span>
+                {{
+                  experienceIsCurrent(experience)
+                    ? ('landing.experience.current' | translate)
+                    : experienceDate(experience.fechaFin) || '—'
+                }}
+              </p>
+
+              <ul class="experience-highlights" *ngIf="experienceHighlights(experience).length">
+                <li *ngFor="let highlight of experienceHighlights(experience)">{{ highlight }}</li>
+              </ul>
+              <p class="experience-no-details" *ngIf="!experienceHighlights(experience).length">
+                {{ 'landing.experience.detailsUnavailable' | translate }}
+              </p>
+
+              <div class="experience-technologies" *ngIf="experience.tecnologias?.length">
+                <span class="experience-chip" *ngFor="let technology of experience.tecnologias">
+                  {{ technology }}
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <ng-template #noExperiences>
+            <div class="empty-state">
+              <span class="empty-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+              <p>{{ 'landing.experience.empty' | translate }}</p>
+            </div>
+          </ng-template>
+        </ng-container>
+
+        <div class="experience-actions">
+          <a class="button button-primary" routerLink="/experience">
+            {{ 'landing.experience.fullTrajectory' | translate }}
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </section>
 

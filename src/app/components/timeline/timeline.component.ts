@@ -1,57 +1,78 @@
-import { Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
-import { EmpresaService } from '../../services/empresa/empresa.service';
+import { Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { Subscription } from 'rxjs';
+import {
+  Experience,
+  ExperienceDate,
+  ExperienceService,
+  experienceDateToDate,
+  sortExperiencesNewestFirst,
+} from '../../services/experience/experience.service';
 
 @Component({
   selector: 'app-timeline',
   templateUrl: './timeline.component.html',
-  styleUrls: ['./timeline.component.css']
+  styleUrls: ['./timeline.component.css'],
 })
-export class TimelineComponent implements OnInit {
+export class TimelineComponent implements OnInit, OnDestroy {
   @ViewChildren('timelineEl') timelineEls!: QueryList<ElementRef>;
   visibleItems: boolean[] = [];
+  public empresas: Experience[] = [];
+  private readonly subscription = new Subscription();
+  private observer?: IntersectionObserver;
 
-  public empresas: Array<any> = [];
-  constructor(
-    private empresaService: EmpresaService
-  ) {}
+  constructor(private experienceService: ExperienceService) {}
 
   ngOnInit(): void {
-    this.getEmpresas();
+    this.subscription.add(
+      this.experienceService.getExperiences().subscribe({
+        next: (experiences) => {
+          this.empresas = sortExperiencesNewestFirst(experiences);
+          this.visibleItems = new Array(this.empresas.length).fill(false);
+          setTimeout(() => this.setupIntersectionObserver(), 0);
+        },
+        error: (error: unknown) => {
+          console.error('No se pudo cargar la experiencia profesional:', error);
+          this.empresas = [];
+        },
+      }),
+    );
   }
 
-  async getEmpresas(){
-    let querySnapshot = await this.empresaService.getEmpresasAsync();
-    querySnapshot.forEach((doc) => {
-      let data = doc.data();
-      this.empresas.push(data);
-      this.visibleItems = new Array(this.empresas.length).fill(false);
-      this.empresas = this.empresas.sort(function (a, b) {
-          if (a.id > b.id) {
-            return -1;
-          }
-          if (a.id < b.id) {
-            return 1;
-          }
-          // a must be equal to b
-          return 0;
-        });
-      //this.empresas =  data;
-      setTimeout(() => this.setupIntersectionObserver(), 0);
-    });
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+    this.observer?.disconnect();
+  }
+
+  formatDate(value: ExperienceDate): string {
+    const date = experienceDateToDate(value);
+    if (!date) return '';
+
+    return new Intl.DateTimeFormat('es', { month: 'short', year: 'numeric' }).format(date);
+  }
+
+  isCurrent(experience: Experience): boolean {
+    const endDate = experienceDateToDate(experience.fechaFin);
+    return !endDate || endDate.getTime() > Date.now();
   }
 
   setupIntersectionObserver() {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        const index = this.timelineEls.toArray().findIndex(
-          el => el.nativeElement === entry.target
-        );
-        if (index !== -1) {
-          this.visibleItems[index] = entry.isIntersecting;
-        }
-      });
-    }, { threshold: 0.1 });
+    if (typeof IntersectionObserver === 'undefined' || !this.timelineEls) return;
 
-    this.timelineEls.forEach(el => observer.observe(el.nativeElement));
+    this.observer?.disconnect();
+    this.observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const index = this.timelineEls
+            .toArray()
+            .findIndex((el) => el.nativeElement === entry.target);
+          if (index !== -1) {
+            this.visibleItems[index] = entry.isIntersecting;
+          }
+        });
+      },
+      { threshold: 0.1 },
+    );
+
+    this.timelineEls.forEach((el) => this.observer?.observe(el.nativeElement));
   }
 }
