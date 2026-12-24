@@ -79,6 +79,18 @@
       "pointThreeTitle": "Trabajo colaborativo",
       "pointThreeText": "Valoro la comunicación, la colaboración y la atención al detalle durante cada etapa del desarrollo."
     },
+    "experience": {
+      "nav": "Experiencia",
+      "eyebrow": "Mi recorrido",
+      "title": "Experiencia profesional",
+      "description": "Una selección de los puestos y proyectos que han formado mi trayectoria profesional.",
+      "loading": "Cargando experiencia…",
+      "empty": "Aún no hay experiencia disponible para mostrar.",
+      "current": "Actual",
+      "fullTrajectory": "Ver trayectoria completa",
+      "positionUnavailable": "Puesto no especificado",
+      "detailsUnavailable": "La descripción detallada de este puesto no está disponible."
+    },
     "contact": {
       "eyebrow": "Hablemos",
       "description": "¿Tienes una idea, un proyecto o una oportunidad? Cuéntame y conversemos.",
