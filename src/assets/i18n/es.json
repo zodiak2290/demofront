@@ -55,6 +55,54 @@
   "settings.theme.light": "Modo claro",
   "menu.coverage": "Reporte de Cobertura",
 
+  "landing": {
+    "brand": "Ir al inicio",
+    "navigation": "Navegación principal",
+    "skills": {
+      "nav": "Habilidades",
+      "eyebrow": "Lo que hago",
+      "title": "Habilidades y tecnologías",
+      "description": "Una selección de conocimientos y herramientas. Los niveles se muestran según la información disponible en el perfil.",
+      "loading": "Cargando habilidades…",
+      "empty": "Aún no hay habilidades disponibles para mostrar."
+    },
+    "about": {
+      "nav": "Acerca de",
+      "eyebrow": "Un poco sobre mí",
+      "title": "Ideas que se convierten en experiencias digitales",
+      "description": "Este espacio reúne mi perfil profesional, mi trayectoria y las tecnologías con las que trabajo.",
+      "pointOneTitle": "Enfoque en las personas",
+      "pointOneText": "Diseño experiencias claras y accesibles, pensando en las necesidades de quienes las utilizan.",
+      "pointTwoTitle": "Aprendizaje continuo",
+      "pointTwoText": "Exploro herramientas y buenas prácticas para seguir creciendo y aportar soluciones actuales.",
+      "pointThreeTitle": "Trabajo colaborativo",
+      "pointThreeText": "Valoro la comunicación, la colaboración y la atención al detalle durante cada etapa del desarrollo."
+    },
+    "languageToggle": "Cambiar idioma",
+    "themeToggle": "Cambiar tema",
+    "enter": "Ver portafolio",
+    "eyebrow": "Portafolio personal",
+    "hello": "Hola, soy",
+    "professionalTitle": "Senior Software Engineer",
+    "professionalFocus": "Backend & AI Architecture · Spring Boot · Angular · Enterprise Applications · Generative AI · AI Solutions · AI Agents",
+    "description": "Desarrollo experiencias digitales con atención al detalle, tecnología y una perspectiva centrada en las personas.",
+    "enterPortfolio": "Explorar portafolio",
+    "exploreSkills": "Conoce mis habilidades",
+    "opensNewTab": "(se abre en una pestaña nueva)",
+    "profileCard": "Resumen del perfil",
+    "cardLabel": "PERFIL / 01",
+    "cardGreeting": "Encantado de conocerte, soy",
+    "roleFallback": "Desarrollador de software",
+    "cardFocus": "Desarrollo de experiencias web",
+    "cardStack": "Aplicaciones y tecnologías web",
+    "closing": {
+      "eyebrow": "¿Quieres saber más?",
+      "title": "Explora mi trayectoria",
+      "description": "Visita el portafolio para conocer más sobre mi perfil, experiencia y proyectos."
+    },
+    "footer": "Hecho con dedicación."
+  },
+
   "form": {
     "text": "Texto",
     "textarea": "Área de texto",

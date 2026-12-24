@@ -1,7 +1,6 @@
 import { Component, OnInit, DoCheck, ViewChild, Renderer2, ElementRef } from '@angular/core';
 import { UserService } from './services/user/user.service';
-import {  ActivatedRoute, NavigationEnd,Router } from '@angular/router';
-import * as moment from 'moment';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { environment } from 'src/environments/environment';
 import { LanguageService } from './services/language/language.service';
 import { ThemeService } from './services/theme/theme.service';
@@ -17,53 +16,67 @@ declare global {
   styleUrls: ['./app.component.css'],
   animations: [
     trigger('toggleSidebar', [
-      state('open', style({
-        width: '250px',
-        opacity: 1
-      })),
-      state('closed', style({
-        width: '0px',
-        opacity: 0
-      })),
-      transition('open <=> closed', [
-        animate('300ms ease-in-out')
-      ])
-    ])
-  ]
+      state(
+        'open',
+        style({
+          width: '250px',
+          opacity: 1,
+        }),
+      ),
+      state(
+        'closed',
+        style({
+          width: '0px',
+          opacity: 0,
+        }),
+      ),
+      transition('open <=> closed', [animate('300ms ease-in-out')]),
+    ]),
+  ],
 })
 export class AppComponent implements OnInit {
-  public title:string;
+  public title: string;
   public year = 0;
+  public isLandingPage = false;
 
   constructor(
-    private _userService:UserService,
+    private _userService: UserService,
     private _router: Router,
     private languageService: LanguageService,
     private themeService: ThemeService,
-    private renderer: Renderer2, private el: ElementRef
-  ){
-    if( environment.production ){
-      this._router.events.subscribe(event => {
-        if (event instanceof NavigationEnd) {
+    private renderer: Renderer2,
+    private el: ElementRef,
+  ) {
+    this.isLandingPage = this.isRootUrl(this._router.url);
+    this._router.events.subscribe((event) => {
+      if (event instanceof NavigationEnd) {
+        this.isLandingPage = this.isRootUrl(event.urlAfterRedirects);
+        if (environment.production) {
           window.gtag('config', environment.firebase.measurementId, {
-            page_path: event.urlAfterRedirects
+            page_path: event.urlAfterRedirects,
           });
         }
-      });
-    }
-      this.title = 'Demo';
+      }
+    });
+    this.title = 'Demo';
   }
 
-  initLanguage(){
+  private isRootUrl(url: string): boolean {
+    return url.split(/[?#]/)[0] === '/' || url.split(/[?#]/)[0] === '';
+  }
+
+  initLanguage() {
     this.languageService.init();
   }
 
-  initTheme(){
+  initTheme() {
     this.themeService.init();
   }
 
-  initToggleSidebar(){
-    const sidebarToggles = this.el.nativeElement.querySelectorAll('#sidebarToggle, #sidebarToggleTop');
+  initToggleSidebar() {
+    const sidebarToggles = this.el.nativeElement.querySelectorAll(
+      '#sidebarToggle, #sidebarToggleTop',
+    );
     const sidebar = this.el.nativeElement.querySelector('.sidebar');
 
     sidebarToggles.forEach((btn: HTMLElement) => {
@@ -82,10 +95,9 @@ export class AppComponent implements OnInit {
         }
       });
     });
+  }
 
-   }
-
-   loadGoogleAnalytics(measurementId: string) {
+  loadGoogleAnalytics(measurementId: string) {
     const script = document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
@@ -101,12 +113,9 @@ export class AppComponent implements OnInit {
     };
   }
 
-
   async loadInfoUser() {
     this._userService.getFirstInfoUser();
   }
-
-
 
   ngOnInit() {
     this.initLanguage();
@@ -114,10 +123,6 @@ export class AppComponent implements OnInit {
     this.initToggleSidebar();
     this.loadGoogleAnalytics(environment.firebase.measurementId);
     this.loadInfoUser();
-    this.year = moment().year();
+    this.year = new Date().getFullYear();
   }
-
-
-
-
 }

@@ -1,6 +1,5 @@
-    <!-- Page Wrapper -->
-<div id="wrapper">
-
+<!-- Page Wrapper -->
+<div id="wrapper" [class.landing-route]="isLandingPage">
   <!-- Sidebar -->
   <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
     <app-sidebar></app-sidebar>
@@ -17,15 +16,12 @@
     <div id="content">
       <app-top-bar></app-top-bar>
       <!-- Begin Page Content -->
-      <div class="container-fluid" style="margin-top:5%;">
+      <div class="container-fluid" style="margin-top: 5%">
         <router-outlet></router-outlet>
       </div>
 
       <div id="fb-root"></div>
-      <div class="fb-customerchat"
-           attribution=setup_tool
-           page_id="107660431075947">
-      </div>
+      <div class="fb-customerchat" attribution="setup_tool" page_id="107660431075947"></div>
       <!-- /.container-fluid -->
     </div>
     <!-- End of Main Content -->
@@ -33,13 +29,12 @@
     <footer class="sticky-footer bg-white">
       <div class="container my-auto">
         <div class="copyright text-center my-auto">
-          <span>Copyright &copy; Your Website {{year}}</span>
+          <span>Copyright &copy; Your Website {{ year }}</span>
         </div>
       </div>
     </footer>
     <!-- End of Footer -->
   </div>
   <!-- End of Content Wrapper -->
-
 </div>
-  <!-- End of Page Wrapper -->
+<!-- End of Page Wrapper -->

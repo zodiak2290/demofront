@@ -59,6 +59,54 @@
   "settings.theme.light": "Light Mode",
   "menu.coverage": "Coverage Report",
 
+  "landing": {
+    "brand": "Go to home",
+    "navigation": "Main navigation",
+    "skills": {
+      "nav": "Skills",
+      "eyebrow": "What I do",
+      "title": "Skills and technologies",
+      "description": "A selection of skills and tools. Levels are shown according to the information available in the profile.",
+      "loading": "Loading skills…",
+      "empty": "There are no skills available to display yet."
+    },
+    "about": {
+      "nav": "About",
+      "eyebrow": "A little about me",
+      "title": "Ideas transformed into digital experiences",
+      "description": "This space brings together my professional profile, experience, and the technologies I work with.",
+      "pointOneTitle": "People-first approach",
+      "pointOneText": "I build clear, accessible experiences with the needs of the people using them in mind.",
+      "pointTwoTitle": "Continuous learning",
+      "pointTwoText": "I explore tools and best practices to keep growing and deliver up-to-date solutions.",
+      "pointThreeTitle": "Collaborative work",
+      "pointThreeText": "I value communication, collaboration, and attention to detail throughout every stage of development."
+    },
+    "languageToggle": "Change language",
+    "themeToggle": "Change theme",
+    "enter": "View portfolio",
+    "eyebrow": "Personal portfolio",
+    "hello": "Hello, I'm",
+    "professionalTitle": "Senior Software Engineer",
+    "professionalFocus": "Backend & AI Architecture · Spring Boot · Angular · Enterprise Applications · Generative AI · AI Solutions · AI Agents",
+    "description": "I build digital experiences with attention to detail, thoughtful technology, and a people-first perspective.",
+    "enterPortfolio": "Explore portfolio",
+    "exploreSkills": "Discover my skills",
+    "opensNewTab": "(opens in a new tab)",
+    "profileCard": "Profile summary",
+    "cardLabel": "PROFILE / 01",
+    "cardGreeting": "Nice to meet you, I'm",
+    "roleFallback": "Software Developer",
+    "cardFocus": "Web experience development",
+    "cardStack": "Web applications and technologies",
+    "closing": {
+      "eyebrow": "Want to know more?",
+      "title": "Explore my experience",
+      "description": "Visit the portfolio to learn more about my profile, experience, and projects."
+    },
+    "footer": "Made with care."
+  },
+
   "form": {
     "text": "Text",
     "textarea": "Textarea",
