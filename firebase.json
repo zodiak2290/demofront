@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "angulardemo-68c02",
     "public": "dist/demoFront",
     "ignore": [
       "firebase.json",

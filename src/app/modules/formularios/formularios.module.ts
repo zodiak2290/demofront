@@ -3,29 +3,16 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ContactoComponent } from '../../components/contacto/contacto.component';
-import { HttpClient } from '@angular/common/http';
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-
-// AoT requires an exported function for factories
-export function HttpLoaderFactory(http: HttpClient) {
-  return new TranslateHttpLoader(http);
-}
+import { TranslateModule } from '@ngx-translate/core';
 @NgModule({
   declarations: [ContactoComponent],
   imports: [
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient],
-      }
-    }),
+    TranslateModule,
     //NgxLoadingModule.forRoot({})
   ],
-  exports:[CommonModule,ContactoComponent,FormsModule]
+  exports: [CommonModule, ContactoComponent, FormsModule],
 })
-export class FormulariosModule { }
+export class FormulariosModule {}

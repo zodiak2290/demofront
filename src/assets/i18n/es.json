@@ -36,6 +36,7 @@
   "contacto.subject": "Asunto",
   "contacto.message": "Mensaje",
   "contacto.send":"Enviar",
+  "contacto.sending":"Enviando…",
   "contacto.me" : "Contáctame",
   "contacto.subject.required":"El asunto es requerido",
   "contacto.subject.minlength":"El asunto deberia tener al menos 6 caracteres",
@@ -77,6 +78,26 @@
       "pointTwoText": "Exploro herramientas y buenas prácticas para seguir creciendo y aportar soluciones actuales.",
       "pointThreeTitle": "Trabajo colaborativo",
       "pointThreeText": "Valoro la comunicación, la colaboración y la atención al detalle durante cada etapa del desarrollo."
+    },
+    "experience": {
+      "nav": "Experiencia",
+      "eyebrow": "Mi recorrido",
+      "title": "Experiencia profesional",
+      "description": "Una selección de los puestos y proyectos que han formado mi trayectoria profesional.",
+      "loading": "Cargando experiencia…",
+      "empty": "Aún no hay experiencia disponible para mostrar.",
+      "current": "Actual",
+      "fullTrajectory": "Ver trayectoria completa",
+      "positionUnavailable": "Puesto no especificado",
+      "detailsUnavailable": "La descripción detallada de este puesto no está disponible."
+    },
+    "contact": {
+      "eyebrow": "Hablemos",
+      "description": "¿Tienes una idea, un proyecto o una oportunidad? Cuéntame y conversemos.",
+      "asideTitle": "Conectemos",
+      "asideDescription": "Estoy abierto a conversar sobre proyectos, colaboración y nuevas oportunidades.",
+      "phone": "Teléfono",
+      "location": "Ubicación"
     },
     "languageToggle": "Cambiar idioma",
     "themeToggle": "Cambiar tema",

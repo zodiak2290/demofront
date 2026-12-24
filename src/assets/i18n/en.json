@@ -38,6 +38,7 @@
   "contacto.subject": "Subject",
   "contacto.message": "Message",
   "contacto.send":"Send",
+  "contacto.sending":"Sending…",
   "contacto.me" : "Contact me",
   "contacto.subject.required":"Subject is required",
   "contacto.subject.minlength":"Subject must be at least 6 characters",
@@ -81,6 +82,26 @@
       "pointTwoText": "I explore tools and best practices to keep growing and deliver up-to-date solutions.",
       "pointThreeTitle": "Collaborative work",
       "pointThreeText": "I value communication, collaboration, and attention to detail throughout every stage of development."
+    },
+    "experience": {
+      "nav": "Experience",
+      "eyebrow": "My journey",
+      "title": "Professional experience",
+      "description": "A selection of the roles and projects that have shaped my professional journey.",
+      "loading": "Loading experience…",
+      "empty": "There is no experience available to display yet.",
+      "current": "Current",
+      "fullTrajectory": "View full experience",
+      "positionUnavailable": "Position not provided",
+      "detailsUnavailable": "A detailed description for this role is not available."
+    },
+    "contact": {
+      "eyebrow": "Let's talk",
+      "description": "Have an idea, a project, or an opportunity? Send me a message and let's talk.",
+      "asideTitle": "Let's connect",
+      "asideDescription": "I'm open to discussing projects, collaboration, and new opportunities.",
+      "phone": "Phone",
+      "location": "Location"
     },
     "languageToggle": "Change language",
     "themeToggle": "Change theme",

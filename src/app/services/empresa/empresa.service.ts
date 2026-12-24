@@ -1,27 +1,22 @@
 import { Injectable } from '@angular/core';
-
-
-import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
-import { environment } from "../../../environments/environment";
-import { collection, getDocs, orderBy } from "firebase/firestore";
+import { getApp, getApps, initializeApp } from 'firebase/app';
+import { collection, Firestore, getDocs, getFirestore } from 'firebase/firestore';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class EmpresaService {
-  public db;
-  constructor() { 
-    const firebaseApp = initializeApp(environment.firebase/*, 'CVWEB'*/);
-    this.db = getFirestore();
+  public readonly db: Firestore;
+
+  constructor() {
+    const firebaseApp = getApps().some((app) => app.name === '[DEFAULT]')
+      ? getApp()
+      : initializeApp(environment.firebase);
+    this.db = getFirestore(firebaseApp);
   }
 
-  async getEmpresasAsync(){
-    return await getDocs(collection(this.db, "Empresas"));
+  async getHabilidades() {
+    return getDocs(collection(this.db, 'habilidades'));
   }
-
-  async getHabilidades(){
-    return await getDocs(collection(this.db, "habilidades"));  
-  }
-
 }

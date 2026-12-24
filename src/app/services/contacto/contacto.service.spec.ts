@@ -1,14 +1,15 @@
 import { TestBed } from '@angular/core/testing';
-
-import { ContactoService } from './contacto.service';
-import * as uuid from 'uuid';
-import { environment } from 'src/environments/environment';
+import { CONTACT_MESSAGE_WRITER, ContactMessage, ContactoService } from './contacto.service';
 
 describe('ContactoService', () => {
   let service: ContactoService;
+  let writeMessage: jasmine.Spy;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    writeMessage = jasmine.createSpy('writeMessage').and.resolveTo();
+    TestBed.configureTestingModule({
+      providers: [{ provide: CONTACT_MESSAGE_WRITER, useValue: writeMessage }],
+    });
     service = TestBed.inject(ContactoService);
   });
 
@@ -17,23 +18,32 @@ describe('ContactoService', () => {
   });
 
   it('should send form data to the database', async () => {
-    const mockData = { name: 'John Doe', email: 'john.doe@example.com' };
-    const spySet = spyOn(service, 'enviarFormulario').and.resolveTo();
+    const mockData: ContactMessage = {
+      name: 'John Doe',
+      email: 'john.doe@example.com',
+      subject: 'Project inquiry',
+      message: 'I would like to discuss a project.',
+      fecha: '2026-12-24T00:00:00.000Z',
+    };
     await service.enviarFormulario(mockData);
-    expect(spySet).toHaveBeenCalled();
+    expect(writeMessage).toHaveBeenCalledOnceWith(jasmine.any(Object), mockData);
+    expect(writeMessage.calls.mostRecent().args[0].toString()).toContain('/correos/');
   });
-
 
   it('should call enviarFormulario for each form submission', async () => {
-    const mockData1 = { name: 'Alice', email: 'alice@example.com' };
-    const mockData2 = { name: 'Bob', email: 'bob@example.com' };
+    const mockData = (name: string, email: string): ContactMessage => ({
+      name,
+      email,
+      subject: 'Project inquiry',
+      message: 'I would like to discuss a project.',
+      fecha: '2026-12-24T00:00:00.000Z',
+    });
+    await service.enviarFormulario(mockData('Alice', 'alice@example.com'));
+    await service.enviarFormulario(mockData('Bob', 'bob@example.com'));
 
-    const spyGenerateId = spyOn<any>(service, 'enviarFormulario').and.resolveTo();
-
-    await service.enviarFormulario(mockData1);
-    await service.enviarFormulario(mockData2);
-
-    expect(spyGenerateId).toHaveBeenCalledTimes(2);
+    expect(writeMessage).toHaveBeenCalledTimes(2);
+    const firstRecordPath = writeMessage.calls.argsFor(0)[0].toString();
+    const secondRecordPath = writeMessage.calls.argsFor(1)[0].toString();
+    expect(firstRecordPath).not.toBe(secondRecordPath);
   });
-
 });
