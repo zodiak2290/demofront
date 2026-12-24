@@ -9,7 +9,11 @@ import { ContactoComponent } from '../components/contacto/contacto.component';
 import { SettingsComponent } from '../components/settings/settings.component';
 
 const routes: Routes = [
-  { path: '', component: HomeComponent },
+  {
+    path: '',
+    loadComponent: () =>
+      import('../components/landing/landing.component').then((m) => m.LandingComponent),
+  },
   { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'registro', component: RegisterComponent },

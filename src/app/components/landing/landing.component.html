@@ -1,0 +1,247 @@
+<div class="landing-page">
+  <header class="landing-header">
+    <div class="landing-container nav-content">
+      <a class="brand" routerLink="/" [attr.aria-label]="'landing.brand' | translate">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>{{ displayName() }}</span>
+      </a>
+
+      <nav class="desktop-nav" [attr.aria-label]="'landing.navigation' | translate">
+        <button type="button" class="nav-link" (click)="scrollTo('skills')">
+          {{ 'landing.skills.nav' | translate }}
+        </button>
+        <button type="button" class="nav-link" (click)="scrollTo('about')">
+          {{ 'landing.about.nav' | translate }}
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-button language-button"
+          (click)="toggleLanguage()"
+          [attr.aria-label]="'landing.languageToggle' | translate"
+        >
+          {{ language() === LANGUAGES.SPANISH ? 'EN' : 'ES' }}
+        </button>
+        <button
+          type="button"
+          class="icon-button theme-button"
+          (click)="toggleTheme()"
+          [attr.aria-label]="'landing.themeToggle' | translate"
+        >
+          <i
+            class="fas"
+            [ngClass]="theme() === THEMES.DARK ? 'fa-sun' : 'fa-moon'"
+            aria-hidden="true"
+          ></i>
+        </button>
+        <a class="button button-small button-primary" routerLink="/home">
+          {{ 'landing.enter' | translate }}
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-orb orb-one" aria-hidden="true"></div>
+      <div class="hero-orb orb-two" aria-hidden="true"></div>
+      <div class="landing-container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span>{{ 'landing.eyebrow' | translate }}</p>
+          <h1>
+            {{ 'landing.hello' | translate }}<br />
+            <span class="hero-name">{{ displayName() }}</span>
+          </h1>
+          <p class="hero-role">{{ 'landing.professionalTitle' | translate }}</p>
+          <p class="hero-specialty">{{ 'landing.professionalFocus' | translate }}</p>
+          <p class="hero-description">{{ 'landing.description' | translate }}</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" routerLink="/home">
+              {{ 'landing.enterPortfolio' | translate }}
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <button type="button" class="button button-quiet" (click)="scrollTo('skills')">
+              {{ 'landing.exploreSkills' | translate }}
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="social-links" *ngIf="socialLinks().length">
+            <a
+              *ngFor="let link of socialLinks()"
+              class="social-link"
+              [href]="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="link.label + ' ' + ('landing.opensNewTab' | translate)"
+            >
+              <fa-icon *ngIf="link.icon" [icon]="link.icon"></fa-icon>
+              <span>{{ link.label }}</span>
+              <i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <aside class="profile-visual" [attr.aria-label]="'landing.profileCard' | translate">
+          <div class="ai-orbit" aria-hidden="true">
+            <span class="orbit-ring orbit-ring-one"></span>
+            <span class="orbit-ring orbit-ring-two"></span>
+            <span
+              class="tech-orbit"
+              *ngFor="let skill of orbitalSkills(); let i = index"
+              [style.--orbit-speed]="orbitSpeed(i)"
+              [style.animation-direction]="orbitDirection(i)"
+              [style.--orbit-width]="i % 2 === 0 ? '106%' : '79%'"
+              [style.--orbit-height]="i % 2 === 0 ? '74%' : '106%'"
+              [style.--orbit-tilt]="i * 37 + 'deg'"
+              [style.animation-delay]="'-' + i * 2.7 + 's'"
+            >
+              <span
+                class="tech-particle"
+                [style.--orbit-speed]="orbitSpeed(i)"
+                [style.animation-direction]="orbitDirection(i)"
+              >
+                <i class="fas fa-circle" aria-hidden="true"></i>{{ skill.name }}
+              </span>
+            </span>
+          </div>
+          <div class="profile-card">
+            <div class="card-topline">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="card-label">{{ 'landing.cardLabel' | translate }}</span>
+            </div>
+            <div class="profile-monogram" aria-hidden="true">{{ displayName().slice(0, 1) }}</div>
+            <p class="card-greeting">{{ 'landing.cardGreeting' | translate }}</p>
+            <h2>{{ displayName() }}</h2>
+            <p class="card-role">{{ displayRole() || ('landing.roleFallback' | translate) }}</p>
+            <div class="card-divider"></div>
+            <div class="card-detail">
+              <span class="detail-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+              <span>{{ 'landing.cardFocus' | translate }}</span>
+            </div>
+            <div class="card-detail">
+              <span class="detail-icon"><i class="fas fa-globe" aria-hidden="true"></i></span>
+              <span>{{ 'landing.cardStack' | translate }}</span>
+            </div>
+            <div class="card-decoration" aria-hidden="true">{{ '{' }} {{ '}' }}</div>
+          </div>
+        </aside>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section id="skills" class="content-section skills-section">
+      <div class="landing-container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-accent">{{ 'landing.skills.eyebrow' | translate }}</p>
+          <h2>{{ 'landing.skills.title' | translate }}</h2>
+          <p>{{ 'landing.skills.description' | translate }}</p>
+        </div>
+
+        <div class="skills-loading" *ngIf="loadingSkills()" role="status">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span>{{ 'landing.skills.loading' | translate }}</span>
+        </div>
+
+        <ng-container *ngIf="!loadingSkills()">
+          <div class="skills-grid" *ngIf="skillCategories().length; else noSkills">
+            <article class="skill-card" *ngFor="let category of skillCategories()">
+              <div class="skill-card-heading">
+                <span class="skill-card-icon"
+                  ><i class="fas fa-layer-group" aria-hidden="true"></i
+                ></span>
+                <h3>{{ category.name }}</h3>
+                <span class="skill-count">{{ category.skills.length }}</span>
+              </div>
+              <div class="skill-list">
+                <div class="skill-row" *ngFor="let skill of category.skills">
+                  <div class="skill-labels">
+                    <span>{{ skill.name }}</span>
+                    <span class="skill-percentage">{{ skill.level }}%</span>
+                  </div>
+                  <div
+                    class="skill-track"
+                    role="progressbar"
+                    [attr.aria-label]="skill.name"
+                    [attr.aria-valuenow]="skill.level"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  >
+                    <span class="skill-progress" [style.width.%]="skill.level"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <ng-template #noSkills>
+            <div class="empty-state">
+              <span class="empty-icon"><i class="fas fa-seedling" aria-hidden="true"></i></span>
+              <p>{{ 'landing.skills.empty' | translate }}</p>
+            </div>
+          </ng-template>
+        </ng-container>
+      </div>
+    </section>
+
+    <section id="about" class="content-section about-section">
+      <div class="landing-container about-layout">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-accent">{{ 'landing.about.eyebrow' | translate }}</p>
+          <h2>{{ 'landing.about.title' | translate }}</h2>
+          <p>{{ 'landing.about.description' | translate }}</p>
+        </div>
+        <div class="about-points">
+          <article class="about-point">
+            <span class="point-number">01</span>
+            <div>
+              <h3>{{ 'landing.about.pointOneTitle' | translate }}</h3>
+              <p>{{ 'landing.about.pointOneText' | translate }}</p>
+            </div>
+          </article>
+          <article class="about-point">
+            <span class="point-number">02</span>
+            <div>
+              <h3>{{ 'landing.about.pointTwoTitle' | translate }}</h3>
+              <p>{{ 'landing.about.pointTwoText' | translate }}</p>
+            </div>
+          </article>
+          <article class="about-point">
+            <span class="point-number">03</span>
+            <div>
+              <h3>{{ 'landing.about.pointThreeTitle' | translate }}</h3>
+              <p>{{ 'landing.about.pointThreeText' | translate }}</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="landing-container closing-card">
+        <div>
+          <p class="eyebrow">{{ 'landing.closing.eyebrow' | translate }}</p>
+          <h2>{{ 'landing.closing.title' | translate }}</h2>
+          <p>{{ 'landing.closing.description' | translate }}</p>
+        </div>
+        <a class="button button-light" routerLink="/home">
+          {{ 'landing.enter' | translate }}
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-container footer-content">
+      <a class="brand footer-brand" routerLink="/">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span>{{ displayName() }}</span>
+      </a>
+      <span>{{ 'landing.footer' | translate }} {{ year }}</span>
+    </div>
+  </footer>
+</div>
