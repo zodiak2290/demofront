@@ -2,6 +2,13 @@
 
 DemoFront is a modern and responsive web application built with Angular, designed to showcase a personal portfolio. This application allows users to present their skills, projects, contact information, and social media links in an engaging and user-friendly manner.
 
+## Live Demo
+
+The application is hosted on Firebase:
+
+* [https://angulardemo-68c02.web.app](https://angulardemo-68c02.web.app)
+* [https://angulardemo-68c02.firebaseapp.com](https://angulardemo-68c02.firebaseapp.com)
+
 ## Features
 
 *   **Dynamic Content:** Displays personal information, skills, projects, and contact details dynamically.
