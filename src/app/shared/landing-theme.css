@@ -1,0 +1,20 @@
+/* Variables de tema compartidas por landing y contacto. */
+:host {
+  --landing-bg: #f7f8fc;
+  --landing-card: #ffffff;
+  --landing-text: #172033;
+  --landing-muted: #727b8f;
+  --landing-line: rgba(23, 32, 51, 0.1);
+  --landing-accent: #6959e8;
+  --landing-accent-2: #3abbd2;
+}
+
+:host-context(body.dark-theme) {
+  --landing-bg: #0c1120;
+  --landing-card: #141c2d;
+  --landing-text: #f3f5fc;
+  --landing-muted: #a4aec2;
+  --landing-line: rgba(226, 232, 240, 0.12);
+  --landing-accent: #a69bff;
+  --landing-accent-2: #5bd0df;
+}
