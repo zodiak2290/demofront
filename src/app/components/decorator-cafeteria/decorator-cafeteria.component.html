@@ -1,9 +1,9 @@
 <main class="cafeteria">
-  <a routerLink="/home">← Volver</a>
+  <a class="volver" routerLink="/home">← Volver</a>
   <h1>Decorator — Cafetería</h1>
-  <p>Arma tu bebida: cada ingrediente es un decorador que envuelve la bebida anterior y suma su costo.</p>
+  <p class="intro">Arma tu bebida: cada ingrediente es un decorador que envuelve la bebida anterior y suma su costo.</p>
   <div class="columnas">
-    <section aria-label="Arma tu bebida">
+    <section class="tarjeta" aria-label="Arma tu bebida">
       <h2>Base</h2>
       <app-opcion-cafeteria nombre="Café" [precio]="35" [activa]="baseId === 'cafe'"
         (seleccionar)="elegirBase('cafe')"></app-opcion-cafeteria>
@@ -14,7 +14,7 @@
         [activa]="estaActivo(i)" (seleccionar)="alternar(i)"></app-opcion-cafeteria>
       <button type="button" class="reiniciar" (click)="reiniciar()">Reiniciar</button>
     </section>
-    <section aria-label="Resumen">
+    <section class="tarjeta" aria-label="Resumen">
       <h2>Tu bebida</h2>
       <p class="descripcion">{{ descripcion }}</p>
       <p class="total">{{ total | number: '1.2-2' }} MXN</p>
