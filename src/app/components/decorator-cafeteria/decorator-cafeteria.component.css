@@ -1,0 +1,26 @@
+:host{display:block;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+.cafeteria{width:100%;min-width:0;max-width:980px;margin:0 auto;padding:2rem 1.25rem 3rem;font-family:inherit;color:#0f172a}
+.volver{display:inline-flex;align-items:center;min-height:44px;color:#0284c7;text-decoration:none;font-weight:600}
+.volver:hover{text-decoration:underline}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;margin:.5rem 0 .5rem;letter-spacing:-.02em}
+.intro{color:#475569;font-size:1.05rem;line-height:1.6;margin:0 0 2rem;max-width:42rem}
+.columnas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+.tarjeta{min-width:0;overflow:hidden;background:#fff;border:1px solid #e2e8f0;border-radius:1.25rem;padding:1.5rem;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.tarjeta h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:#64748b;margin:1.25rem 0 .75rem}
+.tarjeta h2:first-child{margin-top:0}
+app-opcion-cafeteria{display:block;margin:.5rem 0}
+.descripcion{font-size:1.15rem;font-weight:600;margin:.25rem 0;overflow-wrap:anywhere;word-break:break-word;line-height:1.45;min-width:0}
+.total{overflow-wrap:anywhere;font-size:2.6rem;font-weight:800;letter-spacing:-.03em;color:#0284c7;margin:.25rem 0 1.25rem}
+.reiniciar{margin-top:1.25rem;min-height:48px;width:100%;padding:.8rem 1.2rem;border:0;border-radius:.9rem;background:#0ea5e9;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:background .15s ease,transform .15s ease}
+.reiniciar:hover{background:#0284c7}
+.reiniciar:active{transform:scale(.99)}
+.reiniciar:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+@media (max-width:640px){
+  .cafeteria{padding:1.25rem .9rem 2.5rem}
+  .columnas{grid-template-columns:minmax(0,1fr);gap:1rem}
+  .cafeteria{max-width:100%}
+  .tarjeta{padding:1.1rem;border-radius:1rem}
+  .total{font-size:2.2rem}
+  .intro{font-size:1rem}
+}

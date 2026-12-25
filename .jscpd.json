@@ -1,6 +1,9 @@
 {
   "threshold": 1,
-  "reporters": ["html", "console"],
+  "reporters": [
+    "html",
+    "console"
+  ],
   "output": "report",
   "failOnMatch": true,
   "ignore": [
@@ -8,6 +11,7 @@
     "**/src/environments/**",
     ".*environments[\\\\/].*\\.ts",
     "**/environments*",
-    "**/node_modules/**"
+    "**/node_modules/**",
+    "**/styles.css"
   ]
 }

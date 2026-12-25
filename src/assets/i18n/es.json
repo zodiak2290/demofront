@@ -59,6 +59,7 @@
   "landing": {
     "brand": "Ir al inicio",
     "navigation": "Navegación principal",
+    "components": { "nav": "Componentes" },
     "skills": {
       "nav": "Habilidades",
       "eyebrow": "Lo que hago",
