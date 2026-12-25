@@ -63,6 +63,7 @@
   "landing": {
     "brand": "Go to home",
     "navigation": "Main navigation",
+    "components": { "nav": "Components" },
     "skills": {
       "nav": "Skills",
       "eyebrow": "What I do",

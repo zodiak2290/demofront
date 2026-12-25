@@ -13,7 +13,7 @@ import { ContactoService } from 'src/app/services/contacto/contacto.service';
 @Component({
   selector: 'app-contacto',
   templateUrl: './contacto.component.html',
-  styleUrls: ['./contacto.component.css'],
+  styleUrls: ['../../shared/landing-theme.css', './contacto.component.css'],
 })
 export class ContactoComponent implements OnInit {
   form: UntypedFormGroup = new UntypedFormGroup({

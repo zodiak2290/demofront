@@ -21,3 +21,28 @@
   margin: 0 !important;
   padding: 0;
 }
+
+/* Móvil: el sidebar del panel ocupa demasiado ancho y corta el contenido.
+   Se oculta bajo 768px y el contenido usa todo el ancho. */
+@media (max-width: 768px) {
+  #wrapper {
+    display: block;
+    overflow-x: hidden;
+  }
+
+  #wrapper .sidebar {
+    display: none !important;
+  }
+
+  #content-wrapper {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  #content > .container-fluid {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    max-width: 100%;
+  }
+}

@@ -4,7 +4,11 @@ DemoFront is a modern and responsive web application built with Angular, designe
 
 ## Live Demo
 
-The application is hosted on Firebase:
+The application is live at:
+
+* [https://albertomartinez.dev/](https://albertomartinez.dev/)
+
+It is hosted on Firebase, also available at:
 
 * [https://angulardemo-68c02.web.app](https://angulardemo-68c02.web.app)
 * [https://angulardemo-68c02.firebaseapp.com](https://angulardemo-68c02.firebaseapp.com)
@@ -31,7 +35,7 @@ The project follows a modular structure, typical of Angular applications. Here's
         * **`modelos/`**: Contains the application models
         * **`modules/`**: Contains all the feature modules of the application
         *   **`enums/`**: Contains the enumeration types.
-        * **`pipes/`**: Contains the pipes.
+        *   **`pipes/`**: Contains the pipes.
         *   **`route/`**: Contains the routing logic.
         *   **`validacion/`**: Contains the guards.
         *   **`services/`**: Contains the services.

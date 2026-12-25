@@ -26,6 +26,13 @@ const routes: Routes = [
         (m) => m.DinamycFormViewComponent,
       ),
   },
+  {
+    path: 'componentes/decorator',
+    loadComponent: () =>
+      import('../components/decorator-cafeteria/decorator-cafeteria.component').then(
+        (m) => m.DecoratorCafeteriaComponent,
+      ),
+  },
 ];
 
 @NgModule({

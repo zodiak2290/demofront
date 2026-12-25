@@ -1,13 +1,6 @@
 :host {
   display: block;
-  --landing-bg: #f7f8fc;
   --landing-surface: rgba(255, 255, 255, 0.82);
-  --landing-card: #ffffff;
-  --landing-text: #172033;
-  --landing-muted: #727b8f;
-  --landing-line: rgba(23, 32, 51, 0.1);
-  --landing-accent: #6959e8;
-  --landing-accent-2: #3abbd2;
   --landing-soft: #eeecff;
   color: var(--landing-text);
   font-family:
@@ -19,14 +12,7 @@
 }
 
 :host-context(body.dark-theme) {
-  --landing-bg: #0c1120;
   --landing-surface: rgba(17, 24, 39, 0.86);
-  --landing-card: #141c2d;
-  --landing-text: #f3f5fc;
-  --landing-muted: #a4aec2;
-  --landing-line: rgba(226, 232, 240, 0.12);
-  --landing-accent: #a69bff;
-  --landing-accent-2: #5bd0df;
   --landing-soft: rgba(121, 105, 245, 0.16);
 }
 
