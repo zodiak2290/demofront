@@ -88,7 +88,7 @@ export class PanelRegistroComponent {
   standalone: true,
   imports: [CommonModule, RouterLink, OpcionStrategyComponent, BarraVidaComponent, PanelRegistroComponent],
   templateUrl: './strategy-arena.component.html',
-  styleUrls: ['./strategy-arena.component.css'],
+  styleUrls: ['../../shared/componente-demo.css', './strategy-arena.component.css'],
 })
 export class StrategyArenaComponent {
   readonly personajes = PERSONAJES;

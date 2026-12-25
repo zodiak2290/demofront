@@ -73,7 +73,7 @@ export class PanelInternoComponent {
   standalone: true,
   imports: [CommonModule, RouterLink, OpcionCafeteriaComponent, PanelInternoComponent],
   templateUrl: './decorator-cafeteria.component.html',
-  styleUrls: ['./decorator-cafeteria.component.css'],
+  styleUrls: ['../../shared/componente-demo.css', './decorator-cafeteria.component.css'],
 })
 export class DecoratorCafeteriaComponent {
   readonly ingredientes = INGREDIENTES;
