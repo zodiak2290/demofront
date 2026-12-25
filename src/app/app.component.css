@@ -23,8 +23,13 @@
 }
 
 /* Móvil: el sidebar del panel ocupa demasiado ancho y corta el contenido.
-   Se oculta bajo 768px y el contenido usa todo el ancho. */
-@media (max-width: 768px) {
+   Se oculta bajo 768px y el contenido usa todo el ancho; el botón
+   hamburguesa (#sidebarToggleTop) alterna la clase .toggled en el sidebar
+   (ver initToggleSidebar), y con .toggled el sidebar se muestra como
+   drawer sobre el contenido, bajo la topbar para que el botón siga
+   visible y pueda cerrarlo. Sin :not(.landing-route) el drawer ganaría
+   sobre la regla que oculta el sidebar en la landing. */
+@media (max-width: 767.98px) {
   #wrapper {
     display: block;
     overflow-x: hidden;
@@ -32,6 +37,19 @@
 
   #wrapper .sidebar {
     display: none !important;
+  }
+
+  #wrapper:not(.landing-route) .sidebar.toggled {
+    display: block !important;
+    position: fixed;
+    top: 4.375rem;
+    left: 0;
+    width: 6.5rem !important;
+    height: calc(100dvh - 4.375rem);
+    min-height: 0;
+    overflow: visible;
+    z-index: 1050;
+    box-shadow: 0.15rem 0 1.75rem 0 rgba(58, 59, 69, 0.35);
   }
 
   #content-wrapper {
