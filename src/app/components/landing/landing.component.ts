@@ -47,7 +47,7 @@ interface CompanyLogo {
   standalone: true,
   imports: [CommonModule, RouterModule, FontAwesomeModule, TranslateModule, FormulariosModule],
   templateUrl: './landing.component.html',
-  styleUrl: './landing.component.css',
+  styleUrls: ['../../shared/landing-theme.css', './landing.component.css'],
 })
 export class LandingComponent implements OnInit {
   private readonly userService = inject(UserService);
