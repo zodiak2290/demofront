@@ -1,0 +1,49 @@
+<main class="arena-pagina">
+  <a class="volver" routerLink="/">← Volver a la landing</a>
+  <h1>Strategy — Personajes y armas</h1>
+  <p class="intro">
+    El personaje no sabe cómo ataca: delega en su arma, que es una estrategia
+    intercambiable. Cambia de arma a mitad de partida y el siguiente ataque ya
+    usa la nueva, sin recrear el personaje.
+  </p>
+  <div class="columnas">
+    <section class="tarjeta" aria-label="Controles">
+      <h2>Personaje</h2>
+      <app-opcion-strategy *ngFor="let p of personajes" [nombre]="p.nombre"
+        [detalle]="'Arma inicial: ' + (p.armaInicialId === 'espada' ? 'Espada' : p.armaInicialId === 'arco' ? 'Arco' : 'Hechizo')"
+        [activa]="personajeId === p.id" (seleccionar)="elegirPersonaje(p)"></app-opcion-strategy>
+      <h2>Arma (estrategia)</h2>
+      <app-opcion-strategy *ngFor="let a of armas" [nombre]="a.nombre" [detalle]="a.detalle"
+        [activa]="armaId === a.id" (seleccionar)="cambiarArma(a)"></app-opcion-strategy>
+      <button type="button" class="atacar" (click)="atacar()" [disabled]="derrotado">
+        Atacar con {{ nombreArma }}
+      </button>
+      <button type="button" class="reiniciar" (click)="reiniciar()">Reiniciar</button>
+    </section>
+    <section class="tarjeta" aria-label="Arena">
+      <h2>Arena</h2>
+      <div class="arena">
+        <div class="luchador">
+          <div class="figura personaje" [class.embiste]="ultimoAtaque?.animacion === 'cercano'"
+            *ngFor="let ataque of ataquesParaAnimar; trackBy: trackAtaque"></div>
+          <div class="figura personaje estatica" *ngIf="!ultimoAtaque"></div>
+          <p class="etiqueta">{{ nombrePersonaje }} · {{ nombreArma }}</p>
+        </div>
+        <div class="trayectoria" aria-hidden="true">
+          <span class="proyectil" [ngClass]="'anim-' + ataque.animacion"
+            *ngFor="let ataque of ataquesParaAnimar; trackBy: trackAtaque"></span>
+        </div>
+        <div class="luchador">
+          <div class="figura objetivo" [class.derrotado]="derrotado"></div>
+          <p class="etiqueta">Objetivo</p>
+        </div>
+      </div>
+      <app-barra-vida [vida]="vida" [maxima]="vidaMaxima"></app-barra-vida>
+      <p class="resultado" *ngIf="ultimoAtaque && !derrotado">
+        {{ ultimoAtaque.descripcion }}: −{{ ultimoAtaque.dano }} HP
+      </p>
+      <p class="resultado victoria" *ngIf="derrotado">Objetivo derrotado. ¡Buena estrategia!</p>
+      <app-panel-registro [eventos]="eventos"></app-panel-registro>
+    </section>
+  </div>
+</main>
