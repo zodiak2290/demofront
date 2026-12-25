@@ -23,6 +23,11 @@ describe('SidebarComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('should contain a link to the landing (routerLink="/")', () => {
+    const link = fixture.debugElement.query(By.css('a[routerLink="/"]'));
+    expect(link).toBeTruthy();
+  });
+
   it('should contain a link to the profile (routerLink="profile")', () => {
     const link = fixture.debugElement.query(By.css('a[routerLink="profile"]'));
     expect(link).toBeTruthy();
