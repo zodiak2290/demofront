@@ -1,0 +1,9 @@
+# Chat IA — Cloudflare Worker proxy (spec 006, alternativa sin Blaze)
+name = "chat-ia-alberto"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Modelo configurable sin tocar código. La API key NO va aquí:
+# se carga como secreto con `wrangler secret put GEMINI_API_KEY`.
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
