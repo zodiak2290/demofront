@@ -4,6 +4,9 @@ import { HomeComponent } from './home.component';
 import { SeccionHabilidadesComponent } from 'src/app/modules/graficos/components/seccion-habilidades/seccion-habilidades.component';
 import { TranslateModule } from '@ngx-translate/core';
 import { SeccionIdiomasComponent } from '../seccion-idiomas/seccion-idiomas.component';
+import { ChatIaComponent } from '../chat-ia/chat-ia.component';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('HomeComponent', () => {
   let component: HomeComponent;
@@ -12,8 +15,10 @@ describe('HomeComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        TranslateModule.forRoot()
+        TranslateModule.forRoot(),
+        ChatIaComponent
       ],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
       declarations: [
         HomeComponent,
         SeccionHabilidadesComponent,
