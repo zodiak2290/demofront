@@ -54,13 +54,14 @@ export class OpcionCafeteriaComponent {
       box-shadow:0 14px 34px rgba(15,23,42,.22);overflow:hidden}
     .panel h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:#7dd3fc;margin:0 0 .9rem}
     ol{list-style:none;margin:0;padding:0}
-    li{display:flex;flex-wrap:wrap;gap:.4rem .75rem;justify-content:space-between;align-items:baseline;
-      padding:.55rem 0;border-bottom:1px solid rgba(148,163,184,.22);font-size:.95rem}
-    li code{color:#38bdf8;font-weight:700}
-    li strong{white-space:nowrap}
+    li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.4rem .75rem;align-items:baseline;
+      padding:.55rem 0;border-bottom:1px solid rgba(148,163,184,.22);font-size:.95rem;min-width:0}
+    li code{color:#38bdf8;font-weight:700;white-space:nowrap}
+    li span{min-width:0;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
+    li strong{white-space:nowrap;text-align:right}
     pre{overflow-x:auto;background:#1e293b;padding:.85rem 1rem;border-radius:.75rem;margin:1rem 0 0;
       font-size:.9rem;line-height:1.5}
-    @media (max-width:640px){.panel{padding:1rem}li{font-size:.9rem}}`],
+    @media (max-width:640px){.panel{padding:1rem}li{font-size:.9rem;grid-template-columns:auto minmax(0,1fr) auto;gap:.35rem .55rem}pre{font-size:.82rem}}`],
 })
 export class PanelInternoComponent {
   @Input() capas: Capa[] = [];
