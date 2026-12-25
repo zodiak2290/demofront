@@ -1,7 +1,10 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Bebida, Cafe, Frappe, INGREDIENTES, OpcionIngrediente, Capa } from './bebida';
+import { Bebida, Capa, OpcionIngrediente } from './interfaces/bebida.interface';
+import { Cafe } from './clases/cafe';
+import { Frappe } from './clases/frappe';
+import { INGREDIENTES } from './constantes/ingredientes.constantes';
 
 // Componente reutilizable: botón de opción seleccionable.
 @Component({

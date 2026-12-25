@@ -1,7 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ARMAS, OpcionArma, OpcionPersonaje, PERSONAJES, Personaje, ResultadoAtaque } from './arma';
+import { OpcionArma, ResultadoAtaque } from './interfaces/arma-strategy.interface';
+import { OpcionPersonaje } from './interfaces/personaje.interface';
+import { Personaje } from './clases/personaje';
+import { ARMAS } from './constantes/armas.constantes';
+import { PERSONAJES } from './constantes/personajes.constantes';
 
 // Componente reutilizable: botón de opción con detalle.
 @Component({
