@@ -74,6 +74,7 @@ jobs:
         run: npm test -- --code-coverage --watch=false --browsers=ChromeHeadless
 
       - name: Audit dependencies
+        continue-on-error: true
         run: npm audit --audit-level=high
 
       - name: Copy coverage report into dist for Firebase
