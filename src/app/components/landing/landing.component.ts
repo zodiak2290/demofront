@@ -20,6 +20,7 @@ import { SocialIconService } from 'src/app/services/social-icon/social-icon.serv
 import { ThemeService } from 'src/app/services/theme/theme.service';
 import { UserService } from 'src/app/services/user/user.service';
 import { FormulariosModule } from 'src/app/modules/formularios/formularios.module';
+import { BotonChatFlotanteComponent } from 'src/app/components/chat-ia/boton-chat-flotante.component';
 
 interface Skill {
   name: string;
@@ -45,7 +46,7 @@ interface CompanyLogo {
 @Component({
   selector: 'app-landing',
   standalone: true,
-  imports: [CommonModule, RouterModule, FontAwesomeModule, TranslateModule, FormulariosModule],
+  imports: [CommonModule, RouterModule, FontAwesomeModule, TranslateModule, FormulariosModule, BotonChatFlotanteComponent],
   templateUrl: './landing.component.html',
   styleUrls: ['../../shared/landing-theme.css', './landing.component.css'],
 })
