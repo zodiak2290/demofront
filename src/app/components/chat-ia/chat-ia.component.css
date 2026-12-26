@@ -1,0 +1,30 @@
+:host{display:block;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+.chat{width:100%;min-width:0;background:#fff;border:1px solid #e2e8f0;
+  border-radius:1.25rem;padding:1.5rem;color:#0f172a;
+  box-shadow:0 10px 30px rgba(15,23,42,.06)}
+h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2;margin:0 0 .5rem;
+  letter-spacing:-.02em}
+.intro{color:#475569;line-height:1.6;margin:0 0 1rem}
+.historial{display:flex;flex-direction:column;gap:.65rem;margin:1rem 0;
+  max-height:26rem;overflow-y:auto;min-width:0}
+.historial:empty{margin:0}
+.cargando{color:#64748b;font-style:italic;margin:0}
+.envio{display:flex;gap:.6rem;min-width:0}
+.envio input{flex:1;min-width:0;min-height:48px;padding:.7rem .95rem;
+  border:1.5px solid #cbd5e1;border-radius:.9rem;font-size:1rem}
+.envio input:focus-visible{outline:3px solid #38bdf8;outline-offset:1px;
+  border-color:#0ea5e9}
+.envio button{min-height:48px;padding:.7rem 1.3rem;border:0;border-radius:.9rem;
+  background:#0ea5e9;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;
+  transition:background .15s ease}
+.envio button:hover:not(:disabled){background:#0284c7}
+.envio button:disabled{opacity:.55;cursor:default}
+.envio button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+.aviso{color:#64748b;font-size:.85rem;line-height:1.5;margin:.9rem 0 0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){
+  .chat{padding:1.1rem;border-radius:1rem}
+  .envio button{padding:.7rem 1rem}
+}
