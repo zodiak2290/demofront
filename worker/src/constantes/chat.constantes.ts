@@ -3,7 +3,7 @@ export const MAX_PREGUNTAS_POR_MINUTO = 10;
 export const MAX_PREGUNTAS_POR_DIA = 100;
 export const MAX_TOKENS_SALIDA = 400;
 export const TIMEOUT_MODELO_MS = 20000;
-export const MODELO_POR_DEFECTO = "gemini-2.5-flash";
+export const MODELO_POR_DEFECTO = "gemini-3.5-flash-lite";
 
 /** Orígenes permitidos para llamar al proxy (CORS). */
 export const ORIGENES_PERMITIDOS = [

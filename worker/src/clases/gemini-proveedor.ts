@@ -29,12 +29,12 @@ export class GeminiProveedor implements ProveedorModelo {
         contents: [{ role: "user", parts: [{ text: pregunta }] }],
         generationConfig: {
           maxOutputTokens: MAX_TOKENS_SALIDA,
-          temperature: 0.3,
         },
       }),
       signal: AbortSignal.timeout(TIMEOUT_MODELO_MS),
     });
     if (!respuesta.ok) {
+      console.error(`Gemini respondió ${respuesta.status}`);
       throw new Error(`Gemini respondió ${respuesta.status}`);
     }
     const datos = (await respuesta.json()) as {
