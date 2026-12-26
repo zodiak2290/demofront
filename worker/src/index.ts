@@ -1,0 +1,78 @@
+import { EntornoWorker } from "./interfaces/chat.interface";
+import { GeminiProveedor } from "./clases/gemini-proveedor";
+import { LimitadorTasa } from "./clases/limitador-tasa";
+import { ManejadorChat } from "./clases/manejador-chat";
+import {
+  MAX_PREGUNTAS_POR_DIA,
+  MAX_PREGUNTAS_POR_MINUTO,
+  MODELO_POR_DEFECTO,
+  ORIGENES_PERMITIDOS,
+} from "./constantes/chat.constantes";
+
+// La API key vive solo como secreto del Worker:
+//   wrangler secret put GEMINI_API_KEY
+const limitador = new LimitadorTasa(
+  MAX_PREGUNTAS_POR_MINUTO,
+  MAX_PREGUNTAS_POR_DIA,
+);
+
+function cabecerasCors(origen: string | null): Record<string, string> {
+  if (!origen || !ORIGENES_PERMITIDOS.includes(origen)) {
+    return {};
+  }
+  return {
+    "Access-Control-Allow-Origin": origen,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+function responderJson(
+  estado: number,
+  cuerpo: unknown,
+  origen: string | null,
+): Response {
+  return new Response(JSON.stringify(cuerpo), {
+    status: estado,
+    headers: {
+      "Content-Type": "application/json",
+      ...cabecerasCors(origen),
+    },
+  });
+}
+
+/**
+ * Proxy del chat IA (spec 006), alternativa sin Blaze a functions/.
+ * Contrato: POST { pregunta: string, idioma: 'es' | 'en' }
+ *        -> { respuesta: string }
+ */
+export default {
+  async fetch(request: Request, env: EntornoWorker): Promise<Response> {
+    const origen = request.headers.get("Origin");
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: cabecerasCors(origen),
+      });
+    }
+    if (request.method !== "POST") {
+      return responderJson(405, { error: "metodo_no_permitido" }, origen);
+    }
+    let cuerpo: unknown;
+    try {
+      cuerpo = await request.json();
+    } catch {
+      return responderJson(400, { error: "pregunta_requerida" }, origen);
+    }
+    const proveedor = new GeminiProveedor(
+      env.GEMINI_API_KEY,
+      env.GEMINI_MODEL ?? MODELO_POR_DEFECTO,
+    );
+    const manejador = new ManejadorChat(proveedor, limitador);
+    const ip = request.headers.get("CF-Connecting-IP") ?? "desconocida";
+    const resultado = await manejador.atender(ip, cuerpo);
+    return responderJson(resultado.estado, resultado.cuerpo, origen);
+  },
+};
