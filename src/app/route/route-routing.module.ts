@@ -33,6 +33,13 @@ const routes: Routes = [
         (m) => m.DecoratorCafeteriaComponent,
       ),
   },
+  {
+    path: 'componentes/strategy',
+    loadComponent: () =>
+      import('../components/strategy-arena/strategy-arena.component').then(
+        (m) => m.StrategyArenaComponent,
+      ),
+  },
 ];
 
 @NgModule({
