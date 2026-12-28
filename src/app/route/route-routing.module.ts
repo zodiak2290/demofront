@@ -40,6 +40,13 @@ const routes: Routes = [
         (m) => m.StrategyArenaComponent,
       ),
   },
+  {
+    path: 'componentes/state',
+    loadComponent: () =>
+      import('../components/state-pedidos/state-pedidos.component').then(
+        (m) => m.StatePedidosComponent,
+      ),
+  },
 ];
 
 @NgModule({

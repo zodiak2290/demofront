@@ -38,6 +38,14 @@ describe('SidebarComponent', () => {
     expect(icon).toBeTruthy();
   });
 
+  it('should contain a link to the State demo (routerLink="/componentes/state")', () => {
+    const link = fixture.debugElement.query(
+      By.css('a[routerLink="/componentes/state"]'),
+    );
+    expect(link).toBeTruthy();
+    expect(link.nativeElement.textContent).toContain('State — Pedidos');
+  });
+
   it('should have two collapsible menus', () => {
     const collapsedMenus = fixture.debugElement.queryAll(By.css('.collapse-inner'));
     expect(collapsedMenus.length).toBe(1);
