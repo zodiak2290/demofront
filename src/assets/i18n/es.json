@@ -125,16 +125,6 @@
     },
     "orbit": {
       "caption": "Ingeniería · IA · Sistemas"
-    },
-    "projects": {
-      "nav": "Proyectos",
-      "eyebrow": "Trabajo seleccionado",
-      "title": "Proyectos destacados",
-      "description": "Productos y experimentos donde convierto problemas reales en soluciones de software.",
-      "cta": "Ver proyectos",
-      "logguardian": "Análisis inteligente de logs para detectar, correlacionar y entender incidentes técnicos.",
-      "novadock": "Un dock minimalista para mejorar la productividad y la experiencia de escritorio en Windows.",
-      "novastocks": "Una interfaz para dar seguimiento a acciones, ETFs, FIBRAS y otros instrumentos."
     }
   },
   "form": {
