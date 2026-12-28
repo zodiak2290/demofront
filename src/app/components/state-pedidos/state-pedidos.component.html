@@ -1,0 +1,43 @@
+<main class="demo-pagina pedidos">
+  <a class="volver" routerLink="/">← Volver a la landing</a>
+  <h1>State — Pedidos</h1>
+  <p class="intro">
+    Un pedido de cafetería cambia de estado y cada estado decide qué se puede
+    hacer: cancelar solo antes de preparar, entregar solo cuando está listo.
+  </p>
+  <div class="columnas">
+    <section class="tarjeta" aria-label="Tu pedido">
+      <h2>Tu pedido</h2>
+      <ol class="linea-estados" aria-label="Flujo del pedido">
+        <li
+          *ngFor="let paso of pasos"
+          [class.actual]="esActual(paso)"
+          [class.completado]="esCompletado(paso)"
+        >
+          {{ paso.nombre }}
+        </li>
+      </ol>
+      <p class="estado-nombre">{{ estado.nombre }}</p>
+      <p class="estado-descripcion">{{ estado.descripcion }}</p>
+      <p class="cancelado" *ngIf="cancelado">Este pedido quedó cancelado.</p>
+      <h2>Acciones</h2>
+      <app-boton-accion-pedido
+        *ngFor="let accion of acciones"
+        [etiqueta]="accion.etiqueta"
+        [detalle]="accion.detalle"
+        [habilitado]="permitida(accion)"
+        (ejecutar)="ejecutar(accion)"
+      ></app-boton-accion-pedido>
+      <button type="button" class="reiniciar" (click)="reiniciar()">
+        Reiniciar
+      </button>
+    </section>
+    <section class="tarjeta" aria-label="Detalle interno">
+      <app-panel-transiciones
+        [estadoClase]="estado.nombreClase"
+        [accionesPermitidas]="accionesPermitidas"
+        [registro]="registro"
+      ></app-panel-transiciones>
+    </section>
+  </div>
+</main>
