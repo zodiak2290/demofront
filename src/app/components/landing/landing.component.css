@@ -1193,6 +1193,8 @@
 .project-art span { font:700 .68rem Consolas,monospace; letter-spacing:.14em; }
 .project-art i { font-size:2rem; color:#c7adff; filter:drop-shadow(0 0 12px rgba(177,135,255,.7)); }
 .project-art-dock { background:radial-gradient(circle at 72% 28%,rgba(49,176,224,.6),transparent 27%),linear-gradient(135deg,#10263f,#080d1b 72%); }
+.project-art-monitor { background:radial-gradient(circle at 72% 28%,rgba(90,160,255,.6),transparent 27%),linear-gradient(135deg,#152b4a,#080d1b 72%); }
+.project-art-architecture { background:radial-gradient(circle at 75% 22%,rgba(172,118,255,.55),transparent 28%),linear-gradient(135deg,#292044,#080d1b 72%); }
 .project-art-stocks { background:radial-gradient(circle at 75% 22%,rgba(47,209,157,.55),transparent 28%),linear-gradient(135deg,#112d32,#080d1b 72%); }
 .project-body { padding:20px; }
 .project-kicker { margin:0 0 9px; color:var(--landing-accent); font:700 .63rem Consolas,monospace; letter-spacing:.1em; }
