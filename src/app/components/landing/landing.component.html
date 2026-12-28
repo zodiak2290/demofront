@@ -13,8 +13,11 @@
         <button type="button" class="nav-link" (click)="scrollTo('experience')">
           {{ 'landing.experience.nav' | translate }}
         </button>
-        <button type="button" class="nav-link" (click)="scrollTo('skills')">
-          {{ 'landing.skills.nav' | translate }}
+        <button type="button" class="nav-link" (click)="scrollTo('experience')">
+          {{ 'landing.experience.nav' | translate }}
+        </button>
+        <button type="button" class="nav-link" (click)="scrollTo('projects')">
+          {{ 'landing.projects.nav' | translate }}
         </button>
         <button type="button" class="nav-link" (click)="scrollTo('about')">
           {{ 'landing.about.nav' | translate }}
@@ -282,6 +285,48 @@
             {{ 'landing.experience.fullTrajectory' | translate }}
             <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="content-section projects-section">
+      <div class="landing-container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-accent">{{ 'landing.projects.eyebrow' | translate }}</p>
+          <h2>{{ 'landing.projects.title' | translate }}</h2>
+          <p>{{ 'landing.projects.description' | translate }}</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-art project-art-ai"><span>LOG / AI</span><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <p class="project-kicker">AI · OBSERVABILITY · SRE</p>
+              <div class="project-title-row"><h3>LogGuardian AI</h3><span class="project-status">{{ 'landing.projects.private' | translate }}</span></div>
+              <p>{{ 'landing.projects.logguardian' | translate }}</p>
+              <div class="project-tags"><span>Python</span><span>Docker</span><span>OpenAI API</span><span>Streamlit</span></div>
+              <span class="project-private-note"><i class="fas fa-lock" aria-hidden="true"></i>{{ 'landing.projects.caseStudy' | translate }}</span>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art project-art-dock"><span>NOVA / DOCK</span><i class="fas fa-layer-group" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <p class="project-kicker">DESKTOP · PRODUCTIVITY</p>
+              <h3>Nova Dock</h3>
+              <p>{{ 'landing.projects.novadock' | translate }}</p>
+              <div class="project-tags"><span>C#</span><span>WPF</span><span>.NET 7</span></div>
+              <a href="https://github.com/zodiak2290/nova-dock" target="_blank" rel="noopener noreferrer" class="project-link">GitHub <i class="fas fa-arrow-up-right-alt" aria-hidden="true"></i></a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art project-art-stocks"><span>NOVA / MARKETS</span><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+            <div class="project-body">
+              <p class="project-kicker">FINANCE · DESKTOP</p>
+              <h3>Nova Stocks</h3>
+              <p>{{ 'landing.projects.novastocks' | translate }}</p>
+              <div class="project-tags"><span>Python</span><span>Qt</span><span>yfinance</span></div>
+              <a href="https://github.com/zodiak2290/nova-stocks" target="_blank" rel="noopener noreferrer" class="project-link">GitHub <i class="fas fa-arrow-up-right-alt" aria-hidden="true"></i></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
