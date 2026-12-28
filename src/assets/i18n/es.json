@@ -1,22 +1,21 @@
 {
   "principal.inicio": "Inicio",
+  "menu.landing": "Landing",
   "menu.trajectory": "Trayectoria",
   "menu.experiencia": "Experiencia profesional",
   "menu.estudios": "Preparación Académica",
   "menu.inproress": "En construcción",
   "home.habilidades": "Habilidades",
-  "menu.contacto":"Contacto",
-  "menu.components":"Componentes",
+  "menu.contacto": "Contacto",
+  "menu.components": "Componentes",
   "menu.formBuilder": "Constructor de formularios",
   "lenguajes.en": "Inglés",
   "lenguajes.es": "Español",
-
   "sidebar.menu.profile": "Perfil",
   "sidebar.menu.settings": "Configuración",
   "sidebar.menu.activity": "Actividad",
   "sidebar.menu.logout": "Salir",
   "sidebar.menu.login": "Iniciar sesión",
-
   "topbar.notificaciones.creatividad": "Creatividad",
   "topbar.notificaciones.creatividad.text": "La creatividad puede ser la solución a la mayoría de los problemas!",
   "topbar.notificaciones.puntualidad": "Puntualidad",
@@ -26,40 +25,37 @@
   "topbar.notificaciones.workteam": "Trabajo en Equipo",
   "topbar.notificaciones.workteam.text": "La buena relación entre los diferentes miembros del equipo es primordial.",
   "topbar.notificaciones.service": "Excelente Servicio",
-
   "topbar.menu.openCV": "Abrir CV WORD",
   "topbar.news.label": "Noticias CNN",
   "topbar.news.readMore": "Leer Mas",
-
   "contacto.name": "Nombre",
   "contacto.email": "Email",
   "contacto.subject": "Asunto",
   "contacto.message": "Mensaje",
-  "contacto.send":"Enviar",
-  "contacto.sending":"Enviando…",
-  "contacto.me" : "Contáctame",
-  "contacto.subject.required":"El asunto es requerido",
-  "contacto.subject.minlength":"El asunto deberia tener al menos 6 caracteres",
-  "contacto.subject.maxlength":"El asunto no deberia exceder los 30 caracteres",
-  "contacto.email.required":"Email es requerido",
-  "contacto.email.email":"Email es invalido",
-  "contacto.name.required":"Nombre es requerido",
-
-
-  "contacto.message.required":"El Mensaje es requerido",
-  "contacto.message.minlength":"El Mensaje deberia tener al menos 10 caracteres",
-  "contacto.message.maxlength":"El Mensaje no deberia exceder los 200 caracteres",
+  "contacto.send": "Enviar",
+  "contacto.sending": "Enviando…",
+  "contacto.me": "Contáctame",
+  "contacto.subject.required": "El asunto es requerido",
+  "contacto.subject.minlength": "El asunto deberia tener al menos 6 caracteres",
+  "contacto.subject.maxlength": "El asunto no deberia exceder los 30 caracteres",
+  "contacto.email.required": "Email es requerido",
+  "contacto.email.email": "Email es invalido",
+  "contacto.name.required": "Nombre es requerido",
+  "contacto.message.required": "El Mensaje es requerido",
+  "contacto.message.minlength": "El Mensaje deberia tener al menos 10 caracteres",
+  "contacto.message.maxlength": "El Mensaje no deberia exceder los 200 caracteres",
   "settings.prefereces": "Preferencias de usuario",
   "settings.prefereces.language": "Idioma",
   "settings.theme": "Tema",
   "settings.theme.dark": "Modo oscuro",
   "settings.theme.light": "Modo claro",
   "menu.coverage": "Reporte de Cobertura",
-
   "landing": {
     "brand": "Ir al inicio",
     "navigation": "Navegación principal",
-    "components": { "nav": "Componentes" },
+    "components": {
+      "nav": "Componentes"
+    },
     "skills": {
       "nav": "Habilidades",
       "eyebrow": "Lo que hago",
@@ -78,7 +74,8 @@
       "pointTwoTitle": "Aprendizaje continuo",
       "pointTwoText": "Exploro herramientas y buenas prácticas para seguir creciendo y aportar soluciones actuales.",
       "pointThreeTitle": "Trabajo colaborativo",
-      "pointThreeText": "Valoro la comunicación, la colaboración y la atención al detalle durante cada etapa del desarrollo."
+      "pointThreeText": "Valoro la comunicación, la colaboración y la atención al detalle durante cada etapa del desarrollo.",
+      "languages": "Español nativo · Inglés intermedio (B1)"
     },
     "experience": {
       "nav": "Experiencia",
@@ -122,9 +119,27 @@
       "title": "Explora mi trayectoria",
       "description": "Visita el portafolio para conocer más sobre mi perfil, experiencia y proyectos."
     },
-    "footer": "Hecho con dedicación."
+    "footer": "Hecho con dedicación.",
+    "home": {
+      "nav": "Inicio"
+    },
+    "orbit": {
+      "caption": "Ingeniería · IA · Sistemas"
+    },
+    "projects": {
+      "nav": "Proyectos",
+      "eyebrow": "Trabajo seleccionado",
+      "title": "Proyectos destacados",
+      "description": "Productos y experimentos donde convierto problemas reales en soluciones de software.",
+      "private": "Privado",
+      "caseStudy": "Caso de estudio",
+      "logguardian": "Agente que analiza logs de Docker, detecta incidentes y genera diagnósticos y recomendaciones con IA.",
+      "novadock": "Dock flotante para Windows con acceso rápido a aplicaciones y opción de inicio automático.",
+      "novastocks": "Aplicación de escritorio para listas de seguimiento y portafolios, con cotizaciones y cálculos de rendimiento.",
+      "novamonitor": "Widget de escritorio para Windows que muestra en tiempo real el uso de CPU, memoria, GPU, disco, red y batería.",
+      "cleanapi": "API REST de ejemplo con arquitectura limpia y separación por capas, autenticación JWT, persistencia PostgreSQL, caché, almacenamiento y observabilidad."
+    }
   },
-
   "form": {
     "text": "Texto",
     "textarea": "Área de texto",
@@ -149,5 +164,4 @@
     "cancel": "Cancelar",
     "save": "Guardar"
   }
-
 }

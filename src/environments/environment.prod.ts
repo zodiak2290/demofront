@@ -1,6 +1,8 @@
 export const environment = {
   production: true,
   apiHeroku: 'https://proyectoestadisticas.herokuapp.com/api/',
+  // Proxy del chat IA (spec 006): Cloudflare Worker.
+  chatIaUrl: 'https://chat-ia-alberto.albon-marvel2290.workers.dev',
   firebase: {
     apiKey: "AIzaSyBil8mss8fev_ntDGqEIuMMd4L9OmZAG1A",
     authDomain: "cvweb-17bce.firebaseapp.com",

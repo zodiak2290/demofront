@@ -85,7 +85,10 @@ jobs:
       - name: Build Angular app
         run: npm run build -- --configuration production
 
+      # Production is deployed only from pushes to master.
+      # Pull requests use the dedicated preview-channel workflow.
       - name: Deploy to Firebase Hosting
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
