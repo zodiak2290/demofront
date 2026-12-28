@@ -10,6 +10,7 @@ export const ORIGENES_PERMITIDOS = [
   'https://albertomartinez.dev',
   'https://angulardemo-68c02.web.app',
   'https://angulardemo-68c02.firebaseapp.com',
+  'https://angulardemo-68c02-*',
 ];
 
 /**
