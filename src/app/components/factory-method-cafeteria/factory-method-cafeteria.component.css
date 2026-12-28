@@ -1,0 +1,13 @@
+/* Solo lo propio de Factory Method; el resto reutiliza los estilos de la
+   cafetería Decorator y el layout común de shared/componente-demo.css */
+.detalle-metodo {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0.75rem 0 0;
+  overflow-wrap: anywhere;
+}
+.detalle-metodo code {
+  color: #0369a1;
+  font-weight: 700;
+}

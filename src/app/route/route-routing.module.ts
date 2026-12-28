@@ -34,6 +34,13 @@ const routes: Routes = [
       ),
   },
   {
+    path: 'componentes/factory-method',
+    loadComponent: () =>
+      import('../components/factory-method-cafeteria/factory-method-cafeteria.component').then(
+        (m) => m.FactoryMethodCafeteriaComponent,
+      ),
+  },
+  {
     path: 'componentes/strategy',
     loadComponent: () =>
       import('../components/strategy-arena/strategy-arena.component').then(

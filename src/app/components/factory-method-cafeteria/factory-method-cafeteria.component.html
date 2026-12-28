@@ -1,0 +1,45 @@
+<main class="demo-pagina cafeteria">
+  <a class="volver" routerLink="/">← Volver a la landing</a>
+  <h1>Factory Method — Cafetería</h1>
+  <p class="intro">
+    Elige el método de preparación: cada subclase de Cafeteria decide qué bebida crear
+    sobrescribiendo crearBebida(), sin ifs en el cliente. Después, los ingredientes son los mismos
+    decoradores de la demo Decorator, reutilizados tal cual.
+  </p>
+  <div class="columnas">
+    <section class="tarjeta" aria-label="Elige método e ingredientes">
+      <h2>Método de preparación</h2>
+      <app-opcion-cafeteria
+        *ngFor="let m of metodos"
+        [nombre]="m.nombre"
+        [precio]="m.precioBase"
+        [activa]="m === metodo"
+        (seleccionar)="elegirMetodo(m)"
+      ></app-opcion-cafeteria>
+      <p class="detalle-metodo">
+        {{ metodo.detalle }} · fábrica activa: <code>{{ metodo.nombreFabrica }}</code>
+      </p>
+      <h2>Ingredientes (Decorator reutilizado)</h2>
+      <app-opcion-cafeteria
+        *ngFor="let i of ingredientes"
+        [nombre]="i.nombre"
+        [precio]="i.precio"
+        [activa]="estaActivo(i)"
+        (seleccionar)="alternar(i)"
+      ></app-opcion-cafeteria>
+      <p class="detalle-metodo">
+        Cada ingrediente envuelve la bebida que creó la fábrica, igual que en la demo Decorator.
+      </p>
+      <button type="button" class="reiniciar" (click)="reiniciar()">Reiniciar</button>
+    </section>
+    <section class="tarjeta" aria-label="Resumen">
+      <h2>Resultado de la fábrica</h2>
+      <p class="descripcion">{{ descripcion }}</p>
+      <p class="total">{{ total | number: '1.2-2' }} MXN</p>
+      <p class="detalle-metodo">
+        La primera fila del panel es la fábrica; las demás son los decoradores aplicados.
+      </p>
+      <app-panel-interno [capas]="capas" [cadenaCodigo]="cadenaCodigo"></app-panel-interno>
+    </section>
+  </div>
+</main>

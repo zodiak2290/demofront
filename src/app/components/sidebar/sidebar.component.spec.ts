@@ -33,6 +33,12 @@ describe('SidebarComponent', () => {
     expect(link).toBeTruthy();
   });
 
+  it('should contain a link to Factory Method (routerLink="/componentes/factory-method")', () => {
+    const link = fixture.debugElement.query(By.css('a[routerLink="/componentes/factory-method"]'));
+    expect(link).toBeTruthy();
+    expect(link.nativeElement.textContent).toContain('Factory Method — Cafetería');
+  });
+
   it('should display a smiley icon in the branding', () => {
     const icon = fixture.debugElement.query(By.css('.sidebar-brand-icon i.far.fa-grin'));
     expect(icon).toBeTruthy();
