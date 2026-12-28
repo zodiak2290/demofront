@@ -1176,29 +1176,6 @@
 .content-section { padding:76px 0; }
 .skills-section,.contact-section { background:color-mix(in srgb,var(--landing-card) 35%,var(--landing-bg)); }
 .section-heading h2 { letter-spacing:-.04em; }
-.projects-section { background:var(--landing-bg); }
-.projects-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
-.project-card { min-width:0; overflow:hidden; border:1px solid var(--landing-line); border-radius:18px; background:var(--landing-card); box-shadow:0 15px 38px rgba(0,0,0,.12); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
-.project-card:hover { transform:translateY(-5px); border-color:color-mix(in srgb,var(--landing-accent) 55%,var(--landing-line)); box-shadow:0 20px 45px rgba(0,0,0,.2); }
-.project-art { position:relative; display:flex; min-height:150px; align-items:flex-end; justify-content:space-between; overflow:hidden; padding:19px; color:#fff; background:radial-gradient(circle at 75% 35%,rgba(164,129,255,.8),transparent 23%),linear-gradient(135deg,#121b3b,#080d1b 70%); }
-.project-art::after { position:absolute; inset:0; background-image:radial-gradient(rgba(203,190,255,.55) .7px,transparent .7px); background-size:18px 18px; opacity:.28; content:''; }
-.project-art span,.project-art i { position:relative; z-index:1; }
-.project-art span { font:700 .68rem Consolas,monospace; letter-spacing:.14em; }
-.project-art i { font-size:2rem; color:#c7adff; filter:drop-shadow(0 0 12px rgba(177,135,255,.7)); }
-.project-art-dock { background:radial-gradient(circle at 72% 28%,rgba(49,176,224,.6),transparent 27%),linear-gradient(135deg,#10263f,#080d1b 72%); }
-.project-art-stocks { background:radial-gradient(circle at 75% 22%,rgba(47,209,157,.55),transparent 28%),linear-gradient(135deg,#112d32,#080d1b 72%); }
-.project-body { padding:20px; }
-.project-kicker { margin:0 0 9px; color:var(--landing-accent); font:700 .63rem Consolas,monospace; letter-spacing:.1em; }
-.project-body h3 { margin:0; color:var(--landing-text); font-size:1.15rem; font-weight:900; }
-.project-body > p:not(.project-kicker) { min-height:48px; margin:9px 0 16px; color:var(--landing-muted); font-size:.85rem; line-height:1.6; }
-.project-tags { display:flex; flex-wrap:wrap; gap:6px; }
-.project-tags span { border:1px solid var(--landing-line); border-radius:999px; padding:5px 9px; color:var(--landing-muted); background:var(--landing-bg); font-size:.68rem; font-weight:800; }
-.project-link { display:inline-flex; align-items:center; gap:8px; margin-top:19px; color:var(--landing-accent); font-size:.82rem; font-weight:850; text-decoration:none; }
-.project-link:hover { color:var(--landing-accent-2); }
-.about-language { display:inline-flex; margin-top:22px; border:1px solid var(--landing-line); border-radius:999px; padding:9px 13px; color:var(--landing-muted); background:var(--landing-card); font-size:.78rem; font-weight:800; }
-.experience-card,.skill-card,.about-point { box-shadow:0 14px 38px rgba(0,0,0,.08); }
-.experience-company-logo { border-color:transparent; background:transparent; }
-.landing-footer { background:var(--landing-bg); }
-@media (max-width:900px) { .hero-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.85fr); gap:18px; } .projects-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:700px) { .landing-container { width:min(100% - 36px,560px); } .hero-layout { grid-template-columns:1fr; } .hero-section { padding:54px 0 60px; } .profile-visual { min-height:390px; } .planet-core { width:150px; border-radius:28px; } .projects-grid { grid-template-columns:1fr; } .project-art { min-height:130px; } .hero-proof { gap:15px; } }
+@media (max-width:900px) { .hero-layout { grid-template-columns:minmax(0,1fr) minmax(300px,.85fr); gap:18px; } }
+@media (max-width:700px) { .landing-container { width:min(100% - 36px,560px); } .hero-layout { grid-template-columns:1fr; } .hero-section { padding:54px 0 60px; } .profile-visual { min-height:390px; } .planet-core { width:150px; border-radius:28px; } .hero-proof { gap:15px; } }
 @media (prefers-reduced-motion:reduce) { .planet-glow { animation:none; } .project-card { transition:none; } }
