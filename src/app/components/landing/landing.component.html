@@ -7,14 +7,17 @@
       </a>
 
       <nav class="desktop-nav" [attr.aria-label]="'landing.navigation' | translate">
-        <button type="button" class="nav-link" (click)="scrollTo('skills')">
-          {{ 'landing.skills.nav' | translate }}
-        </button>
-        <button type="button" class="nav-link" (click)="scrollTo('about')">
-          {{ 'landing.about.nav' | translate }}
+        <button type="button" class="nav-link" (click)="scrollTo('home')">
+          {{ 'landing.home.nav' | translate }}
         </button>
         <button type="button" class="nav-link" (click)="scrollTo('experience')">
           {{ 'landing.experience.nav' | translate }}
+        </button>
+        <button type="button" class="nav-link" (click)="scrollTo('projects')">
+          {{ 'landing.projects.nav' | translate }}
+        </button>
+        <button type="button" class="nav-link" (click)="scrollTo('about')">
+          {{ 'landing.about.nav' | translate }}
         </button>
         <button type="button" class="nav-link" (click)="scrollTo('contact')">
           {{ 'menu.contacto' | translate }}
@@ -54,7 +57,7 @@
   </header>
 
   <main>
-    <section class="hero-section">
+    <section id="home" class="hero-section">
       <div class="hero-orb orb-one" aria-hidden="true"></div>
       <div class="hero-orb orb-two" aria-hidden="true"></div>
       <div class="landing-container hero-layout">
@@ -69,14 +72,18 @@
           <p class="hero-description">{{ 'landing.description' | translate }}</p>
 
           <div class="hero-actions">
-            <a class="button button-primary" routerLink="/home">
-              {{ 'landing.enterPortfolio' | translate }}
+            <button type="button" class="button button-primary" (click)="scrollTo('projects')">
+              {{ 'landing.projects.cta' | translate }}
               <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </a>
-            <button type="button" class="button button-quiet" (click)="scrollTo('skills')">
-              {{ 'landing.exploreSkills' | translate }}
-              <i class="fas fa-chevron-down" aria-hidden="true"></i>
             </button>
+            <a class="button button-quiet" href="https://github.com/zodiak2290" target="_blank" rel="noopener noreferrer">
+              GitHub <i class="fab fa-github" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="hero-proof" aria-label="Professional focus">
+            <div><strong>Software</strong><span>Engineering</span></div>
+            <div><strong>AI</strong><span>Solutions</span></div>
+            <div><strong>Architecture</strong><span> & Systems</span></div>
           </div>
 
           <div class="social-links" *ngIf="socialLinks().length">
@@ -118,25 +125,12 @@
               </span>
             </span>
           </div>
-          <div class="profile-card">
-            <div class="card-topline">
-              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="card-label">{{ 'landing.cardLabel' | translate }}</span>
+          <div class="planet-core">
+            <span class="planet-glow" aria-hidden="true"></span>
+            <div class="planet-monogram">
+              <strong>AM</strong><span>&lt;/&gt;</span>
             </div>
-            <div class="profile-monogram" aria-hidden="true">{{ displayName().slice(0, 1) }}</div>
-            <p class="card-greeting">{{ 'landing.cardGreeting' | translate }}</p>
-            <h2>{{ displayName() }}</h2>
-            <p class="card-role">{{ displayRole() || ('landing.roleFallback' | translate) }}</p>
-            <div class="card-divider"></div>
-            <div class="card-detail">
-              <span class="detail-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
-              <span>{{ 'landing.cardFocus' | translate }}</span>
-            </div>
-            <div class="card-detail">
-              <span class="detail-icon"><i class="fas fa-globe" aria-hidden="true"></i></span>
-              <span>{{ 'landing.cardStack' | translate }}</span>
-            </div>
-            <div class="card-decoration" aria-hidden="true">{{ '{' }} {{ '}' }}</div>
+            <p>{{ 'landing.orbit.caption' | translate }}</p>
           </div>
         </aside>
       </div>
@@ -292,12 +286,55 @@
       </div>
     </section>
 
+    <section id="projects" class="content-section projects-section">
+      <div class="landing-container">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-accent">{{ 'landing.projects.eyebrow' | translate }}</p>
+          <h2>{{ 'landing.projects.title' | translate }}</h2>
+          <p>{{ 'landing.projects.description' | translate }}</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-art project-art-ai"><span>LOG / AI</span><i class="fas fa-shield-alt"></i></div>
+            <div class="project-body">
+              <p class="project-kicker">AI · OBSERVABILITY · SRE</p>
+              <h3>LogGuardian AI</h3>
+              <p>{{ 'landing.projects.logguardian' | translate }}</p>
+              <div class="project-tags"><span>Python</span><span>Docker</span><span>Prometheus</span><span>AI</span></div>
+              <a href="https://github.com/zodiak2290" target="_blank" rel="noopener noreferrer" class="project-link">GitHub <i class="fas fa-arrow-up-right-alt"></i></a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art project-art-dock"><span>NOVA / DOCK</span><i class="fas fa-layer-group"></i></div>
+            <div class="project-body">
+              <p class="project-kicker">DESKTOP · PRODUCTIVITY</p>
+              <h3>Nova Dock</h3>
+              <p>{{ 'landing.projects.novadock' | translate }}</p>
+              <div class="project-tags"><span>.NET</span><span>C#</span><span>Windows</span></div>
+              <a href="https://github.com/zodiak2290/nova-dock" target="_blank" rel="noopener noreferrer" class="project-link">GitHub <i class="fas fa-arrow-up-right-alt"></i></a>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-art project-art-stocks"><span>NOVA / MARKETS</span><i class="fas fa-chart-line"></i></div>
+            <div class="project-body">
+              <p class="project-kicker">FINTECH · DATA</p>
+              <h3>Nova Stocks</h3>
+              <p>{{ 'landing.projects.novastocks' | translate }}</p>
+              <div class="project-tags"><span>Angular</span><span>TypeScript</span><span>Firebase</span></div>
+              <a href="https://github.com/zodiak2290/nova-stocks" target="_blank" rel="noopener noreferrer" class="project-link">GitHub <i class="fas fa-arrow-up-right-alt"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="about" class="content-section about-section">
       <div class="landing-container about-layout">
         <div class="section-heading">
           <p class="eyebrow eyebrow-accent">{{ 'landing.about.eyebrow' | translate }}</p>
           <h2>{{ 'landing.about.title' | translate }}</h2>
           <p>{{ 'landing.about.description' | translate }}</p>
+          <div class="about-language">{{ 'landing.about.languages' | translate }}</div>
         </div>
         <div class="about-points">
           <article class="about-point">
@@ -352,7 +389,7 @@
         <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
         <span>{{ displayName() }}</span>
       </a>
-      <span>{{ 'landing.footer' | translate }} {{ year }}</span>
+      <span>{{ 'landing.footer' | translate }} {{ year }} · albertomartinez.dev</span>
     </div>
   </footer>
   <app-boton-chat-flotante></app-boton-chat-flotante>
