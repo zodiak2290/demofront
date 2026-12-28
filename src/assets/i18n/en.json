@@ -6,19 +6,16 @@
   "menu.estudios": "Education",
   "menu.inproress": "Work in Progress",
   "home.habilidades": "Skills",
-  "menu.contacto":"Contact",
-  "menu.components":"Components",
+  "menu.contacto": "Contact",
+  "menu.components": "Components",
   "menu.formBuilder": "Form Builder",
   "lenguajes.en": "English",
   "lenguajes.es": "Spanish",
-
   "sidebar.menu.profile": "Profile",
   "sidebar.menu.settings": "Settings",
   "sidebar.menu.activity": "Activity Log",
   "sidebar.menu.logout": "Logout",
   "sidebar.menu.login": "Login",
-
-
   "topbar.notificaciones.creatividad": "Creativity",
   "topbar.notificaciones.creatividad.text": "Creativity can be the solution to most problems!",
   "topbar.notificaciones.puntualidad": "Puntuality",
@@ -28,43 +25,37 @@
   "topbar.notificaciones.workteam": "Teamwork",
   "topbar.notificaciones.workteam.text": "The good relationship between the different members of the team is essential.",
   "topbar.notificaciones.service": "Excellent service",
-
   "topbar.menu.openCV": "Open CV WORD",
   "topbar.news.label": "News CNN",
-  "topbar.news.readMore":  "Read More",
-
-
+  "topbar.news.readMore": "Read More",
   "contacto.name": "Name",
   "contacto.email": "Email",
   "contacto.subject": "Subject",
   "contacto.message": "Message",
-  "contacto.send":"Send",
-  "contacto.sending":"Sending…",
-  "contacto.me" : "Contact me",
-  "contacto.subject.required":"Subject is required",
-  "contacto.subject.minlength":"Subject must be at least 6 characters",
-  "contacto.subject.maxlength":"Subject must not exceed 30 characters",
-
-  "contacto.email.required":"Email is required",
-  "contacto.email.email":"Email is invalid",
-
-  "contacto.name.required":"Name is required",
-
-  "contacto.message.required":"Message is required",
-  "contacto.message.minlength":"Message must be at least 10 characters",
-  "contacto.message.maxlength":"Message must not exceed 200 characters",
-
+  "contacto.send": "Send",
+  "contacto.sending": "Sending…",
+  "contacto.me": "Contact me",
+  "contacto.subject.required": "Subject is required",
+  "contacto.subject.minlength": "Subject must be at least 6 characters",
+  "contacto.subject.maxlength": "Subject must not exceed 30 characters",
+  "contacto.email.required": "Email is required",
+  "contacto.email.email": "Email is invalid",
+  "contacto.name.required": "Name is required",
+  "contacto.message.required": "Message is required",
+  "contacto.message.minlength": "Message must be at least 10 characters",
+  "contacto.message.maxlength": "Message must not exceed 200 characters",
   "settings.prefereces": "User Preferences",
   "settings.prefereces.language": "Language",
   "settings.theme": "Theme",
   "settings.theme.dark": "Dark Mode",
   "settings.theme.light": "Light Mode",
   "menu.coverage": "Coverage Report",
-
   "landing": {
     "brand": "Go to home",
     "navigation": "Main navigation",
-    "components": { "nav": "Components" },
+    "components": {
+      "nav": "Components"
+    },
     "skills": {
       "nav": "Skills",
       "eyebrow": "What I do",
@@ -83,7 +74,8 @@
       "pointTwoTitle": "Continuous learning",
       "pointTwoText": "I explore tools and best practices to keep growing and deliver up-to-date solutions.",
       "pointThreeTitle": "Collaborative work",
-      "pointThreeText": "I value communication, collaboration, and attention to detail throughout every stage of development."
+      "pointThreeText": "I value communication, collaboration, and attention to detail throughout every stage of development.",
+      "languages": "Native Spanish · Intermediate English (B1)"
     },
     "experience": {
       "nav": "Experience",
@@ -127,9 +119,24 @@
       "title": "Explore my experience",
       "description": "Visit the portfolio to learn more about my profile, experience, and projects."
     },
-    "footer": "Made with care."
+    "footer": "Made with care.",
+    "home": {
+      "nav": "Home"
+    },
+    "orbit": {
+      "caption": "Engineering · AI · Systems"
+    },
+    "projects": {
+      "nav": "Projects",
+      "eyebrow": "Selected work",
+      "title": "Featured projects",
+      "description": "Products and experiments where I turn real problems into software solutions.",
+      "cta": "Explore projects",
+      "logguardian": "Intelligent log analysis to detect, correlate, and understand technical incidents.",
+      "novadock": "A minimal dock designed to improve productivity and the Windows desktop experience.",
+      "novastocks": "An interface to follow stocks, ETFs, REITs, and other investment instruments."
+    }
   },
-
   "form": {
     "text": "Text",
     "textarea": "Textarea",
@@ -154,6 +161,4 @@
     "cancel": "Cancel",
     "save": "Save"
   }
-
-
 }
