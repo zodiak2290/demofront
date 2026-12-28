@@ -125,6 +125,17 @@
     },
     "orbit": {
       "caption": "Ingeniería · IA · Sistemas"
+    },
+    "projects": {
+      "nav": "Proyectos",
+      "eyebrow": "Trabajo seleccionado",
+      "title": "Proyectos destacados",
+      "description": "Productos y experimentos donde convierto problemas reales en soluciones de software.",
+      "private": "Privado",
+      "caseStudy": "Caso de estudio",
+      "logguardian": "Agente que analiza logs de Docker, detecta incidentes y genera diagnósticos y recomendaciones con IA.",
+      "novadock": "Dock flotante para Windows con acceso rápido a aplicaciones y opción de inicio automático.",
+      "novastocks": "Aplicación de escritorio para listas de seguimiento y portafolios, con cotizaciones y cálculos de rendimiento."
     }
   },
   "form": {
