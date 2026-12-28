@@ -1,7 +1,10 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { Bebida, Cafe, Frappe, INGREDIENTES, OpcionIngrediente, Capa } from './bebida';
+import { Bebida, Capa, OpcionIngrediente } from './interfaces/bebida.interface';
+import { Cafe } from './clases/cafe';
+import { Frappe } from './clases/frappe';
+import { INGREDIENTES } from './constantes/ingredientes.constantes';
 
 // Componente reutilizable: botón de opción seleccionable.
 @Component({
@@ -73,7 +76,7 @@ export class PanelInternoComponent {
   standalone: true,
   imports: [CommonModule, RouterLink, OpcionCafeteriaComponent, PanelInternoComponent],
   templateUrl: './decorator-cafeteria.component.html',
-  styleUrls: ['./decorator-cafeteria.component.css'],
+  styleUrls: ['../../shared/componente-demo.css', './decorator-cafeteria.component.css'],
 })
 export class DecoratorCafeteriaComponent {
   readonly ingredientes = INGREDIENTES;

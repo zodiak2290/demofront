@@ -6,6 +6,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 //components
 import { AppComponent } from './app.component';
 import { HomeComponent } from './components/home/home.component';
+import { ChatIaComponent } from './components/chat-ia/chat-ia.component';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
 //guards
@@ -71,6 +72,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     ToastrModule.forRoot(),
     FormulariosModule,
     GraficosModule,
+    ChatIaComponent,
   ],
   providers: [RutaGuard, DatePipe, provideHttpClient(withInterceptorsFromDi())],
 })

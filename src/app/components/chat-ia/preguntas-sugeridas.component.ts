@@ -1,0 +1,30 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+// Componente reutilizable: botones de preguntas sugeridas.
+@Component({
+  selector: 'app-preguntas-sugeridas',
+  standalone: true,
+  imports: [CommonModule],
+  template: `
+    <div class="chips" role="group" [attr.aria-label]="etiqueta">
+      <button type="button" *ngFor="let pregunta of preguntas"
+        [disabled]="deshabilitado" (click)="elegir.emit(pregunta)">
+        {{ pregunta }}
+      </button>
+    </div>`,
+  styles: [`
+    .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+    button{min-height:44px;padding:.55rem .9rem;border:1.5px solid #bae6fd;border-radius:999px;
+      background:#f0f9ff;color:#0369a1;font-size:.95rem;cursor:pointer;
+      transition:border-color .15s ease,background .15s ease}
+    button:hover:not(:disabled){border-color:#38bdf8;background:#e0f2fe}
+    button:disabled{opacity:.55;cursor:default}
+    button:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}`],
+})
+export class PreguntasSugeridasComponent {
+  @Input() preguntas: string[] = [];
+  @Input() etiqueta = '';
+  @Input() deshabilitado = false;
+  @Output() elegir = new EventEmitter<string>();
+}

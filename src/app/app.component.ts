@@ -51,6 +51,7 @@ export class AppComponent implements OnInit {
     this._router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.isLandingPage = this.isRootUrl(event.urlAfterRedirects);
+        this.closeSidebarOnMobile();
         if (environment.production) {
           window.gtag('config', environment.firebase.measurementId, {
             page_path: event.urlAfterRedirects,
@@ -95,6 +96,20 @@ export class AppComponent implements OnInit {
         }
       });
     });
+  }
+
+  // En móvil el sidebar abierto es un drawer sobre el contenido
+  // (app.component.css); al navegar se cierra para no tapar la página.
+  // En escritorio .toggled es el modo mini y se respeta.
+  private closeSidebarOnMobile() {
+    if (typeof window === 'undefined' || window.innerWidth >= 768) {
+      return;
+    }
+    const sidebar = this.el.nativeElement.querySelector('.sidebar');
+    this.renderer.removeClass(document.body, 'sidebar-toggled');
+    if (sidebar) {
+      this.renderer.removeClass(sidebar, 'toggled');
+    }
   }
 
   loadGoogleAnalytics(measurementId: string) {
