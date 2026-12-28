@@ -853,7 +853,8 @@
   gap: 7px;
   margin-top: 18px;
 }
-.experience-chip {
+.experience-chip,
+.project-tags span {
   border: 1px solid var(--landing-line);
   border-radius: 999px;
   padding: 5px 9px;
@@ -1201,7 +1202,6 @@
 .project-status { flex:0 0 auto; border:1px solid var(--landing-line); border-radius:999px; padding:4px 8px; color:var(--landing-muted); font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
 .project-body > p:not(.project-kicker) { min-height:58px; margin:9px 0 16px; color:var(--landing-muted); font-size:.84rem; line-height:1.6; }
 .project-tags { display:flex; flex-wrap:wrap; gap:6px; }
-.project-tags span { border:1px solid var(--landing-line); border-radius:999px; padding:5px 9px; color:var(--landing-muted); background:var(--landing-bg); font-size:.68rem; font-weight:800; }
 .project-link,.project-private-note { display:inline-flex; align-items:center; gap:8px; margin-top:19px; color:var(--landing-accent); font-size:.82rem; font-weight:850; text-decoration:none; }
 .project-link:hover { color:var(--landing-accent-2); }
 .project-private-note { color:var(--landing-muted); }
