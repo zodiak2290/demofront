@@ -135,7 +135,9 @@
       "caseStudy": "Caso de estudio",
       "logguardian": "Agente que analiza logs de Docker, detecta incidentes y genera diagnósticos y recomendaciones con IA.",
       "novadock": "Dock flotante para Windows con acceso rápido a aplicaciones y opción de inicio automático.",
-      "novastocks": "Aplicación de escritorio para listas de seguimiento y portafolios, con cotizaciones y cálculos de rendimiento."
+      "novastocks": "Aplicación de escritorio para listas de seguimiento y portafolios, con cotizaciones y cálculos de rendimiento.",
+      "novamonitor": "Widget de escritorio para Windows que muestra en tiempo real el uso de CPU, memoria, GPU, disco, red y batería.",
+      "cleanapi": "API REST de ejemplo con arquitectura limpia y separación por capas, autenticación JWT, persistencia PostgreSQL, caché, almacenamiento y observabilidad."
     }
   },
   "form": {
