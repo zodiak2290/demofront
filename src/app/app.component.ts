@@ -1,10 +1,12 @@
 import { Component, OnInit, DoCheck, ViewChild, Renderer2, ElementRef } from '@angular/core';
 import { UserService } from './services/user/user.service';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { environment } from 'src/environments/environment';
 import { LanguageService } from './services/language/language.service';
 import { ThemeService } from './services/theme/theme.service';
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { SidebarComponent } from './components/sidebar/sidebar.component';
+import { TopBarComponent } from './components/top-bar/top-bar.component';
 declare global {
   interface Window {
     gtag: (...args: any[]) => void;
@@ -33,6 +35,7 @@ declare global {
       transition('open <=> closed', [animate('300ms ease-in-out')]),
     ]),
   ],
+  imports: [SidebarComponent, TopBarComponent, RouterOutlet],
 })
 export class AppComponent implements OnInit {
   public title: string;

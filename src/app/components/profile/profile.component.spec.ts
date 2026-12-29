@@ -10,9 +10,8 @@ describe('ProfileComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ ProfileComponent, DatosPersonalesComponent, RedesSocialesComponent ]
-    })
-    .compileComponents();
+      imports: [ProfileComponent, DatosPersonalesComponent, RedesSocialesComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {

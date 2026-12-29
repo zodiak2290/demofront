@@ -30,8 +30,7 @@ import { registerLocaleData } from '@angular/common';
 import localeEn from '@angular/common/locales/en';
 import localeEs from '@angular/common/locales/es';
 import { ToastrModule } from 'ngx-toastr';
-import { FormulariosModule } from './modules/formularios/formularios.module';
-import { GraficosModule } from './modules/graficos/graficos.module';
+
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 registerLocaleData(localeEn, 'en');
@@ -41,39 +40,3 @@ registerLocaleData(localeEs, 'es');
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http);
 }
-
-@NgModule({
-  declarations: [
-    AppComponent,
-    LoginComponent,
-    RegisterComponent,
-    HomeComponent,
-    SidebarComponent,
-    TopBarComponent,
-    DatosPersonalesComponent,
-    SeccionIdiomasComponent,
-    RedesSocialesComponent,
-    ProfileComponent,
-    TimelineComponent,
-    LocalizeDatePipe,
-  ],
-  bootstrap: [AppComponent],
-  imports: [
-    AppRoutingModule,
-    BrowserAnimationsModule,
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient],
-      },
-    }),
-    FontAwesomeModule,
-    ToastrModule.forRoot(),
-    FormulariosModule,
-    GraficosModule,
-    ChatIaComponent,
-  ],
-  providers: [RutaGuard, DatePipe, provideHttpClient(withInterceptorsFromDi())],
-})
-export class AppModule {}
