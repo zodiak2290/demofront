@@ -1168,7 +1168,7 @@
 .tech-orbit { width:var(--orbit-width,108%); height:var(--orbit-height,60%); }
 .tech-particle { max-width:155px; overflow:visible; border-color:rgba(169,137,255,.4); padding:8px 12px; color:#f7f5ff; background:#10152a; box-shadow:0 0 20px rgba(130,92,255,.2); font-size:.7rem; }
 .tech-particle i { color:var(--landing-accent-2); }
-.planet-core { position:relative; z-index:3; display:grid; width:190px; aspect-ratio:1; place-content:center; justify-items:center; gap:10px; border:1px solid rgba(172,137,255,.78); border-radius:35px; background:linear-gradient(145deg,#151331,#090d1d 70%); box-shadow:0 0 0 9px rgba(151,112,255,.07),0 0 70px rgba(125,87,255,.46),inset 0 0 30px rgba(151,112,255,.15); transform:rotate(-5deg); }
+.planet-core { position:relative; z-index:3; display:grid; width:202px; aspect-ratio:1; place-content:center; justify-items:center; gap:10px; border:1px solid rgba(172,137,255,.78); border-radius:101px; background:linear-gradient(145deg,#151331,#090d1d 70%); box-shadow:0 0 0 9px rgba(151,112,255,.07),0 0 70px rgba(125,87,255,.46),inset 0 0 30px rgba(151,112,255,.15); transform:rotate(-5deg); }
 .planet-monogram { display:flex; align-items:baseline; gap:7px; color:#c8b5ff; font-size:2.3rem; font-weight:950; letter-spacing:-.07em; }
 .planet-monogram span { color:#8be3f6; font:700 1.05rem Consolas,monospace; }
 .planet-core p { margin:0; color:#a8aac9; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; }
