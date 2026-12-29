@@ -1,14 +1,14 @@
 import { Component, effect, inject, OnInit } from '@angular/core';
 import { SocialIconService } from 'src/app/services/social-icon/social-icon.service';
 import { UserService } from 'src/app/services/user/user.service';
-import { NgIf, NgFor } from '@angular/common';
+
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 @Component({
   selector: 'app-redes-sociales',
   templateUrl: './redes-sociales.component.html',
   styleUrls: ['./redes-sociales.component.css'],
-  imports: [NgIf, NgFor, FaIconComponent],
+  imports: [FaIconComponent],
 })
 export class RedesSocialesComponent {
   data!: Record<string, any>;

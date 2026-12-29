@@ -1,23 +1,22 @@
-import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FormField } from '../../interfaces/form.-field.interface';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-field-editor',
-  imports: [CommonModule, FormsModule, TranslateModule],
+  imports: [FormsModule, TranslateModule],
   templateUrl: './field-editor.component.html',
   styleUrls: ['./field-editor.component.css'],
 })
 export class FieldEditorComponent implements OnInit, OnChanges {
+  private translate = inject(TranslateService);
+
   @Input() field!: FormField;
   @Output() saveChanges = new EventEmitter<FormField>();
   @Output() cancelReq = new EventEmitter<void>();
 
   editedField: FormField = {} as FormField;
-
-  constructor(private translate: TranslateService) {}
 
   ngOnInit() {
     if (this.editedField?.label) {

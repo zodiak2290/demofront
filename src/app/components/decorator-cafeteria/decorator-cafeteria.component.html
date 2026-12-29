@@ -1,17 +1,34 @@
 <main class="demo-pagina cafeteria">
   <a class="volver" routerLink="/">← Volver a la landing</a>
   <h1>Decorator — Cafetería</h1>
-  <p class="intro">Arma tu bebida: cada ingrediente es un decorador que envuelve la bebida anterior y suma su costo.</p>
+  <p class="intro">
+    Arma tu bebida: cada ingrediente es un decorador que envuelve la bebida anterior y suma su
+    costo.
+  </p>
   <div class="columnas">
     <section class="tarjeta" aria-label="Arma tu bebida">
       <h2>Base</h2>
-      <app-opcion-cafeteria nombre="Café" [precio]="35" [activa]="baseId === 'cafe'"
-        (seleccionar)="elegirBase('cafe')"></app-opcion-cafeteria>
-      <app-opcion-cafeteria nombre="Frappé" [precio]="50" [activa]="baseId === 'frappe'"
-        (seleccionar)="elegirBase('frappe')"></app-opcion-cafeteria>
+      <app-opcion-cafeteria
+        nombre="Café"
+        [precio]="35"
+        [activa]="baseId === 'cafe'"
+        (seleccionar)="elegirBase('cafe')"
+      ></app-opcion-cafeteria>
+      <app-opcion-cafeteria
+        nombre="Frappé"
+        [precio]="50"
+        [activa]="baseId === 'frappe'"
+        (seleccionar)="elegirBase('frappe')"
+      ></app-opcion-cafeteria>
       <h2>Ingredientes</h2>
-      <app-opcion-cafeteria *ngFor="let i of ingredientes" [nombre]="i.nombre" [precio]="i.precio"
-        [activa]="estaActivo(i)" (seleccionar)="alternar(i)"></app-opcion-cafeteria>
+      @for (i of ingredientes; track i) {
+        <app-opcion-cafeteria
+          [nombre]="i.nombre"
+          [precio]="i.precio"
+          [activa]="estaActivo(i)"
+          (seleccionar)="alternar(i)"
+        ></app-opcion-cafeteria>
+      }
       <button type="button" class="reiniciar" (click)="reiniciar()">Reiniciar</button>
     </section>
     <section class="tarjeta" aria-label="Resumen">

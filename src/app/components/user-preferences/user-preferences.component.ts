@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { LANGUAGES } from 'src/app/enums/languages.enum';
@@ -13,15 +13,15 @@ import { ThemeService } from 'src/app/services/theme/theme.service';
   styleUrl: './user-preferences.component.css',
 })
 export class UserPreferencesComponent {
+  private themeService = inject(ThemeService);
+  private languageService = inject(LanguageService);
+
   selectedLanguage = LANGUAGES.SPANISH;
   selectedTheme = THEMES.LIGHT;
   LANGUAGES = LANGUAGES;
   THEMES = THEMES;
 
-  constructor(
-    private themeService: ThemeService,
-    private languageService: LanguageService,
-  ) {
+  constructor() {
     this.selectedTheme = this.themeService.getCurrentTheme();
     this.selectedLanguage = this.languageService.getLang();
   }

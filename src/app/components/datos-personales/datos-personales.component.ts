@@ -1,13 +1,12 @@
 import { Component, effect, inject, input, OnInit } from '@angular/core';
 import { UserService } from 'src/app/services/user/user.service';
 import { FIELD_LABELS } from 'src/app/shared/constants/field-labels';
-import { NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault } from '@angular/common';
 
 @Component({
   selector: 'app-datos-personales',
   templateUrl: './datos-personales.component.html',
   styleUrls: ['./datos-personales.component.css'],
-  imports: [NgIf, NgFor, NgSwitch, NgSwitchCase, NgSwitchDefault],
+  imports: [],
 })
 export class DatosPersonalesComponent {
   data!: Record<string, any>;

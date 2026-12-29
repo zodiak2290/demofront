@@ -1,11 +1,11 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { MensajeChat } from './interfaces/chat.interface';
 
 // Componente reutilizable: una burbuja del historial del chat.
 @Component({
   selector: 'app-mensaje-chat',
-  imports: [CommonModule],
+  imports: [],
   template: ` <article
     class="burbuja"
     [class.mia]="mensaje.rol === 'usuario'"

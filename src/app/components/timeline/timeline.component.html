@@ -2,31 +2,36 @@
   <div class="row">
     <div class="col-md-12">
       <div class="main-timeline8">
-        <div
-          class="timeline"
-          *ngFor="let empresa of empresas; let i = index"
-          #timelineEl
-          [ngClass]="{ 'fade-up-delay': true, visible: visibleItems[i] }"
-          [style.transitionDelay]="50 + 'ms'"
-        >
-          <span class="timeline-icon"></span>
-          <span class="year">
-            {{ formatDate(empresa.fechaInicial) }} -
-            {{ isCurrent(empresa) ? 'Actualidad' : formatDate(empresa.fechaFin) }}
-          </span>
-          <div class="timeline-content">
-            <h3 class="title">
-              {{ empresa.puesto || empresa.cargo || empresa.nombre || 'Experiencia profesional' }}
-            </h3>
-            <p class="description">
-              <strong *ngIf="empresa.puesto || empresa.cargo">{{ empresa.nombre }}. </strong>
-              {{ empresa.descripcionEmpleo }}
-              <span *ngIf="empresa.tecnologias">
-                {{ empresa.tecnologias.join(', ') }}
-              </span>
-            </p>
+        @for (empresa of empresas; track empresa; let i = $index) {
+          <div
+            class="timeline"
+            #timelineEl
+            [ngClass]="{ 'fade-up-delay': true, visible: visibleItems[i] }"
+            [style.transitionDelay]="50 + 'ms'"
+          >
+            <span class="timeline-icon"></span>
+            <span class="year">
+              {{ formatDate(empresa.fechaInicial) }} -
+              {{ isCurrent(empresa) ? 'Actualidad' : formatDate(empresa.fechaFin) }}
+            </span>
+            <div class="timeline-content">
+              <h3 class="title">
+                {{ empresa.puesto || empresa.cargo || empresa.nombre || 'Experiencia profesional' }}
+              </h3>
+              <p class="description">
+                @if (empresa.puesto || empresa.cargo) {
+                  <strong>{{ empresa.nombre }}. </strong>
+                }
+                {{ empresa.descripcionEmpleo }}
+                @if (empresa.tecnologias) {
+                  <span>
+                    {{ empresa.tecnologias.join(', ') }}
+                  </span>
+                }
+              </p>
+            </div>
           </div>
-        </div>
+        }
       </div>
     </div>
   </div>

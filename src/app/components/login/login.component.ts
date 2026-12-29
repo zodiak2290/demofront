@@ -4,16 +4,18 @@ import { UserModel } from '../../modelos/user';
 import { UserService } from '../../services/user/user.service';
 import { ToastrService } from 'ngx-toastr';
 import { FormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
+
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
-  imports: [FormsModule, RouterLink, NgIf, TranslatePipe],
+  imports: [FormsModule, RouterLink, TranslatePipe],
 })
 export class LoginComponent {
+  private _router = inject(Router);
+
   private mensaje: string;
   public user: UserModel;
   ingresando: boolean = false;
@@ -21,7 +23,7 @@ export class LoginComponent {
   private toastr = inject(ToastrService);
   private _userService = inject(UserService);
 
-  constructor(private _router: Router) {
+  constructor() {
     this.user = new UserModel('', '', '', '', '', '', '');
   }
 
