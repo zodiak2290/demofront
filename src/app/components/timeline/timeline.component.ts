@@ -6,6 +6,7 @@ import {
   QueryList,
   ViewChildren,
   inject,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { Subscription } from 'rxjs';
 import {
@@ -21,6 +22,7 @@ import { NgClass } from '@angular/common';
   selector: 'app-timeline',
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NgClass],
 })
 export class TimelineComponent implements OnInit, OnDestroy {

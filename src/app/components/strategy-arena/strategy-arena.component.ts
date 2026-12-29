@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
 import { OpcionArma, ResultadoAtaque } from './interfaces/arma-strategy.interface';
@@ -21,6 +21,7 @@ import { PERSONAJES } from './constantes/personajes.constantes';
     <span class="nombre">{{ nombre }}</span>
     <span class="detalle">{{ detalle }}</span>
   </button>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .opcion {
@@ -89,6 +90,7 @@ export class OpcionStrategyComponent {
       <div class="relleno" [class.baja]="porcentaje <= 30" [style.width.%]="porcentaje"></div>
     </div>
     <p class="texto">{{ vida }} / {{ maxima }} HP</p>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .barra {
@@ -140,6 +142,7 @@ export class BarraVidaComponent {
       }
     </ol>
   </section>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .panel {
@@ -200,6 +203,7 @@ export class PanelRegistroComponent {
   selector: 'app-strategy-arena',
   imports: [RouterLink, OpcionStrategyComponent, BarraVidaComponent, PanelRegistroComponent],
   templateUrl: './strategy-arena.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../../shared/componente-demo.css', './strategy-arena.component.css'],
 })
 export class StrategyArenaComponent {

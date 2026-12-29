@@ -1,6 +1,6 @@
 # DemoFront — Portafolio personal de Alberto Martínez
 
-Portafolio web de Alberto Martínez, Fullstack Developer (Angular/TypeScript y Java/Spring Boot), construido con **Angular 21.2** y desplegado en Firebase Hosting.
+Portafolio web de Alberto Martínez, Fullstack Developer (Angular/TypeScript y Java/Spring Boot), construido con **Angular 22** y desplegado en Firebase Hosting.
 
 ## Demo en vivo
 
@@ -30,7 +30,7 @@ También disponible en Firebase:
 
 ## Tecnologías
 
-* Angular 21.2 (componentes standalone)
+* Angular 22 (componentes standalone)
 * TypeScript
 * Firebase Hosting y AngularFire
 * Cloudflare Worker (proxy del chat IA)
@@ -38,7 +38,7 @@ También disponible en Firebase:
 
 ## Requisitos
 
-* Node.js `^20.19.0`, `^22.12.0` o `>=24.0.0`, y npm 8 o superior.
+* Node.js `^22.22.3`, `^24.15.0` o `^26.0.0`, y npm 8 o superior.
 
 ## Instalación y uso
 

@@ -2,7 +2,13 @@ import { TestBed } from '@angular/core/testing';
 
 import { FeedsService } from './feeds.service';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
-import { HttpClient, HttpParams, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpParams,
+  provideHttpClient,
+  withInterceptorsFromDi,
+  withXhr,
+} from '@angular/common/http';
 import { of } from 'rxjs';
 
 describe('FeedsService', () => {
@@ -10,9 +16,12 @@ describe('FeedsService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [],
+      providers: [
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+      ],
+    });
     service = TestBed.inject(FeedsService);
   });
 
@@ -21,19 +30,20 @@ describe('FeedsService', () => {
   });
 
   it('should fetch news from VUE', () => {
-    const mockResponse = { title: 'Test News',
-      description: "string",
+    const mockResponse = {
+      title: 'Test News',
+      description: 'string',
       enableGlobalSettings: true,
-      feedUrl: "string",
-      generator: "string",
-      id: "string",
-      imageUrl: "string",
+      feedUrl: 'string',
+      generator: 'string',
+      id: 'string',
+      imageUrl: 'string',
       items: [],
-      lastBuildDate: "string",
-      settings: "string",
-      siteUrl: "string",
-      tags: []
-     };
+      lastBuildDate: 'string',
+      settings: 'string',
+      siteUrl: 'string',
+      tags: [],
+    };
     const http = TestBed.inject(HttpClient);
     const httpMock = TestBed.inject(HttpClient);
 
@@ -43,7 +53,7 @@ describe('FeedsService', () => {
       expect(response).toEqual(mockResponse);
     });
 
-    expect(httpMock.get).toHaveBeenCalledWith("https://rss.app/feeds/hmsyAr3PyniBpmOd.json");
+    expect(httpMock.get).toHaveBeenCalledWith('https://rss.app/feeds/hmsyAr3PyniBpmOd.json');
   });
 
   it('should fetch market data with params', () => {
@@ -58,6 +68,6 @@ describe('FeedsService', () => {
       expect(response).toEqual(mockResponse);
     });
 
-    expect(httpMock.get).toHaveBeenCalledWith("http://api.marketstack.com/v1/eod", { params });
+    expect(httpMock.get).toHaveBeenCalledWith('http://api.marketstack.com/v1/eod', { params });
   });
 });

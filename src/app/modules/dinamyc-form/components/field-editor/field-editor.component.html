@@ -17,7 +17,7 @@
             <label class="form-label">{{ 'editor.options' | translate }}</label>
             <input
               class="form-control"
-              [ngModel]="editedField.options?.join(', ')"
+              [ngModel]="$safeNavigationMigration(editedField.options?.join(', '))"
               (ngModelChange)="updateOptions($event)"
             />
           </div>

@@ -5,7 +5,12 @@ import { HttpLoaderFactory } from './app/app.module';
 import { environment } from './environments/environment';
 import { RutaGuard } from './app/validacion/ruta.guard';
 import { DatePipe } from '@angular/common';
-import { provideHttpClient, withInterceptorsFromDi, HttpClient } from '@angular/common/http';
+import {
+  provideHttpClient,
+  withInterceptorsFromDi,
+  HttpClient,
+  withXhr,
+} from '@angular/common/http';
 import { AppRoutingModule } from './app/route/route-routing.module';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
@@ -36,7 +41,7 @@ bootstrapApplication(AppComponent, {
     ),
     RutaGuard,
     DatePipe,
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideAnimations(),
   ],
 }).catch((err) => console.error(err));

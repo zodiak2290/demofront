@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   AbstractControl,
   UntypedFormBuilder,
@@ -19,6 +19,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './contacto.component.html',
   styleUrls: ['../../shared/landing-theme.css', './contacto.component.css'],
   imports: [FormsModule, ReactiveFormsModule, NgClass, TranslatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })
 export class ContactoComponent implements OnInit {

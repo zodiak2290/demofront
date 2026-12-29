@@ -7,7 +7,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import * as firebaseDatabase from 'firebase/database';
 import { ContactoService } from 'src/app/services/contacto/contacto.service';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 describe('ContactoComponent', () => {
   let component: ContactoComponent;
   let fixture: ComponentFixture<ContactoComponent>;
@@ -31,7 +31,7 @@ describe('ContactoComponent', () => {
       providers: [
         { provide: ToastrService, useValue: toastrMock },
         { provide: ContactoService, useValue: contactoServiceMock },
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
         provideHttpClientTesting(),
       ],
     }).compileComponents();

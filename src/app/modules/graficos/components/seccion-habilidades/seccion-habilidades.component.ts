@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, inject } from '@angular/core';
+import { AfterViewInit, Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import * as am4core from '@amcharts/amcharts4/core';
 import * as am4charts from '@amcharts/amcharts4/charts';
 import am4themes_animated from '@amcharts/amcharts4/themes/animated';
@@ -14,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-seccion-habilidades',
   templateUrl: './seccion-habilidades.component.html',
   styleUrls: ['./seccion-habilidades.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TranslatePipe],
 })
 export class SeccionHabilidadesComponent implements AfterViewInit {

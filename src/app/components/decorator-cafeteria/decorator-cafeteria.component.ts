@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Bebida, Capa, OpcionIngrediente } from './interfaces/bebida.interface';
@@ -20,6 +20,7 @@ import { INGREDIENTES } from './constantes/ingredientes.constantes';
     <span>{{ nombre }}</span>
     <strong>{{ precio | number: '1.2-2' }} MXN</strong>
   </button>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .opcion {
@@ -86,6 +87,7 @@ export class OpcionCafeteriaComponent {
     </ol>
     <pre><code>{{ cadenaCodigo }}</code></pre>
   </section>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .panel {
@@ -167,6 +169,7 @@ export class PanelInternoComponent {
   selector: 'app-decorator-cafeteria',
   imports: [CommonModule, RouterLink, OpcionCafeteriaComponent, PanelInternoComponent],
   templateUrl: './decorator-cafeteria.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../../shared/componente-demo.css', './decorator-cafeteria.component.css'],
 })
 export class DecoratorCafeteriaComponent {

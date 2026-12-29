@@ -1,4 +1,13 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, inject } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  inject,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FormField } from '../../interfaces/form.-field.interface';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -7,6 +16,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
   selector: 'app-field-editor',
   imports: [FormsModule, TranslateModule],
   templateUrl: './field-editor.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./field-editor.component.css'],
 })
 export class FieldEditorComponent implements OnInit, OnChanges {

@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, OnInit } from '@angular/core';
+import { Component, effect, inject, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UserService } from 'src/app/services/user/user.service';
 import { FIELD_LABELS } from 'src/app/shared/constants/field-labels';
 
@@ -6,6 +6,7 @@ import { FIELD_LABELS } from 'src/app/shared/constants/field-labels';
   selector: 'app-datos-personales',
   templateUrl: './datos-personales.component.html',
   styleUrls: ['./datos-personales.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [],
 })
 export class DatosPersonalesComponent {

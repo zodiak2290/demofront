@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserModel } from '../../modelos/user';
 import { UserService } from '../../services/user/user.service';
@@ -11,6 +11,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FormsModule, RouterLink, TranslatePipe],
 })
 export class LoginComponent {

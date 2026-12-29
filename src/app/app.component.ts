@@ -6,6 +6,7 @@ import {
   Renderer2,
   ElementRef,
   inject,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { UserService } from './services/user/user.service';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -44,6 +45,7 @@ declare global {
       transition('open <=> closed', [animate('300ms ease-in-out')]),
     ]),
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [SidebarComponent, TopBarComponent, RouterOutlet],
 })
 export class AppComponent implements OnInit {

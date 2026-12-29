@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, inject } from '@angular/core';
+import { Component, Input, OnChanges, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormGroup, FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { FormSection } from '../../interfaces/form-section.interface';
 import { CommonModule } from '@angular/common';
@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-dinamyc-form',
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './dinamyc-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./dinamyc-form.component.css'],
 })
 export class DinamycFormComponent implements OnChanges {

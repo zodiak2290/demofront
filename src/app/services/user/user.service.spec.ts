@@ -1,14 +1,18 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { UserService } from './user.service';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('UserService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [],
-    providers: [UserService, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-});
+      imports: [],
+      providers: [
+        UserService,
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+      ],
+    });
   });
 
   it('should be created', () => {
@@ -20,7 +24,6 @@ describe('UserService', () => {
     const service = TestBed.inject(UserService);
     expect(service.register).toBeDefined();
   });
-
 
   it('should have a getIdentity method', () => {
     const service = TestBed.inject(UserService);
@@ -34,5 +37,4 @@ describe('UserService', () => {
     const identity = service.getIdentity();
     expect(identity).toEqual(mockIdentity);
   });
-
 });

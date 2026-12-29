@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { LANGUAGES } from 'src/app/enums/languages.enum';
 import { LanguageService } from 'src/app/services/language/language.service';
@@ -13,6 +13,7 @@ import { LanguageService } from 'src/app/services/language/language.service';
     <i class="fas fa-comments" aria-hidden="true"></i>
     <span>{{ texto() }}</span>
   </a>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .boton-chat {

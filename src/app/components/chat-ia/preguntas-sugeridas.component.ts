@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 // Componente reutilizable: botones de preguntas sugeridas.
 @Component({
@@ -11,6 +11,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
       </button>
     }
   </div>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .chips {

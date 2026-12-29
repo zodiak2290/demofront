@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormGroup,
   FormArray,
@@ -17,6 +17,7 @@ import { FIELD_LABELS } from 'src/app/shared/constants/field-labels';
   selector: 'app-info-card',
   imports: [FormsModule, ReactiveFormsModule, FontAwesomeModule, DragDropModule],
   templateUrl: './info-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './info-card.component.css',
 })
 export class InfoCardComponent {

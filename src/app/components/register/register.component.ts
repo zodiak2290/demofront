@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute, Params, RouterLink } from '@angular/router';
 import { UserModel } from '../../modelos/user';
 import { UserService } from '../../services/user/user.service';
@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css'],
   providers: [UserService],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FormsModule, RouterLink],
 })
 export class RegisterComponent {

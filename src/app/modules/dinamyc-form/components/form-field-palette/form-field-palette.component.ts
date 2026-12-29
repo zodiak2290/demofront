@@ -8,6 +8,7 @@ import {
   OnInit,
   Output,
   inject,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { FormField } from '../../interfaces/form.-field.interface';
 import { TranslateModule } from '@ngx-translate/core';
@@ -17,6 +18,7 @@ import { MobileDetectorService } from 'src/app/services/mobile-detector/mobile-d
   selector: 'app-form-field-palette',
   imports: [CommonModule, DragDropModule, TranslateModule],
   templateUrl: './form-field-palette.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./form-field-palette.component.css'],
 })
 export class FormFieldPaletteComponent {

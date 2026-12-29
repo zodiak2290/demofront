@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit, inject } from '@angular/core';
+import { Component, HostListener, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import {
   CdkDragDrop,
   DragDropModule,
@@ -30,6 +30,7 @@ import { MobileDetectorService } from 'src/app/services/mobile-detector/mobile-d
     DinamycFormComponent,
   ],
   templateUrl: './dinamyc-form-builder.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./dinamyc-form-builder.component.css'],
 })
 export class DinamycFormBuilderComponent {

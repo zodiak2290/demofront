@@ -9,7 +9,7 @@ import {
   TranslateService,
   TranslateStore,
 } from '@ngx-translate/core';
-import { HttpClient, provideHttpClient } from '@angular/common/http';
+import { HttpClient, provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
@@ -33,7 +33,7 @@ describe('DinamycFormBuilderComponent', () => {
         }),
       ],
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideHttpClientTesting(),
         TranslateStore,
         TranslateService,

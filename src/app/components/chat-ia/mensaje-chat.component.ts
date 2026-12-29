@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { MensajeChat } from './interfaces/chat.interface';
 
@@ -14,6 +14,7 @@ import { MensajeChat } from './interfaces/chat.interface';
     <span class="autor">{{ autor }}</span>
     <p>{{ mensaje.texto }}</p>
   </article>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .burbuja {

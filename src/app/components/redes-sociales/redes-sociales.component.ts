@@ -1,4 +1,4 @@
-import { Component, effect, inject, OnInit } from '@angular/core';
+import { Component, effect, inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { SocialIconService } from 'src/app/services/social-icon/social-icon.service';
 import { UserService } from 'src/app/services/user/user.service';
 
@@ -8,6 +8,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
   selector: 'app-redes-sociales',
   templateUrl: './redes-sociales.component.html',
   styleUrls: ['./redes-sociales.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [FaIconComponent],
 })
 export class RedesSocialesComponent {

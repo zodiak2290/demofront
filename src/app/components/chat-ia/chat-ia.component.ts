@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -20,6 +20,7 @@ import { PreguntasSugeridasComponent } from './preguntas-sugeridas.component';
   selector: 'app-chat-ia',
   imports: [FormsModule, MensajeChatComponent, PreguntasSugeridasComponent],
   templateUrl: './chat-ia.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./chat-ia.component.css'],
 })
 export class ChatIaComponent {

@@ -4,7 +4,7 @@ import { LanguageService } from './language.service';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { LANGUAGES } from 'src/app/enums/languages.enum';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('LanguageService', () => {
   let service: LanguageService;
@@ -12,15 +12,16 @@ describe('LanguageService', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-    imports: [
+      imports: [
         // Módulo de ngx-translate con forRoot
-        TranslateModule.forRoot()],
-    providers: [
+        TranslateModule.forRoot(),
+      ],
+      providers: [
         LanguageService,
-        provideHttpClient(withInterceptorsFromDi()),
-        provideHttpClientTesting()
-    ]
-});
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+        provideHttpClientTesting(),
+      ],
+    });
     service = TestBed.inject(LanguageService);
   });
 
@@ -90,5 +91,4 @@ describe('LanguageService', () => {
     service.init();
     expect(service.getLang()).toBe(LANGUAGES.SPANISH);
   });
-
 });

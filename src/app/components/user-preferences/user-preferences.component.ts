@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { LANGUAGES } from 'src/app/enums/languages.enum';
@@ -10,6 +10,7 @@ import { ThemeService } from 'src/app/services/theme/theme.service';
   selector: 'app-user-preferences',
   imports: [FormsModule, TranslateModule],
   templateUrl: './user-preferences.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-preferences.component.css',
 })
 export class UserPreferencesComponent {

@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LANGUAGES } from 'src/app/enums/languages.enum';
 import { LanguageService } from 'src/app/services/language/language.service';
 
@@ -8,17 +8,17 @@ import { LanguageService } from 'src/app/services/language/language.service';
 @Component({
   selector: 'app-boton-whatsapp',
   standalone: true,
-  template: `
-    <a
-      class="boton-whatsapp"
-      [href]="enlace"
-      target="_blank"
-      rel="noopener noreferrer"
-      [attr.aria-label]="etiqueta()"
-      [title]="etiqueta()"
-    >
-      <i class="fab fa-whatsapp" aria-hidden="true"></i>
-    </a>`,
+  template: ` <a
+    class="boton-whatsapp"
+    [href]="enlace"
+    target="_blank"
+    rel="noopener noreferrer"
+    [attr.aria-label]="etiqueta()"
+    [title]="etiqueta()"
+  >
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+  </a>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .boton-whatsapp {
@@ -38,7 +38,9 @@ import { LanguageService } from 'src/app/services/language/language.service';
         line-height: 1;
         text-decoration: none;
         box-shadow: 0 0.75rem 1.75rem rgba(18, 140, 126, 0.35);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
       }
       .boton-whatsapp:hover {
         color: #fff;
