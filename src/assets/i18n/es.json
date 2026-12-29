@@ -7,6 +7,7 @@
   "menu.inproress": "En construcción",
   "home.habilidades": "Habilidades",
   "menu.contacto": "Contacto",
+  "menu.landings": "Landings",
   "menu.components": "Componentes",
   "menu.formBuilder": "Constructor de formularios",
   "lenguajes.en": "Inglés",
@@ -137,6 +138,13 @@
       "novastocks": "Aplicación de escritorio para listas de seguimiento y portafolios, con cotizaciones y cálculos de rendimiento.",
       "novamonitor": "Widget de escritorio para Windows que muestra en tiempo real el uso de CPU, memoria, GPU, disco, red y batería.",
       "cleanapi": "API REST de ejemplo con arquitectura limpia y separación por capas, autenticación JWT, persistencia PostgreSQL, caché, almacenamiento y observabilidad."
+    },
+    "demos": {
+      "nav": "Demos",
+      "eyebrow": "Para tu negocio",
+      "title": "Demos de páginas para clientes",
+      "description": "Ejemplos completos de cómo se vería la página de un negocio local, con servicios, precios y reservas por WhatsApp.",
+      "all": "Ver todas las demos"
     }
   },
   "form": {

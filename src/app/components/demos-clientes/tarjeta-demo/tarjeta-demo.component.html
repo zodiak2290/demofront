@@ -1,0 +1,15 @@
+<article
+  class="tarjeta-demo"
+  [style.--demo-color]="demo.color"
+  [style.--demo-suave]="demo.colorSuave"
+>
+  <div class="tarjeta-icono">
+    <i [class]="demo.icono" aria-hidden="true"></i>
+  </div>
+  <p class="tarjeta-profesion">{{ demo.profesion }}</p>
+  <h3>{{ demo.negocio }}</h3>
+  <p class="tarjeta-eslogan">{{ demo.eslogan }}</p>
+  <a class="tarjeta-enlace" [routerLink]="['/demos', demo.slug]">
+    Ver demo <i class="fas fa-arrow-right" aria-hidden="true"></i>
+  </a>
+</article>

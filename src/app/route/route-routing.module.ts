@@ -40,6 +40,20 @@ const routes: Routes = [
         (m) => m.StrategyArenaComponent,
       ),
   },
+  {
+    path: 'demos',
+    loadComponent: () =>
+      import('../components/demos-clientes/demos-indice/demos-indice.component').then(
+        (m) => m.DemosIndiceComponent,
+      ),
+  },
+  {
+    path: 'demos/:slug',
+    loadComponent: () =>
+      import('../components/demos-clientes/demo-landing/demo-landing.component').then(
+        (m) => m.DemoLandingComponent,
+      ),
+  },
 ];
 
 @NgModule({

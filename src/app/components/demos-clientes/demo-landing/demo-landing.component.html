@@ -1,0 +1,246 @@
+@if (demo) {
+  <main
+    [class]="'demo demo--' + demo.slug"
+    [style.--demo-color]="demo.color"
+    [style.--demo-suave]="demo.colorSuave"
+  >
+    <p class="demo-banner">
+      Demo de ejemplo con datos ficticios, creada por Alberto Martínez.
+      <a routerLink="/demos">Ver otras profesiones</a>
+    </p>
+
+    <nav class="demo-nav">
+      <span class="demo-marca">
+        <i [class]="demo.icono" aria-hidden="true"></i> {{ demo.negocio }}
+      </span>
+      <span class="demo-nav-enlaces">
+        <a href="#servicios">Servicios</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#contacto">Contacto</a>
+      </span>
+      <a
+        class="demo-nav-cta"
+        [href]="demo.whatsappEjemplo"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        {{ demo.llamadaAccion }}
+      </a>
+    </nav>
+
+    <header class="demo-hero">
+      <div class="demo-hero-texto">
+        <p class="demo-profesion">{{ demo.profesion }} · Oaxaca</p>
+        <h1>{{ demo.negocio }}</h1>
+        <p class="demo-eslogan">{{ demo.eslogan }}</p>
+        <p class="demo-descripcion">{{ demo.descripcion }}</p>
+        <div class="demo-hero-acciones">
+          <a
+            class="demo-cta"
+            [href]="demo.whatsappEjemplo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            {{ demo.llamadaAccion }}
+          </a>
+          <a class="demo-cta-secundario" href="#servicios">Ver servicios</a>
+        </div>
+        <p class="demo-hero-nota">
+          <i class="fas fa-star" aria-hidden="true"></i>
+          {{ demo.estadisticas[1].valor }} · {{ demo.estadisticas[1].etiqueta }}
+        </p>
+      </div>
+      <div class="demo-hero-visual" aria-hidden="true">
+        <div class="demo-orbe demo-orbe--uno"></div>
+        <div class="demo-orbe demo-orbe--dos"></div>
+        <div class="demo-panel">
+          <i [class]="demo.icono + ' demo-panel-icono'"></i>
+          <p class="demo-panel-negocio">{{ demo.negocio }}</p>
+          <p class="demo-panel-eslogan">{{ demo.eslogan }}</p>
+          <div class="demo-panel-chips">
+            @for (stat of demo.estadisticas.slice(0, 2); track stat.etiqueta) {
+              <span>{{ stat.valor }} {{ stat.etiqueta }}</span>
+            }
+          </div>
+        </div>
+        <span class="demo-flotante demo-flotante--uno">
+          <i class="fas fa-clock"></i> {{ demo.horario }}
+        </span>
+        <span class="demo-flotante demo-flotante--dos">
+          <i class="fab fa-whatsapp"></i> Respuesta rápida
+        </span>
+      </div>
+    </header>
+
+    <section class="demo-stats">
+      @for (stat of demo.estadisticas; track stat.etiqueta) {
+        <div class="demo-stat">
+          <strong>{{ stat.valor }}</strong>
+          <span>{{ stat.etiqueta }}</span>
+        </div>
+      }
+    </section>
+
+    <section id="beneficios" class="demo-seccion">
+      <p class="demo-kicker">Por qué elegirnos</p>
+      <h2>Beneficios que se notan desde la primera visita</h2>
+      <div class="demo-beneficios">
+        @for (beneficio of demo.beneficios; track beneficio.titulo) {
+          <article class="demo-beneficio">
+            <span class="demo-beneficio-icono">
+              <i [class]="beneficio.icono" aria-hidden="true"></i>
+            </span>
+            <h3>{{ beneficio.titulo }}</h3>
+            <p>{{ beneficio.texto }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section id="servicios" class="demo-seccion demo-servicios-fondo">
+      <p class="demo-kicker">Servicios y precios</p>
+      <h2>Precios claros, sin sorpresas</h2>
+      <div class="demo-servicios">
+        @for (servicio of demo.servicios; track servicio.nombre) {
+          <article class="demo-servicio">
+            <h3>{{ servicio.nombre }}</h3>
+            <p>{{ servicio.descripcion }}</p>
+            <p class="demo-precio">{{ servicio.precio }}</p>
+            <a
+              class="demo-servicio-cta"
+              [href]="demo.whatsappEjemplo"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pedir este servicio
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="demo-seccion">
+      <p class="demo-kicker">Especialidades</p>
+      <h2>Lo que mejor hacemos</h2>
+      <div class="demo-galeria">
+        @for (pieza of demo.galeria; track pieza.titulo) {
+          <article class="demo-pieza">
+            <i [class]="pieza.icono" aria-hidden="true"></i>
+            <h3>{{ pieza.titulo }}</h3>
+            <p>{{ pieza.texto }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="demo-seccion demo-proceso-fondo">
+      <p class="demo-kicker">Así de fácil</p>
+      <h2>Tu experiencia, paso a paso</h2>
+      <ol class="demo-proceso">
+        @for (paso of demo.proceso; track paso.titulo; let i = $index) {
+          <li class="demo-paso">
+            <span class="demo-paso-numero">{{ i + 1 }}</span>
+            <h3>{{ paso.titulo }}</h3>
+            <p>{{ paso.texto }}</p>
+          </li>
+        }
+      </ol>
+    </section>
+
+    <section id="opiniones" class="demo-seccion demo-testimonios-fondo">
+      <p class="demo-kicker">Opiniones reales</p>
+      <h2>Lo que dicen nuestros clientes</h2>
+      <div class="demo-testimonios">
+        @for (testimonio of demo.testimonios; track testimonio.nombre) {
+          <blockquote class="demo-testimonio">
+            <p class="demo-estrellas" aria-hidden="true">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </p>
+            <p>“{{ testimonio.texto }}”</p>
+            <footer>{{ testimonio.nombre }} · {{ testimonio.detalle }}</footer>
+          </blockquote>
+        }
+      </div>
+    </section>
+
+    <section class="demo-seccion">
+      <p class="demo-kicker">Preguntas frecuentes</p>
+      <h2>Antes de tu visita</h2>
+      <div class="demo-faq">
+        @for (pregunta of demo.faq; track pregunta.pregunta) {
+          <details class="demo-pregunta">
+            <summary>{{ pregunta.pregunta }}</summary>
+            <p>{{ pregunta.respuesta }}</p>
+          </details>
+        }
+      </div>
+    </section>
+
+    <section class="demo-cta-final">
+      <h2>{{ demo.eslogan }}</h2>
+      <p>Da el primer paso hoy: escríbenos y te atendemos en minutos.</p>
+      <a
+        class="demo-cta demo-cta--grande"
+        [href]="demo.whatsappEjemplo"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        {{ demo.llamadaAccion }}
+      </a>
+    </section>
+
+    <section id="contacto" class="demo-seccion demo-contacto">
+      <p class="demo-kicker">Contacto</p>
+      <h2>Visítanos o escríbenos</h2>
+      <div class="demo-contacto-tarjetas">
+        <article>
+          <i class="fas fa-clock" aria-hidden="true"></i>
+          <h3>Horario</h3>
+          <p>{{ demo.horario }}</p>
+        </article>
+        <article>
+          <i class="fas fa-location-dot" aria-hidden="true"></i>
+          <h3>Dirección</h3>
+          <p>{{ demo.direccion }}</p>
+        </article>
+        <article>
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+          <h3>WhatsApp</h3>
+          <p>Respuesta rápida en horario laboral.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="demo-pie">
+      <p>{{ demo.negocio }} — negocio ficticio de demostración.</p>
+      <p>
+        ¿Quieres una página así?
+        <a routerLink="/" fragment="contact">Contacta a Alberto Martínez</a> ·
+        <a routerLink="/demos">Más demos</a>
+      </p>
+    </footer>
+
+    <a
+      class="demo-wa-flotante"
+      [href]="demo.whatsappEjemplo"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp de ejemplo"
+    >
+      <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+  </main>
+} @else {
+  <main class="demo-no-encontrada">
+    <h1>Demo no encontrada</h1>
+    <p>Esa profesión todavía no tiene demo.</p>
+    <a routerLink="/demos">Ver las demos disponibles</a>
+  </main>
+}

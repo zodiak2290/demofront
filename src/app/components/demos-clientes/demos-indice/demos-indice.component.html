@@ -1,0 +1,22 @@
+<main class="indice">
+  <a class="volver" routerLink="/"
+    ><i class="fas fa-arrow-left" aria-hidden="true"></i> Volver a la landing</a
+  >
+  <h1>Demos para tu negocio</h1>
+  <p class="indice-intro">
+    Así puede verse la página de tu negocio: servicios, precios, testimonios y
+    reservas por WhatsApp. Son ejemplos con datos ficticios; la tuya llevaría tu
+    marca, tus precios y tu número.
+  </p>
+  <div class="indice-grid">
+    @for (demo of demos; track demo.slug) {
+      <app-tarjeta-demo [demo]="demo"></app-tarjeta-demo>
+    }
+  </div>
+  <p class="indice-cta">
+    ¿Quieres una así para tu negocio?
+    <a routerLink="/" fragment="contact"
+      >Escríbeme desde el contacto de la landing</a
+    >.
+  </p>
+</main>
