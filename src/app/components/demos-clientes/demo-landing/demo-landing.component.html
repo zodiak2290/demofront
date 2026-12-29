@@ -1,6 +1,6 @@
 @if (demo) {
   <main
-    class="demo"
+    [class]="'demo demo--' + demo.slug"
     [style.--demo-color]="demo.color"
     [style.--demo-suave]="demo.colorSuave"
   >

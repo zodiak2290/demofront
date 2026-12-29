@@ -67,6 +67,43 @@
       </div>
     </div>
   </li>
+  <!-- Nav Item - Landings Collapse Menu -->
+  <li class="nav-item">
+    <a
+      class="nav-link collapsed"
+      href="#"
+      data-toggle="collapse"
+      data-target="#collapseLandings"
+      aria-expanded="true"
+      aria-controls="collapseLandings"
+    >
+      <i class="fas fa-fw fa-window-maximize"></i>
+      <span>
+        {{ 'menu.landings' | translate }}
+      </span>
+    </a>
+    <div
+      id="collapseLandings"
+      class="collapse"
+      aria-labelledby="headingLandings"
+      data-parent="#accordionSidebar"
+    >
+      <div class="bg-white py-2 collapse-inner rounded">
+        <a class="collapse-item nav-link" routerLink="/demos/barberias">
+          Barber
+        </a>
+        <a class="collapse-item nav-link" routerLink="/demos/dentistas">
+          Dentista
+        </a>
+        <a class="collapse-item nav-link" routerLink="/demos/abogados">
+          Abogados
+        </a>
+        <a class="collapse-item nav-link" routerLink="/demos/restaurantes">
+          Restaurantes
+        </a>
+      </div>
+    </div>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="/coverage/index.html" target="_blank" rel="noopener noreferrer">
       <i class="fas fa-fw fa-chart-pie"></i>

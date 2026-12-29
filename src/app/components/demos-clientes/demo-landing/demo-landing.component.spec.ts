@@ -26,6 +26,7 @@ describe("DemoLandingComponent", () => {
     expect(el.textContent).toContain("Barbería El Patrón");
     expect(el.textContent).toContain("datos ficticios");
     expect(el.textContent).toContain("$180 MXN");
+    expect(el.querySelector(".demo--barberias")).toBeTruthy();
   });
 
   it("con slug desconocido muestra aviso sin romper", async () => {

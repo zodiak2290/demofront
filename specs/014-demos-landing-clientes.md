@@ -28,6 +28,8 @@ esporádico que los cuatro anteriores.
 - Cada demo en `/demos/:slug` (`dentistas`, `abogados`, `barberias`,
   `restaurantes`), a pantalla completa sin sidebar ni topbar del panel.
 - Cada demo enlaza de vuelta a `/demos` y a la landing `/`.
+- El sidebar del panel trae menú colapsable «Landings» con Barber,
+  Dentista, Abogados y Restaurantes, enlazando a cada demo.
 - Slug desconocido muestra aviso y enlace al índice, sin romper la ruta.
 
 ## Contenido de cada demo
@@ -38,7 +40,11 @@ esporádico que los cuatro anteriores.
 - Testimonios de ejemplo, marcados como ficticios por el banner.
 - Contacto de ejemplo: horario, dirección ficticia y botón de WhatsApp
   con número de ejemplo (no es un número real).
-- Identidad visual propia por profesión (color principal distinto).
+- Identidad visual propia y distinta por profesión, sin repetir diseño:
+  barbería oscura/dorada industrial, dentista cristal futurista claro,
+  abogados clásico serif marino/dorado, restaurante cálido tipo menú.
+  Layout, tipografía, colores y presentación de servicios/testimonios
+  cambian entre las cuatro.
 
 ## Qué no toca
 
@@ -63,4 +69,6 @@ esporádico que los cuatro anteriores.
       testimonios, contacto y WhatsApp de ejemplo, con banner de demo.
 - [ ] Slug desconocido no rompe: aviso y vuelta al índice.
 - [ ] Las demos se ven sin sidebar/topbar y bien en móvil.
+- [ ] Sidebar con menú «Landings» y las 4 demos enlazadas.
+- [ ] Las 4 demos con diseño distinto entre sí (no solo el color).
 - [ ] jscpd 0 clones y tests del código nuevo en verde.
