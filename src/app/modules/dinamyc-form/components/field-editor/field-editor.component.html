@@ -12,19 +12,23 @@
           <input class="form-control" [(ngModel)]="editedField.label" />
         </div>
 
-        <div class="mb-3" *ngIf="editedField.type === 'select' || editedField.type === 'radio'">
-          <label class="form-label">{{ 'editor.options' | translate }}</label>
-          <input
-            class="form-control"
-            [ngModel]="editedField.options?.join(', ')"
-            (ngModelChange)="updateOptions($event)"
-          />
-        </div>
+        @if (editedField.type === 'select' || editedField.type === 'radio') {
+          <div class="mb-3">
+            <label class="form-label">{{ 'editor.options' | translate }}</label>
+            <input
+              class="form-control"
+              [ngModel]="editedField.options?.join(', ')"
+              (ngModelChange)="updateOptions($event)"
+            />
+          </div>
+        }
 
-        <div class="mb-3" *ngIf="editedField.type !== 'submit' && editedField.type !== 'button'">
-          <label class="form-label">{{ 'editor.placeholder' | translate }}</label>
-          <input class="form-control" [(ngModel)]="editedField.placeholder" />
-        </div>
+        @if (editedField.type !== 'submit' && editedField.type !== 'button') {
+          <div class="mb-3">
+            <label class="form-label">{{ 'editor.placeholder' | translate }}</label>
+            <input class="form-control" [(ngModel)]="editedField.placeholder" />
+          </div>
+        }
 
         <div class="form-check form-switch mb-2">
           <input

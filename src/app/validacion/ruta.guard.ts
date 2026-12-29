@@ -1,12 +1,13 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Injectable()
-export class RutaGuard  {
-  constructor( public router: Router) {}
+export class RutaGuard {
+  router = inject(Router);
+
   canActivate(): boolean {
     let identity = localStorage.getItem('identity');
-    if(identity){
+    if (identity) {
       return true;
     } else {
       this.router.navigate(['login']);

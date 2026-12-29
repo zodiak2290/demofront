@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import {
   AbstractControl,
   UntypedFormBuilder,
@@ -11,17 +11,21 @@ import {
 import { ToastrService } from 'ngx-toastr';
 import * as moment from 'moment';
 import { ContactoService } from 'src/app/services/contacto/contacto.service';
-import { NgClass, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-contacto',
   templateUrl: './contacto.component.html',
   styleUrls: ['../../shared/landing-theme.css', './contacto.component.css'],
-  imports: [FormsModule, ReactiveFormsModule, NgClass, NgIf, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, NgClass, TranslatePipe],
   standalone: true,
 })
 export class ContactoComponent implements OnInit {
+  private formBuilder = inject(UntypedFormBuilder);
+  private toastr = inject(ToastrService);
+  private contactoService = inject(ContactoService);
+
   form: UntypedFormGroup = new UntypedFormGroup({
     name: new UntypedFormControl(''),
     email: new UntypedFormControl(''),
@@ -30,12 +34,6 @@ export class ContactoComponent implements OnInit {
   });
   submitted = false;
   enviando = false;
-
-  constructor(
-    private formBuilder: UntypedFormBuilder,
-    private toastr: ToastrService,
-    private contactoService: ContactoService,
-  ) {}
 
   ngOnInit(): void {
     this.form = this.formBuilder.group({

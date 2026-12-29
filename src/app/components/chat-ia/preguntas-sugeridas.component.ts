@@ -1,19 +1,15 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
 // Componente reutilizable: botones de preguntas sugeridas.
 @Component({
   selector: 'app-preguntas-sugeridas',
-  imports: [CommonModule],
+  imports: [],
   template: ` <div class="chips" role="group" [attr.aria-label]="etiqueta">
-    <button
-      type="button"
-      *ngFor="let pregunta of preguntas"
-      [disabled]="deshabilitado"
-      (click)="elegir.emit(pregunta)"
-    >
-      {{ pregunta }}
-    </button>
+    @for (pregunta of preguntas; track pregunta) {
+      <button type="button" [disabled]="deshabilitado" (click)="elegir.emit(pregunta)">
+        {{ pregunta }}
+      </button>
+    }
   </div>`,
   styles: [
     `

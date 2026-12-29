@@ -1,31 +1,37 @@
-<div style="height: 30vh;">
+<div style="height: 30vh">
   <div>
-    <div class="text-center" *ngIf="!orderedFields" style="margin-top: 10%;">
-      <div class="spinner-border" role="status">
-        <span class="sr-only">Loading...</span>
+    @if (!orderedFields) {
+      <div class="text-center" style="margin-top: 10%">
+        <div class="spinner-border" role="status">
+          <span class="sr-only">Loading...</span>
+        </div>
       </div>
-    </div>
+    }
   </div>
-  <div *ngIf="orderedFields" class="container">
-    <div *ngFor="let field of orderedFields" class="m-0">
-      <ng-container [ngSwitch]="field.key">
-        <ng-container *ngSwitchCase="'whatsapp'">
-          <strong>Whatsapp: </strong>
-          <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
-            {{ field.value }}
-          </a>
-        </ng-container>
-        <ng-container *ngSwitchCase="'email'">
-          <strong>Email: </strong>
-          <span *ngIf="field.key === 'email'" class="text-muted" [innerHTML]="field.value.replace('@', '&#64;')"></span>
-        </ng-container>
-        <ng-container *ngSwitchDefault>
-          <strong>{{ field.label }}: </strong>
-          <span class="text-muted mb-0">{{ field.value }}</span>
-        </ng-container>
-      </ng-container>
+  @if (orderedFields) {
+    <div class="container">
+      @for (field of orderedFields; track field) {
+        <div class="m-0">
+          @switch (field.key) {
+            @case ('whatsapp') {
+              <strong>Whatsapp: </strong>
+              <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">
+                {{ field.value }}
+              </a>
+            }
+            @case ('email') {
+              <strong>Email: </strong>
+              @if (field.key === 'email') {
+                <span class="text-muted" [innerHTML]="field.value.replace('@', '&#64;')"></span>
+              }
+            }
+            @default {
+              <strong>{{ field.label }}: </strong>
+              <span class="text-muted mb-0">{{ field.value }}</span>
+            }
+          }
+        </div>
+      }
     </div>
-  </div>
-
+  }
 </div>
-

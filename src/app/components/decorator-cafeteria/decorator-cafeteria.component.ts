@@ -76,11 +76,13 @@ export class OpcionCafeteriaComponent {
   template: ` <section class="panel" aria-label="Qué pasa internamente">
     <h2>Qué pasa internamente</h2>
     <ol>
-      <li *ngFor="let capa of capas">
-        <code>{{ capa.nombre }}</code>
-        <span>{{ capa.descripcion }}</span>
-        <strong>{{ capa.costoAcumulado | number: '1.2-2' }} MXN</strong>
-      </li>
+      @for (capa of capas; track capa) {
+        <li>
+          <code>{{ capa.nombre }}</code>
+          <span>{{ capa.descripcion }}</span>
+          <strong>{{ capa.costoAcumulado | number: '1.2-2' }} MXN</strong>
+        </li>
+      }
     </ol>
     <pre><code>{{ cadenaCodigo }}</code></pre>
   </section>`,

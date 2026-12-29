@@ -16,124 +16,121 @@
       <i class="fas fa-list me-2"></i> Formulario construido
     </div>
 
-    <div
-      class="card-body"
-      style="min-height: 300px; max-height: 70vh; overflow-y: auto"
-      *ngIf="showPreview"
-    >
-      <div class="mb-4">
-        <app-dinamyc-form [sections]="sections"></app-dinamyc-form>
-      </div>
-    </div>
-
-    <div
-      class="card-body"
-      style="min-height: 300px; max-height: 70vh; overflow-y: auto"
-      *ngIf="!showPreview"
-    >
-      <!-- Iteramos secciones -->
-      <div
-        *ngFor="let section of sections; let s = index"
-        class="mb-4"
-        style="height: 100px; margin-bottom: 5px"
-      >
-        <h5>{{ section.title }}</h5>
-
-        <!-- Botones para añadir filas -->
-        <div class="mb-2 btn-group">
-          <button (click)="addRow(s, 1)" class="btn btn-sm btn-secondary me-1">
-            + Fila (1 col)
-          </button>
-          <button (click)="addRow(s, 2)" class="btn btn-sm btn-secondary me-1">
-            + Fila (2 col)
-          </button>
-          <button (click)="addRow(s, 3)" class="btn btn-sm btn-secondary me-1">
-            + Fila (3 col)
-          </button>
-        </div>
-        <!-- Iteramos filas -->
-        <div *ngFor="let row of section.rows; let r = index" class="row mb-3 section-new">
-          <!-- Iteramos columnas -->
-
-          <div
-            *ngFor="let column of row.columns; let c = index"
-            class="col"
-            [ngClass]="{
-              'col-12': isMobile || row.columnCount === 1,
-              'col-6': !isMobile && row.columnCount === 2,
-              'col-4': !isMobile && row.columnCount === 3,
-              'col-3': !isMobile && row.columnCount === 4,
-            }"
-            cdkDropList
-            [id]="row.id + '-col' + c"
-            [cdkDropListData]="column"
-            [cdkDropListConnectedTo]="connectedDropListIds"
-            (cdkDropListDropped)="onDropField($event, s, r, c)"
-            style="min-height: 40px; padding: 5px; border: 1px dotted #ccc"
-          >
-            <div
-              *ngFor="let field of column; let i = index; trackBy: trackByFn"
-              class="card p-2 mb-2 bg-light"
-              cdkDrag
-            >
-              <app-form-element
-                [element]="field"
-                [index]="i"
-                (edit)="editField(field, s, r, c, i)"
-                (remove)="removeElement(s, r, c, i)"
-              ></app-form-element>
-            </div>
-          </div>
-
-          <!-- Selector de columnas -->
-          <div class="col-12 d-flex justify-content-end mt-2 flex-wrap gap-2">
-            <!-- <div class="d-flex align-items-center"> -->
-            <div class="form-group mb-0">
-              <label for="columnCount-{{ row.id }}" class="form-label mb-0 me-2">Columnas:</label>
-              <select
-                id="columnCount-{{ row.id }}"
-                class="form-control form-control-sm d-inline-block"
-                style="width: auto"
-                [ngModel]="row.columnCount"
-                (ngModelChange)="changeColumnCount(s, r, $event)"
-              >
-                <option *ngFor="let n of [1, 2, 3, 4, 5, 6, 7, 8]" [value]="n">{{ n }}</option>
-              </select>
-            </div>
-
-            <button
-              class="btn btn-outline-danger btn-sm"
-              (click)="removeRow(s, r)"
-              title="Eliminar esta fila del formulario"
-            >
-              <i class="fas fa-trash-alt"></i>
-            </button>
-            <!--  </div> -->
-          </div>
+    @if (showPreview) {
+      <div class="card-body" style="min-height: 300px; max-height: 70vh; overflow-y: auto">
+        <div class="mb-4">
+          <app-dinamyc-form [sections]="sections"></app-dinamyc-form>
         </div>
       </div>
-    </div>
+    }
+
+    @if (!showPreview) {
+      <div class="card-body" style="min-height: 300px; max-height: 70vh; overflow-y: auto">
+        <!-- Iteramos secciones -->
+        @for (section of sections; track section; let s = $index) {
+          <div class="mb-4" style="height: 100px; margin-bottom: 5px">
+            <h5>{{ section.title }}</h5>
+            <!-- Botones para añadir filas -->
+            <div class="mb-2 btn-group">
+              <button (click)="addRow(s, 1)" class="btn btn-sm btn-secondary me-1">
+                + Fila (1 col)
+              </button>
+              <button (click)="addRow(s, 2)" class="btn btn-sm btn-secondary me-1">
+                + Fila (2 col)
+              </button>
+              <button (click)="addRow(s, 3)" class="btn btn-sm btn-secondary me-1">
+                + Fila (3 col)
+              </button>
+            </div>
+            <!-- Iteramos filas -->
+            @for (row of section.rows; track row; let r = $index) {
+              <div class="row mb-3 section-new">
+                <!-- Iteramos columnas -->
+                @for (column of row.columns; track column; let c = $index) {
+                  <div
+                    class="col"
+                    [ngClass]="{
+                      'col-12': isMobile || row.columnCount === 1,
+                      'col-6': !isMobile && row.columnCount === 2,
+                      'col-4': !isMobile && row.columnCount === 3,
+                      'col-3': !isMobile && row.columnCount === 4,
+                    }"
+                    cdkDropList
+                    [id]="row.id + '-col' + c"
+                    [cdkDropListData]="column"
+                    [cdkDropListConnectedTo]="connectedDropListIds"
+                    (cdkDropListDropped)="onDropField($event, s, r, c)"
+                    style="min-height: 40px; padding: 5px; border: 1px dotted #ccc"
+                  >
+                    @for (field of column; track trackByFn(i, field); let i = $index) {
+                      <div class="card p-2 mb-2 bg-light" cdkDrag>
+                        <app-form-element
+                          [element]="field"
+                          [index]="i"
+                          (edit)="editField(field, s, r, c, i)"
+                          (remove)="removeElement(s, r, c, i)"
+                        ></app-form-element>
+                      </div>
+                    }
+                  </div>
+                }
+                <!-- Selector de columnas -->
+                <div class="col-12 d-flex justify-content-end mt-2 flex-wrap gap-2">
+                  <!-- <div class="d-flex align-items-center"> -->
+                  <div class="form-group mb-0">
+                    <label for="columnCount-{{ row.id }}" class="form-label mb-0 me-2"
+                      >Columnas:</label
+                    >
+                    <select
+                      id="columnCount-{{ row.id }}"
+                      class="form-control form-control-sm d-inline-block"
+                      style="width: auto"
+                      [ngModel]="row.columnCount"
+                      (ngModelChange)="changeColumnCount(s, r, $event)"
+                    >
+                      @for (n of [1, 2, 3, 4, 5, 6, 7, 8]; track n) {
+                        <option [value]="n">{{ n }}</option>
+                      }
+                    </select>
+                  </div>
+                  <button
+                    class="btn btn-outline-danger btn-sm"
+                    (click)="removeRow(s, r)"
+                    title="Eliminar esta fila del formulario"
+                  >
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                  <!--  </div> -->
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
     <div class="card-footer text-muted d-flex flex-wrap justify-content-between align-items-center">
       <button class="btn btn-secondary" (click)="addSection()" disabled="true">
         + Agregar sección
       </button>
-      <button class="btn btn-primary ms-2" (click)="previewForm(true)" *ngIf="!showPreview">
-        Vista previa
-      </button>
-      <button class="btn btn-primary ms-2" (click)="previewForm(false)" *ngIf="showPreview">
-        Regresar
-      </button>
+      @if (!showPreview) {
+        <button class="btn btn-primary ms-2" (click)="previewForm(true)">Vista previa</button>
+      }
+      @if (showPreview) {
+        <button class="btn btn-primary ms-2" (click)="previewForm(false)">Regresar</button>
+      }
       <!---
-      <button class="btn btn-primary" (click)="saveForm()">Guardar formulario</button>
-      <button class="btn btn-danger" (click)="resetForm()">Restablecer formulario</button>
-    --></div>
+    <button class="btn btn-primary" (click)="saveForm()">Guardar formulario</button>
+    <button class="btn btn-danger" (click)="resetForm()">Restablecer formulario</button>
+  -->
+    </div>
   </div>
 
   <!-- Editor flotante -->
-  <app-field-editor
-    *ngIf="selectedField"
-    [field]="selectedField"
-    (saveChanges)="saveField($event)"
-    (cancelReq)="cancelEdit()"
-  ></app-field-editor>
+  @if (selectedField) {
+    <app-field-editor
+      [field]="selectedField"
+      (saveChanges)="saveField($event)"
+      (cancelReq)="cancelEdit()"
+    ></app-field-editor>
+  }
 </div>

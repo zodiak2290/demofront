@@ -1,6 +1,14 @@
 import { CdkDragDrop, DragDropModule } from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, HostListener, Input, OnInit, Output } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  HostListener,
+  Input,
+  OnInit,
+  Output,
+  inject,
+} from '@angular/core';
 import { FormField } from '../../interfaces/form.-field.interface';
 import { TranslateModule } from '@ngx-translate/core';
 import { MobileDetectorService } from 'src/app/services/mobile-detector/mobile-detector.service';
@@ -12,6 +20,8 @@ import { MobileDetectorService } from 'src/app/services/mobile-detector/mobile-d
   styleUrls: ['./form-field-palette.component.css'],
 })
 export class FormFieldPaletteComponent {
+  private mobileService = inject(MobileDetectorService);
+
   @Input() elements: FormField[] = [];
   @Input() connectedDropListIds: string[] = [];
   @Output() dropped = new EventEmitter<CdkDragDrop<FormField[]>>();
@@ -19,6 +29,4 @@ export class FormFieldPaletteComponent {
   get isMobile(): boolean {
     return this.mobileService.isMobile;
   }
-
-  constructor(private mobileService: MobileDetectorService) {}
 }

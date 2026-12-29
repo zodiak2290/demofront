@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, inject } from '@angular/core';
 import * as am4core from '@amcharts/amcharts4/core';
 import * as am4charts from '@amcharts/amcharts4/charts';
 import am4themes_animated from '@amcharts/amcharts4/themes/animated';
@@ -7,16 +7,18 @@ am4core.useTheme(am4themes_animated);
 
 //import { environment } from "../../../../../environments/environment";
 import { EmpresaService } from '../../../../services/empresa/empresa.service';
-import { NgIf } from '@angular/common';
+
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-seccion-habilidades',
   templateUrl: './seccion-habilidades.component.html',
   styleUrls: ['./seccion-habilidades.component.css'],
-  imports: [NgIf, TranslatePipe],
+  imports: [TranslatePipe],
 })
 export class SeccionHabilidadesComponent implements AfterViewInit {
+  private empresaService = inject(EmpresaService);
+
   public data = {};
   loading: boolean = true;
 
@@ -49,8 +51,6 @@ export class SeccionHabilidadesComponent implements AfterViewInit {
     treeData.push(smallBrands);
     return treeData;
   }
-
-  constructor(private empresaService: EmpresaService) {}
 
   async getHabilidades() {
     let querySnapshot = await this.empresaService.getHabilidades();

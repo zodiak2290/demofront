@@ -21,14 +21,11 @@
       [ngClass]="isMobile"
     >
       <div class="card-body">
-        <div
-          class="element border rounded p-2 mb-2 bg-light"
-          *ngFor="let element of elements"
-          cdkDrag
-          [cdkDragData]="element"
-        >
-          <i class="fas fa-grip-vertical me-2 text-muted"></i> {{ element.label | translate }}
-        </div>
+        @for (element of elements; track element) {
+          <div class="element border rounded p-2 mb-2 bg-light" cdkDrag [cdkDragData]="element">
+            <i class="fas fa-grip-vertical me-2 text-muted"></i> {{ element.label | translate }}
+          </div>
+        }
       </div>
     </div>
   </div>

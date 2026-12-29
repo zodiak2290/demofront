@@ -83,50 +83,54 @@
             <div><strong>Architecture</strong><span> & Systems</span></div>
           </div>
 
-          <div class="social-links" *ngIf="socialLinks().length">
-            <a
-              *ngFor="let link of socialLinks()"
-              class="social-link"
-              [href]="link.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              [attr.aria-label]="link.label + ' ' + ('landing.opensNewTab' | translate)"
-            >
-              <fa-icon *ngIf="link.icon" [icon]="link.icon"></fa-icon>
-              <span>{{ link.label }}</span>
-              <i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
-            </a>
-          </div>
+          @if (socialLinks().length) {
+            <div class="social-links">
+              @for (link of socialLinks(); track link) {
+                <a
+                  class="social-link"
+                  [href]="link.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [attr.aria-label]="link.label + ' ' + ('landing.opensNewTab' | translate)"
+                >
+                  @if (link.icon) {
+                    <fa-icon [icon]="link.icon"></fa-icon>
+                  }
+                  <span>{{ link.label }}</span>
+                  <i class="fas fa-arrow-up-right-from-square external-icon" aria-hidden="true"></i>
+                </a>
+              }
+            </div>
+          }
         </div>
 
         <aside class="profile-visual" [attr.aria-label]="'landing.profileCard' | translate">
           <div class="ai-orbit" aria-hidden="true">
             <span class="orbit-ring orbit-ring-one"></span>
             <span class="orbit-ring orbit-ring-two"></span>
-            <span
-              class="tech-orbit"
-              *ngFor="let skill of orbitalSkills(); let i = index"
-              [style.--orbit-speed]="orbitSpeed(i)"
-              [style.animation-direction]="orbitDirection(i)"
-              [style.--orbit-width]="i % 2 === 0 ? '106%' : '79%'"
-              [style.--orbit-height]="i % 2 === 0 ? '74%' : '106%'"
-              [style.--orbit-tilt]="i * 37 + 'deg'"
-              [style.animation-delay]="'-' + i * 2.7 + 's'"
-            >
+            @for (skill of orbitalSkills(); track skill; let i = $index) {
               <span
-                class="tech-particle"
+                class="tech-orbit"
                 [style.--orbit-speed]="orbitSpeed(i)"
                 [style.animation-direction]="orbitDirection(i)"
+                [style.--orbit-width]="i % 2 === 0 ? '106%' : '79%'"
+                [style.--orbit-height]="i % 2 === 0 ? '74%' : '106%'"
+                [style.--orbit-tilt]="i * 37 + 'deg'"
+                [style.animation-delay]="'-' + i * 2.7 + 's'"
               >
-                <i class="fas fa-circle" aria-hidden="true"></i>{{ skill.name }}
+                <span
+                  class="tech-particle"
+                  [style.--orbit-speed]="orbitSpeed(i)"
+                  [style.animation-direction]="orbitDirection(i)"
+                >
+                  <i class="fas fa-circle" aria-hidden="true"></i>{{ skill.name }}
+                </span>
               </span>
-            </span>
+            }
           </div>
           <div class="planet-core">
             <span class="planet-glow" aria-hidden="true"></span>
-            <div class="planet-monogram">
-              <strong>AM</strong><span>&lt;/&gt;</span>
-            </div>
+            <div class="planet-monogram"><strong>AM</strong><span>&lt;/&gt;</span></div>
             <p>{{ 'landing.orbit.caption' | translate }}</p>
           </div>
         </aside>
@@ -142,48 +146,55 @@
           <p>{{ 'landing.skills.description' | translate }}</p>
         </div>
 
-        <div class="skills-loading" *ngIf="loadingSkills()" role="status">
-          <span class="loading-spinner" aria-hidden="true"></span>
-          <span>{{ 'landing.skills.loading' | translate }}</span>
-        </div>
-
-        <ng-container *ngIf="!loadingSkills()">
-          <div class="skills-grid" *ngIf="skillCategories().length; else noSkills">
-            <article class="skill-card" *ngFor="let category of skillCategories()">
-              <div class="skill-card-heading">
-                <span class="skill-card-icon"
-                  ><i class="fas fa-layer-group" aria-hidden="true"></i
-                ></span>
-                <h3>{{ category.name }}</h3>
-                <span class="skill-count">{{ category.skills.length }}</span>
-              </div>
-              <div class="skill-list">
-                <div class="skill-row" *ngFor="let skill of category.skills">
-                  <div class="skill-labels">
-                    <span>{{ skill.name }}</span>
-                    <span class="skill-percentage">{{ skill.level }}%</span>
-                  </div>
-                  <div
-                    class="skill-track"
-                    role="progressbar"
-                    [attr.aria-label]="skill.name"
-                    [attr.aria-valuenow]="skill.level"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                  >
-                    <span class="skill-progress" [style.width.%]="skill.level"></span>
-                  </div>
-                </div>
-              </div>
-            </article>
+        @if (loadingSkills()) {
+          <div class="skills-loading" role="status">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <span>{{ 'landing.skills.loading' | translate }}</span>
           </div>
-          <ng-template #noSkills>
+        }
+
+        @if (!loadingSkills()) {
+          @if (skillCategories().length) {
+            <div class="skills-grid">
+              @for (category of skillCategories(); track category) {
+                <article class="skill-card">
+                  <div class="skill-card-heading">
+                    <span class="skill-card-icon"
+                      ><i class="fas fa-layer-group" aria-hidden="true"></i
+                    ></span>
+                    <h3>{{ category.name }}</h3>
+                    <span class="skill-count">{{ category.skills.length }}</span>
+                  </div>
+                  <div class="skill-list">
+                    @for (skill of category.skills; track skill) {
+                      <div class="skill-row">
+                        <div class="skill-labels">
+                          <span>{{ skill.name }}</span>
+                          <span class="skill-percentage">{{ skill.level }}%</span>
+                        </div>
+                        <div
+                          class="skill-track"
+                          role="progressbar"
+                          [attr.aria-label]="skill.name"
+                          [attr.aria-valuenow]="skill.level"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                        >
+                          <span class="skill-progress" [style.width.%]="skill.level"></span>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </article>
+              }
+            </div>
+          } @else {
             <div class="empty-state">
               <span class="empty-icon"><i class="fas fa-seedling" aria-hidden="true"></i></span>
               <p>{{ 'landing.skills.empty' | translate }}</p>
             </div>
-          </ng-template>
-        </ng-container>
+          }
+        }
       </div>
     </section>
 
@@ -195,84 +206,98 @@
           <p>{{ 'landing.experience.description' | translate }}</p>
         </div>
 
-        <div class="experience-loading" *ngIf="loadingExperiences()" role="status">
-          <span class="loading-spinner" aria-hidden="true"></span>
-          <span>{{ 'landing.experience.loading' | translate }}</span>
-        </div>
-
-        <ng-container *ngIf="!loadingExperiences()">
-          <div class="experience-grid" *ngIf="latestExperiences().length; else noExperiences">
-            <article class="experience-card" *ngFor="let experience of latestExperiences()">
-              <div class="experience-card-topline">
-                <div
-                  class="experience-company"
-                  [class.experience-company-centered]="!shouldShowCompanyName(experience)"
-                >
-                  <ng-container *ngFor="let logo of experienceLogos(experience)">
-                    <img
-                      *ngIf="shouldShowCompanyLogo(experience, logo)"
-                      class="experience-company-logo"
-                      [src]="logo.src"
-                      [alt]="logo.alt"
-                      loading="lazy"
-                      (error)="companyLogoFailed(experience, logo)"
-                    />
-                  </ng-container>
-                  <span
-                    *ngIf="shouldShowCompanyMonogram(experience)"
-                    class="company-monogram"
-                    aria-hidden="true"
-                  >
-                    {{ companyInitials(experience.nombre) }}
-                  </span>
-                  <span class="experience-company-name" *ngIf="shouldShowCompanyName(experience)">
-                    {{ experience.nombre }}
-                  </span>
-                </div>
-                <span class="experience-current" *ngIf="experienceIsCurrent(experience)">
-                  {{ 'landing.experience.current' | translate }}
-                </span>
-              </div>
-
-              <h3 class="experience-position">
-                {{
-                  experience.puesto ||
-                    experience.cargo ||
-                    ('landing.experience.positionUnavailable' | translate)
-                }}
-              </h3>
-              <p class="experience-dates">
-                {{ experienceDate(experience.fechaInicial) || '—' }}
-                <span aria-hidden="true">—</span>
-                {{
-                  experienceIsCurrent(experience)
-                    ? ('landing.experience.current' | translate)
-                    : experienceDate(experience.fechaFin) || '—'
-                }}
-              </p>
-
-              <ul class="experience-highlights" *ngIf="experienceHighlights(experience).length">
-                <li *ngFor="let highlight of experienceHighlights(experience)">{{ highlight }}</li>
-              </ul>
-              <p class="experience-no-details" *ngIf="!experienceHighlights(experience).length">
-                {{ 'landing.experience.detailsUnavailable' | translate }}
-              </p>
-
-              <div class="experience-technologies" *ngIf="experience.tecnologias?.length">
-                <span class="experience-chip" *ngFor="let technology of experience.tecnologias">
-                  {{ technology }}
-                </span>
-              </div>
-            </article>
+        @if (loadingExperiences()) {
+          <div class="experience-loading" role="status">
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <span>{{ 'landing.experience.loading' | translate }}</span>
           </div>
+        }
 
-          <ng-template #noExperiences>
+        @if (!loadingExperiences()) {
+          @if (latestExperiences().length) {
+            <div class="experience-grid">
+              @for (experience of latestExperiences(); track experience) {
+                <article class="experience-card">
+                  <div class="experience-card-topline">
+                    <div
+                      class="experience-company"
+                      [class.experience-company-centered]="!shouldShowCompanyName(experience)"
+                    >
+                      @for (logo of experienceLogos(experience); track logo) {
+                        @if (shouldShowCompanyLogo(experience, logo)) {
+                          <img
+                            class="experience-company-logo"
+                            [src]="logo.src"
+                            [alt]="logo.alt"
+                            loading="lazy"
+                            (error)="companyLogoFailed(experience, logo)"
+                          />
+                        }
+                      }
+                      @if (shouldShowCompanyMonogram(experience)) {
+                        <span class="company-monogram" aria-hidden="true">
+                          {{ companyInitials(experience.nombre) }}
+                        </span>
+                      }
+                      @if (shouldShowCompanyName(experience)) {
+                        <span class="experience-company-name">
+                          {{ experience.nombre }}
+                        </span>
+                      }
+                    </div>
+                    @if (experienceIsCurrent(experience)) {
+                      <span class="experience-current">
+                        {{ 'landing.experience.current' | translate }}
+                      </span>
+                    }
+                  </div>
+                  <h3 class="experience-position">
+                    {{
+                      experience.puesto ||
+                        experience.cargo ||
+                        ('landing.experience.positionUnavailable' | translate)
+                    }}
+                  </h3>
+                  <p class="experience-dates">
+                    {{ experienceDate(experience.fechaInicial) || '—' }}
+                    <span aria-hidden="true">—</span>
+                    {{
+                      experienceIsCurrent(experience)
+                        ? ('landing.experience.current' | translate)
+                        : experienceDate(experience.fechaFin) || '—'
+                    }}
+                  </p>
+                  @if (experienceHighlights(experience).length) {
+                    <ul class="experience-highlights">
+                      @for (highlight of experienceHighlights(experience); track highlight) {
+                        <li>{{ highlight }}</li>
+                      }
+                    </ul>
+                  }
+                  @if (!experienceHighlights(experience).length) {
+                    <p class="experience-no-details">
+                      {{ 'landing.experience.detailsUnavailable' | translate }}
+                    </p>
+                  }
+                  @if (experience.tecnologias?.length) {
+                    <div class="experience-technologies">
+                      @for (technology of experience.tecnologias; track technology) {
+                        <span class="experience-chip">
+                          {{ technology }}
+                        </span>
+                      }
+                    </div>
+                  }
+                </article>
+              }
+            </div>
+          } @else {
             <div class="empty-state">
               <span class="empty-icon"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
               <p>{{ 'landing.experience.empty' | translate }}</p>
             </div>
-          </ng-template>
-        </ng-container>
+          }
+        }
 
         <div class="experience-actions">
           <a class="button button-primary" routerLink="/experience">
@@ -292,53 +317,102 @@
         </div>
         <div class="projects-grid">
           <article class="project-card">
-            <div class="project-art project-art-ai"><span>LOG / AI</span><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+            <div class="project-art project-art-ai">
+              <span>LOG / AI</span><i class="fas fa-shield-alt" aria-hidden="true"></i>
+            </div>
             <div class="project-body">
               <p class="project-kicker">AI · OBSERVABILITY · SRE</p>
-              <div class="project-title-row"><h3>LogGuardian AI</h3><span class="project-status">{{ 'landing.projects.private' | translate }}</span></div>
+              <div class="project-title-row">
+                <h3>LogGuardian AI</h3>
+                <span class="project-status">{{ 'landing.projects.private' | translate }}</span>
+              </div>
               <p>{{ 'landing.projects.logguardian' | translate }}</p>
-              <div class="project-tags"><span>Python</span><span>Docker</span><span>OpenAI API</span><span>Streamlit</span></div>
-              <span class="project-private-note"><i class="fas fa-lock" aria-hidden="true"></i>{{ 'landing.projects.caseStudy' | translate }}</span>
+              <div class="project-tags">
+                <span>Python</span><span>Docker</span><span>OpenAI API</span><span>Streamlit</span>
+              </div>
+              <span class="project-private-note"
+                ><i class="fas fa-lock" aria-hidden="true"></i
+                >{{ 'landing.projects.caseStudy' | translate }}</span
+              >
             </div>
           </article>
           <article class="project-card">
-            <div class="project-art project-art-monitor"><span>NOVA / MONITOR</span><i class="fas fa-gauge-high" aria-hidden="true"></i></div>
+            <div class="project-art project-art-monitor">
+              <span>NOVA / MONITOR</span><i class="fas fa-gauge-high" aria-hidden="true"></i>
+            </div>
             <div class="project-body">
               <p class="project-kicker">DESKTOP · SYSTEM MONITORING</p>
               <h3>NOVA Monitor</h3>
               <p>{{ 'landing.projects.novamonitor' | translate }}</p>
-              <div class="project-tags"><span>Python</span><span>PySide6</span><span>psutil</span></div>
-              <a href="https://github.com/zodiak2290/nova-monitor" target="_blank" rel="noopener noreferrer" class="project-link">GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+              <div class="project-tags">
+                <span>Python</span><span>PySide6</span><span>psutil</span>
+              </div>
+              <a
+                href="https://github.com/zodiak2290/nova-monitor"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                >GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-art project-art-architecture"><span>ENTERPRISE / API</span><i class="fas fa-cubes" aria-hidden="true"></i></div>
+            <div class="project-art project-art-architecture">
+              <span>ENTERPRISE / API</span><i class="fas fa-cubes" aria-hidden="true"></i>
+            </div>
             <div class="project-body">
               <p class="project-kicker">BACKEND · SOFTWARE ARCHITECTURE</p>
               <h3>Enterprise Clean API</h3>
               <p>{{ 'landing.projects.cleanapi' | translate }}</p>
-              <div class="project-tags"><span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span></div>
-              <a href="https://github.com/zodiak2290/clean_arquitecture" target="_blank" rel="noopener noreferrer" class="project-link">GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+              <div class="project-tags">
+                <span>Java 17</span><span>Spring Boot</span><span>PostgreSQL</span><span>Redis</span
+                ><span>Docker</span>
+              </div>
+              <a
+                href="https://github.com/zodiak2290/clean_arquitecture"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                >GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-art project-art-dock"><span>NOVA / DOCK</span><i class="fas fa-layer-group" aria-hidden="true"></i></div>
+            <div class="project-art project-art-dock">
+              <span>NOVA / DOCK</span><i class="fas fa-layer-group" aria-hidden="true"></i>
+            </div>
             <div class="project-body">
               <p class="project-kicker">DESKTOP · PRODUCTIVITY</p>
               <h3>Nova Dock</h3>
               <p>{{ 'landing.projects.novadock' | translate }}</p>
               <div class="project-tags"><span>C#</span><span>WPF</span><span>.NET 7</span></div>
-              <a href="https://github.com/zodiak2290/nova-dock" target="_blank" rel="noopener noreferrer" class="project-link">GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+              <a
+                href="https://github.com/zodiak2290/nova-dock"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                >GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
           <article class="project-card">
-            <div class="project-art project-art-stocks"><span>NOVA / MARKETS</span><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+            <div class="project-art project-art-stocks">
+              <span>NOVA / MARKETS</span><i class="fas fa-chart-line" aria-hidden="true"></i>
+            </div>
             <div class="project-body">
               <p class="project-kicker">FINANCE · DESKTOP</p>
               <h3>Nova Stocks</h3>
               <p>{{ 'landing.projects.novastocks' | translate }}</p>
-              <div class="project-tags"><span>Python</span><span>Qt</span><span>yfinance</span></div>
-              <a href="https://github.com/zodiak2290/nova-stocks" target="_blank" rel="noopener noreferrer" class="project-link">GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+              <div class="project-tags">
+                <span>Python</span><span>Qt</span><span>yfinance</span>
+              </div>
+              <a
+                href="https://github.com/zodiak2290/nova-stocks"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                >GitHub <i class="fas fa-external-link-alt" aria-hidden="true"></i
+              ></a>
             </div>
           </article>
         </div>

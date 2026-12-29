@@ -13,15 +13,16 @@ import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { FeedVue } from '../../modelos/FeedVue/feed-vue';
 import { LANGUAGES } from 'src/app/enums/languages.enum';
 import { FormsModule } from '@angular/forms';
-import { NgIf, NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-top-bar',
   templateUrl: './top-bar.component.html',
   styleUrls: ['./top-bar.component.css'],
-  imports: [FormsModule, NgIf, NgFor, RouterLink, TranslatePipe],
+  imports: [FormsModule, RouterLink, TranslatePipe],
 })
 export class TopBarComponent {
+  private translate = inject(TranslateService);
+
   public activeLang = LANGUAGES.SPANISH;
   feed: FeedVue;
   items: any[];
@@ -31,7 +32,7 @@ export class TopBarComponent {
   data!: Record<string, any>;
   name: string = 'undefined';
 
-  constructor(private translate: TranslateService) {
+  constructor() {
     this.translate.setDefaultLang(this.activeLang);
     this.translate.use(this.activeLang);
 

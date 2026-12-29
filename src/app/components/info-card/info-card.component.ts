@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import {
   FormGroup,
@@ -16,11 +15,14 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { FIELD_LABELS } from 'src/app/shared/constants/field-labels';
 @Component({
   selector: 'app-info-card',
-  imports: [FormsModule, ReactiveFormsModule, CommonModule, FontAwesomeModule, DragDropModule],
+  imports: [FormsModule, ReactiveFormsModule, FontAwesomeModule, DragDropModule],
   templateUrl: './info-card.component.html',
   styleUrl: './info-card.component.css',
 })
 export class InfoCardComponent {
+  private fb = inject(FormBuilder);
+  private userService = inject(UserService);
+
   uid!: string;
   editing = signal<string | null>(null);
   isOwner = false;
@@ -39,10 +41,7 @@ export class InfoCardComponent {
     return this.form.get('socialLinks') as FormArray;
   }
 
-  constructor(
-    private fb: FormBuilder,
-    private userService: UserService,
-  ) {
+  constructor() {
     this.form = this.fb.group({
       nombre: [''],
       rol: [''],

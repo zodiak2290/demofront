@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Router, ActivatedRoute, Params, RouterLink } from '@angular/router';
 import { UserModel } from '../../modelos/user';
 import { UserService } from '../../services/user/user.service';
@@ -11,9 +11,11 @@ import { FormsModule } from '@angular/forms';
   imports: [FormsModule, RouterLink],
 })
 export class RegisterComponent {
+  private _userService = inject(UserService);
+
   public user: UserModel;
 
-  constructor(private _userService: UserService) {
+  constructor() {
     this.user = new UserModel('', '', '', '', '', '', '');
   }
 
