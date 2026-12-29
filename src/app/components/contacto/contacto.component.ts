@@ -19,6 +19,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   templateUrl: './contacto.component.html',
   styleUrls: ['../../shared/landing-theme.css', './contacto.component.css'],
   imports: [FormsModule, ReactiveFormsModule, NgClass, NgIf, TranslatePipe],
+  standalone: true,
 })
 export class ContactoComponent implements OnInit {
   form: UntypedFormGroup = new UntypedFormGroup({

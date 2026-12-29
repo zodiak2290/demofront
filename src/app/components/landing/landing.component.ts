@@ -56,6 +56,7 @@ interface CompanyLogo {
     BotonChatFlotanteComponent,
     BotonWhatsappComponent,
   ],
+  standalone: true,
   templateUrl: './landing.component.html',
   styleUrls: ['../../shared/landing-theme.css', './landing.component.css'],
 })
