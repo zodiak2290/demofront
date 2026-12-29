@@ -66,7 +66,8 @@ export class AppComponent implements OnInit {
   }
 
   private isRootUrl(url: string): boolean {
-    return url.split(/[?#]/)[0] === '/' || url.split(/[?#]/)[0] === '';
+    const path = url.split(/[?#]/)[0];
+    return path === '/' || path === '' || path === '/demos' || path.startsWith('/demos/');
   }
 
   initLanguage() {

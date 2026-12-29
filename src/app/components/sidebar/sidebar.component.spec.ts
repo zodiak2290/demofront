@@ -32,6 +32,15 @@ describe('SidebarComponent', () => {
     expect(link).toBeTruthy();
   });
 
+  it('should contain the Landings menu with the four demos', () => {
+    for (const slug of ['barberias', 'dentistas', 'abogados', 'restaurantes']) {
+      const link = fixture.debugElement.query(
+        By.css(`a[routerLink="/demos/${slug}"]`),
+      );
+      expect(link).toBeTruthy();
+    }
+  });
+
   it('should display a smiley icon in the branding', () => {
     const icon = fixture.debugElement.query(By.css('.sidebar-brand-icon i.far.fa-grin'));
     expect(icon).toBeTruthy();
@@ -39,6 +48,6 @@ describe('SidebarComponent', () => {
 
   it('should have two collapsible menus', () => {
     const collapsedMenus = fixture.debugElement.queryAll(By.css('.collapse-inner'));
-    expect(collapsedMenus.length).toBe(1);
+    expect(collapsedMenus.length).toBe(2);
   });
 });

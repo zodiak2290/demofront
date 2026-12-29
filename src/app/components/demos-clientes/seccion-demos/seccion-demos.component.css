@@ -1,0 +1,22 @@
+.seccion-demos {
+  padding: 1rem 0;
+}
+.demos-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+.demos-descripcion {
+  max-width: 42rem;
+}
+.demos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.demos-todas {
+  font-weight: 700;
+}
