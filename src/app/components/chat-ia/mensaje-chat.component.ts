@@ -13,6 +13,14 @@ import { MensajeChat } from './interfaces/chat.interface';
   >
     <span class="autor">{{ autor }}</span>
     <p>{{ mensaje.texto }}</p>
+    @if (mensaje.fuentes?.length) {
+      <p class="fuentes">
+        <span class="fuentes-titulo">{{ etiquetaFuentes }}:</span>
+        @for (fuente of mensaje.fuentes; track fuente) {
+          <span class="chip">{{ fuente.documento }} — {{ fuente.seccion }}</span>
+        }
+      </p>
+    }
   </article>`,
   styles: [
     `
@@ -46,10 +54,33 @@ import { MensajeChat } from './interfaces/chat.interface';
         line-height: 1.55;
         white-space: pre-wrap;
       }
+      .fuentes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        align-items: center;
+        margin-top: 0.55rem;
+      }
+      .fuentes-titulo {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #64748b;
+      }
+      .chip {
+        font-size: 0.75rem;
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 0.15rem 0.55rem;
+        overflow-wrap: anywhere;
+      }
     `,
   ],
 })
 export class MensajeChatComponent {
   @Input({ required: true }) mensaje!: MensajeChat;
   @Input() autor = '';
+  @Input() etiquetaFuentes = 'Fuentes';
 }

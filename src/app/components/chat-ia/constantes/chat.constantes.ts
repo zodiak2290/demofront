@@ -35,6 +35,10 @@ export const TEXTOS_CHAT: Record<IdiomaChat, TextosChat> = {
     etiquetaHistorial: 'Conversación con el asistente',
     tu: 'Tú',
     asistente: 'Asistente IA',
+    fuentes: 'Fuentes',
+    comoFuncionaTitulo: 'Cómo funciona (RAG)',
+    comoFunciona:
+      'CV y proyectos → fragmentos → embeddings (Workers AI) → Vectorize → búsqueda semántica → Gemini responde citando fuentes.',
   },
   en: {
     titulo: 'Ask the AI about Alberto',
@@ -53,5 +57,9 @@ export const TEXTOS_CHAT: Record<IdiomaChat, TextosChat> = {
     etiquetaHistorial: 'Conversation with the assistant',
     tu: 'You',
     asistente: 'AI assistant',
+    fuentes: 'Sources',
+    comoFuncionaTitulo: 'How it works (RAG)',
+    comoFunciona:
+      'CV and projects → chunks → embeddings (Workers AI) → Vectorize → semantic search → Gemini answers citing sources.',
   },
 };
