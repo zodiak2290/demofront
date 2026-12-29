@@ -17,7 +17,8 @@ import { SidebarComponent } from './components/sidebar/sidebar.component';
 import { TopBarComponent } from './components/top-bar/top-bar.component';
 declare global {
   interface Window {
-    gtag: (...args: any[]) => void;
+    dataLayer: any[];
+    gtag?: (...args: any[]) => void;
   }
 }
 @Component({
@@ -56,6 +57,10 @@ export class AppComponent implements OnInit {
   public title: string;
   public year = 0;
   public isLandingPage = false;
+  // La primera navegación ya la registra el gtag('config', ...) de
+  // index.html; solo se mandan page_view manuales en las siguientes
+  // rutas de la SPA para no duplicar la visita inicial.
+  private primeraNavegacion = true;
 
   constructor() {
     this.isLandingPage = this.isRootUrl(this._router.url);
@@ -63,11 +68,7 @@ export class AppComponent implements OnInit {
       if (event instanceof NavigationEnd) {
         this.isLandingPage = this.isRootUrl(event.urlAfterRedirects);
         this.closeSidebarOnMobile();
-        if (environment.production) {
-          window.gtag('config', environment.firebase.measurementId, {
-            page_path: event.urlAfterRedirects,
-          });
-        }
+        this.registrarPageView(event.urlAfterRedirects);
       }
     });
     this.title = 'Demo';
@@ -124,20 +125,24 @@ export class AppComponent implements OnInit {
     }
   }
 
-  loadGoogleAnalytics(measurementId: string) {
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-    document.head.appendChild(script);
-
-    script.onload = () => {
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      function gtag(...args: any[]) {
-        (window as any).dataLayer.push(args);
-      }
-      gtag('js', new Date());
-      gtag('config', measurementId);
-    };
+  // GA4 se carga con el snippet oficial en src/index.html, que define
+  // window.gtag empujando el objeto `arguments` a dataLayer. El loader
+  // anterior definía un gtag local con rest params (dataLayer.push(args),
+  // un Array) que gtag.js ignora en silencio, y nunca asignaba
+  // window.gtag, así que ningún hit llegaba a GA.
+  private registrarPageView(url: string) {
+    if (!environment.production || typeof window.gtag !== 'function') {
+      return;
+    }
+    if (this.primeraNavegacion) {
+      this.primeraNavegacion = false;
+      return;
+    }
+    window.gtag('event', 'page_view', {
+      page_path: url,
+      page_location: window.location.href,
+      page_title: document.title,
+    });
   }
 
   async loadInfoUser() {
@@ -148,7 +153,6 @@ export class AppComponent implements OnInit {
     this.initLanguage();
     this.initTheme();
     this.initToggleSidebar();
-    this.loadGoogleAnalytics(environment.firebase.measurementId);
     this.loadInfoUser();
     this.year = new Date().getFullYear();
   }
