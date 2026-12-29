@@ -28,7 +28,7 @@ jobs:
         run: npm install
 
       - name: Run Angular, Angular ESLint, AngularFire, CDK and Font Awesome migrations
-        run: npx ng update @angular/core@22 @angular/cli@22 angular-eslint@22 @angular/fire@22 @angular/cdk@22 @fortawesome/angular-fontawesome@5 --interactive=false
+        run: npx ng update @angular/core@22 @angular/cli@22 angular-eslint@22 @angular/fire@22 @angular/cdk@22 @fortawesome/angular-fontawesome@5
 
       - name: Check dependency tree
         run: npm ls --depth=0
