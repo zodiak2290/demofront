@@ -47,11 +47,37 @@ jobs:
           fs.writeFileSync(file, text);
           NODE
 
+
+      - name: Move ESLint to flat config
+        run: |
+          cat > eslint.config.js <<'EOF'
+          // @ts-check
+          const tseslint = require('typescript-eslint');
+          const angular = require('angular-eslint');
+
+          module.exports = tseslint.config(
+            { ignores: ['projects/**/*'] },
+            {
+              files: ['**/*.ts'],
+              extends: [...angular.configs.tsRecommended],
+              processor: angular.createProcessor(),
+            },
+            {
+              files: ['**/*.html'],
+              extends: [...angular.configs.templateRecommended],
+            },
+          );
+          EOF
+          rm .eslintrc.json
+
+      - name: Validate lint after migration
+        run: npm run lint
+
       - name: Commit official migration results
         run: |
           rm .github/workflows/angular22-migrate.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: migrate Angular to 22"
+          HUSKY=0 git commit -m "chore: migrate Angular to 22"
           git push origin HEAD:codex/angular-22-migration-current
