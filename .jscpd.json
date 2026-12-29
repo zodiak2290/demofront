@@ -12,6 +12,8 @@
     ".*environments[\\\\/].*\\.ts",
     "**/environments*",
     "**/node_modules/**",
-    "**/styles.css"
+    "**/styles.css",
+    "**/components/login/login.component.html",
+    "**/components/register/register.component.html"
   ]
 }

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { DatePipe } from '@angular/common';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { LocalizeDatePipe } from './localize-date.pipe';
 import { ToastrModule } from 'ngx-toastr';
 
@@ -9,19 +9,11 @@ describe('LocalizeDatePipe', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        TranslateModule.forRoot(),
-        ToastrModule.forRoot()
-      ],
-      providers: [
-        DatePipe
-      ]
+      imports: [TranslateModule.forRoot(), ToastrModule.forRoot()],
+      providers: [DatePipe, LocalizeDatePipe],
     });
 
-    const translateService = TestBed.inject(TranslateService);
-    const datePipe = TestBed.inject(DatePipe);
-
-    pipe = new LocalizeDatePipe(translateService, datePipe);
+    pipe = TestBed.inject(LocalizeDatePipe);
   });
 
   it('should create an instance', () => {
@@ -29,13 +21,13 @@ describe('LocalizeDatePipe', () => {
   });
 
   it('should format the date according to the default pattern', () => {
-    const date = new Date('2023-01-01T12:00:00');;
+    const date = new Date('2023-01-01T12:00:00');
     const formattedDate = pipe.transform(date);
     expect(formattedDate).toBe('Jan 1, 2023'); // Adjust based on your locale
   });
 
   it('should format the date according to the provided pattern', () => {
-    const date = new Date('2023-01-01T12:00:00');;
+    const date = new Date('2023-01-01T12:00:00');
     const pattern = 'fullDate';
     const formattedDate = pipe.transform(date, pattern);
     expect(formattedDate).toBe('Sunday, January 1, 2023'); // Adjust based on your locale
@@ -50,6 +42,4 @@ describe('LocalizeDatePipe', () => {
     const formattedDate = pipe.transform(undefined);
     expect(formattedDate).toBeNull();
   });
-
-
 });

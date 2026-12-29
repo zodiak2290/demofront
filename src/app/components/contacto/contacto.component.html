@@ -54,11 +54,13 @@
             autocomplete="name"
             [ngClass]="{ 'is-invalid': submitted && f['name'].errors }"
           />
-          <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
-            <span *ngIf="f['name'].errors['required']">{{
-              'contacto.name.required' | translate
-            }}</span>
-          </div>
+          @if (submitted && f['name'].errors) {
+            <div class="invalid-feedback">
+              @if (f['name'].errors['required']) {
+                <span>{{ 'contacto.name.required' | translate }}</span>
+              }
+            </div>
+          }
         </div>
         <div class="contact-field">
           <label for="contact-email">{{ 'contacto.email' | translate }}</label>
@@ -69,12 +71,16 @@
             autocomplete="email"
             [ngClass]="{ 'is-invalid': submitted && f['email'].errors }"
           />
-          <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
-            <span *ngIf="f['email'].errors['required']">{{
-              'contacto.email.required' | translate
-            }}</span>
-            <span *ngIf="f['email'].errors['email']">{{ 'contacto.email.email' | translate }}</span>
-          </div>
+          @if (submitted && f['email'].errors) {
+            <div class="invalid-feedback">
+              @if (f['email'].errors['required']) {
+                <span>{{ 'contacto.email.required' | translate }}</span>
+              }
+              @if (f['email'].errors['email']) {
+                <span>{{ 'contacto.email.email' | translate }}</span>
+              }
+            </div>
+          }
         </div>
       </div>
 
@@ -86,17 +92,19 @@
           formControlName="subject"
           [ngClass]="{ 'is-invalid': submitted && f['subject'].errors }"
         />
-        <div *ngIf="submitted && f['subject'].errors" class="invalid-feedback">
-          <span *ngIf="f['subject'].errors['required']">{{
-            'contacto.subject.required' | translate
-          }}</span>
-          <span *ngIf="f['subject'].errors['minlength']">{{
-            'contacto.subject.minlength' | translate
-          }}</span>
-          <span *ngIf="f['subject'].errors['maxlength']">{{
-            'contacto.subject.maxlength' | translate
-          }}</span>
-        </div>
+        @if (submitted && f['subject'].errors) {
+          <div class="invalid-feedback">
+            @if (f['subject'].errors['required']) {
+              <span>{{ 'contacto.subject.required' | translate }}</span>
+            }
+            @if (f['subject'].errors['minlength']) {
+              <span>{{ 'contacto.subject.minlength' | translate }}</span>
+            }
+            @if (f['subject'].errors['maxlength']) {
+              <span>{{ 'contacto.subject.maxlength' | translate }}</span>
+            }
+          </div>
+        }
       </div>
 
       <div class="contact-field">
@@ -107,28 +115,33 @@
           rows="4"
           [ngClass]="{ 'is-invalid': submitted && f['message'].errors }"
         ></textarea>
-        <div *ngIf="submitted && f['message'].errors" class="invalid-feedback">
-          <span *ngIf="f['message'].errors['required']">{{
-            'contacto.message.required' | translate
-          }}</span>
-          <span *ngIf="f['message'].errors['minlength']">{{
-            'contacto.message.minlength' | translate
-          }}</span>
-          <span *ngIf="f['message'].errors['maxlength']">{{
-            'contacto.message.maxlength' | translate
-          }}</span>
-        </div>
+        @if (submitted && f['message'].errors) {
+          <div class="invalid-feedback">
+            @if (f['message'].errors['required']) {
+              <span>{{ 'contacto.message.required' | translate }}</span>
+            }
+            @if (f['message'].errors['minlength']) {
+              <span>{{ 'contacto.message.minlength' | translate }}</span>
+            }
+            @if (f['message'].errors['maxlength']) {
+              <span>{{ 'contacto.message.maxlength' | translate }}</span>
+            }
+          </div>
+        }
       </div>
 
       <button class="contact-submit" type="submit" [disabled]="enviando">
-        <span
-          *ngIf="enviando"
-          class="contact-spinner"
-          role="status"
-          [attr.aria-label]="'contacto.sending' | translate"
-        ></span>
+        @if (enviando) {
+          <span
+            class="contact-spinner"
+            role="status"
+            [attr.aria-label]="'contacto.sending' | translate"
+          ></span>
+        }
         <span>{{ (enviando ? 'contacto.sending' : 'contacto.send') | translate }}</span>
-        <i *ngIf="!enviando" class="fas fa-arrow-right" aria-hidden="true"></i>
+        @if (!enviando) {
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        }
       </button>
     </form>
   </div>

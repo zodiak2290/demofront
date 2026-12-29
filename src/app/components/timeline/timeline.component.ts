@@ -1,4 +1,12 @@
-import { Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChildren } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  QueryList,
+  ViewChildren,
+  inject,
+} from '@angular/core';
 import { Subscription } from 'rxjs';
 import {
   Experience,
@@ -7,22 +15,22 @@ import {
   experienceDateToDate,
   sortExperiencesNewestFirst,
 } from '../../services/experience/experience.service';
-import { NgFor, NgClass, NgIf } from '@angular/common';
+import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-timeline',
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css'],
-  imports: [NgFor, NgClass, NgIf],
+  imports: [NgClass],
 })
 export class TimelineComponent implements OnInit, OnDestroy {
+  private experienceService = inject(ExperienceService);
+
   @ViewChildren('timelineEl') timelineEls!: QueryList<ElementRef>;
   visibleItems: boolean[] = [];
   public empresas: Experience[] = [];
   private readonly subscription = new Subscription();
   private observer?: IntersectionObserver;
-
-  constructor(private experienceService: ExperienceService) {}
 
   ngOnInit(): void {
     this.subscription.add(

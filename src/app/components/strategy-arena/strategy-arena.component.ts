@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import { OpcionArma, ResultadoAtaque } from './interfaces/arma-strategy.interface';
 import { OpcionPersonaje } from './interfaces/personaje.interface';
@@ -10,7 +10,7 @@ import { PERSONAJES } from './constantes/personajes.constantes';
 // Componente reutilizable: botón de opción con detalle.
 @Component({
   selector: 'app-opcion-strategy',
-  imports: [CommonModule],
+  imports: [],
   template: ` <button
     type="button"
     class="opcion"
@@ -77,7 +77,7 @@ export class OpcionStrategyComponent {
 // Componente reutilizable: barra de vida del objetivo.
 @Component({
   selector: 'app-barra-vida',
-  imports: [CommonModule],
+  imports: [],
   template: ` <div
       class="barra"
       role="progressbar"
@@ -126,14 +126,18 @@ export class BarraVidaComponent {
 // Componente reutilizable: registro de eventos del patrón.
 @Component({
   selector: 'app-panel-registro',
-  imports: [CommonModule],
+  imports: [],
   template: ` <section class="panel" aria-label="Qué pasa internamente">
     <h2>Qué pasa internamente</h2>
-    <p class="vacio" *ngIf="eventos.length === 0">Cambia de arma o ataca para ver el registro.</p>
+    @if (eventos.length === 0) {
+      <p class="vacio">Cambia de arma o ataca para ver el registro.</p>
+    }
     <ol>
-      <li *ngFor="let evento of eventos">
-        <code>{{ evento }}</code>
-      </li>
+      @for (evento of eventos; track evento) {
+        <li>
+          <code>{{ evento }}</code>
+        </li>
+      }
     </ol>
   </section>`,
   styles: [
@@ -194,13 +198,7 @@ export class PanelRegistroComponent {
 
 @Component({
   selector: 'app-strategy-arena',
-  imports: [
-    CommonModule,
-    RouterLink,
-    OpcionStrategyComponent,
-    BarraVidaComponent,
-    PanelRegistroComponent,
-  ],
+  imports: [RouterLink, OpcionStrategyComponent, BarraVidaComponent, PanelRegistroComponent],
   templateUrl: './strategy-arena.component.html',
   styleUrls: ['../../shared/componente-demo.css', './strategy-arena.component.css'],
 })

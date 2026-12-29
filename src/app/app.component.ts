@@ -1,4 +1,12 @@
-import { Component, OnInit, DoCheck, ViewChild, Renderer2, ElementRef } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  DoCheck,
+  ViewChild,
+  Renderer2,
+  ElementRef,
+  inject,
+} from '@angular/core';
 import { UserService } from './services/user/user.service';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { environment } from 'src/environments/environment';
@@ -39,6 +47,13 @@ declare global {
   imports: [SidebarComponent, TopBarComponent, RouterOutlet],
 })
 export class AppComponent implements OnInit {
+  private _userService = inject(UserService);
+  private _router = inject(Router);
+  private languageService = inject(LanguageService);
+  private themeService = inject(ThemeService);
+  private renderer = inject(Renderer2);
+  private el = inject(ElementRef);
+
   public title: string;
   public year = 0;
   public isLandingPage = false;
@@ -47,14 +62,7 @@ export class AppComponent implements OnInit {
   // rutas de la SPA para no duplicar la visita inicial.
   private primeraNavegacion = true;
 
-  constructor(
-    private _userService: UserService,
-    private _router: Router,
-    private languageService: LanguageService,
-    private themeService: ThemeService,
-    private renderer: Renderer2,
-    private el: ElementRef,
-  ) {
+  constructor() {
     this.isLandingPage = this.isRootUrl(this._router.url);
     this._router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {

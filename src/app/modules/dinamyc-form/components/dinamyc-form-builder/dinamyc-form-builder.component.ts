@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, inject } from '@angular/core';
 import {
   CdkDragDrop,
   DragDropModule,
@@ -33,6 +33,8 @@ import { MobileDetectorService } from 'src/app/services/mobile-detector/mobile-d
   styleUrls: ['./dinamyc-form-builder.component.css'],
 })
 export class DinamycFormBuilderComponent {
+  private mobileService = inject(MobileDetectorService);
+
   elements: FormField[] = [...DEFAULT_FORM_FIELDS];
   selectedField: FormField | null = null;
   formElements: FormField[] = [];
@@ -50,8 +52,6 @@ export class DinamycFormBuilderComponent {
   get isMobile(): boolean {
     return this.mobileService.isMobile;
   }
-
-  constructor(private mobileService: MobileDetectorService) {}
 
   get connectedDropListIds(): string[] {
     const ids = ['toolbox-list'];

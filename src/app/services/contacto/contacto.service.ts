@@ -1,4 +1,4 @@
-import { Inject, Injectable, InjectionToken } from '@angular/core';
+import { Injectable, InjectionToken, inject } from '@angular/core';
 import { getApps, initializeApp } from 'firebase/app';
 import { DatabaseReference, getDatabase, ref, set } from 'firebase/database';
 import { environment } from 'src/environments/environment';
@@ -21,18 +21,12 @@ export const CONTACT_MESSAGE_WRITER = new InjectionToken<
 
 @Injectable({ providedIn: 'root' })
 export class ContactoService {
+  private readonly writeMessage = inject(CONTACT_MESSAGE_WRITER);
+
   private readonly app =
     getApps().find((firebaseApp) => firebaseApp.name === 'CVWEB') ??
     initializeApp(environment.realtimefirebase, 'CVWEB');
   private readonly database = getDatabase(this.app);
-
-  constructor(
-    @Inject(CONTACT_MESSAGE_WRITER)
-    private readonly writeMessage: (
-      reference: DatabaseReference,
-      data: ContactMessage,
-    ) => Promise<void>,
-  ) {}
 
   enviarFormulario(data: ContactMessage): Promise<void> {
     const id = uuidv4();

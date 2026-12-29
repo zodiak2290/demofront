@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject } from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { LanguageService } from 'src/app/services/language/language.service';
@@ -18,20 +18,18 @@ import { PreguntasSugeridasComponent } from './preguntas-sugeridas.component';
 // La lógica de red va en ChatIaService; aquí solo estado de la vista.
 @Component({
   selector: 'app-chat-ia',
-  imports: [CommonModule, FormsModule, MensajeChatComponent, PreguntasSugeridasComponent],
+  imports: [FormsModule, MensajeChatComponent, PreguntasSugeridasComponent],
   templateUrl: './chat-ia.component.html',
   styleUrls: ['./chat-ia.component.css'],
 })
 export class ChatIaComponent {
+  private chat = inject(ChatIaService);
+  private language = inject(LanguageService);
+
   readonly maxCaracteres = MAX_CARACTERES_PREGUNTA;
   mensajes: MensajeChat[] = [];
   borrador = '';
   cargando = false;
-
-  constructor(
-    private chat: ChatIaService,
-    private language: LanguageService,
-  ) {}
 
   get idioma(): IdiomaChat {
     return this.language.lang() === LANGUAGES.ENGLISH ? 'en' : 'es';

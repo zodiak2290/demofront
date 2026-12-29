@@ -1,23 +1,23 @@
-import { Component, OnInit } from "@angular/core";
-import { ActivatedRoute, RouterModule } from "@angular/router";
-import { buscarDemo } from "../constantes/demos.constantes";
-import { DemoLanding } from "../interfaces/demo-landing.interface";
+import { Component, OnInit, inject } from '@angular/core';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { buscarDemo } from '../constantes/demos.constantes';
+import { DemoLanding } from '../interfaces/demo-landing.interface';
 
 @Component({
-  selector: "app-demo-landing",
+  selector: 'app-demo-landing',
   imports: [RouterModule],
   standalone: true,
-  templateUrl: "./demo-landing.component.html",
-  styleUrls: ["./demo-landing.component.css"],
+  templateUrl: './demo-landing.component.html',
+  styleUrls: ['./demo-landing.component.css'],
 })
 export class DemoLandingComponent implements OnInit {
-  demo: DemoLanding | undefined;
+  private route = inject(ActivatedRoute);
 
-  constructor(private route: ActivatedRoute) {}
+  demo: DemoLanding | undefined;
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
-      this.demo = buscarDemo(params.get("slug"));
+      this.demo = buscarDemo(params.get('slug'));
     });
   }
 }

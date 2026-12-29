@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, inject } from '@angular/core';
 import { FormGroup, FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { FormSection } from '../../interfaces/form-section.interface';
 import { CommonModule } from '@angular/common';
@@ -10,10 +10,10 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./dinamyc-form.component.css'],
 })
 export class DinamycFormComponent implements OnChanges {
+  private fb = inject(FormBuilder);
+
   @Input() sections: FormSection[] = [];
   form: FormGroup = this.fb.group({});
-
-  constructor(private fb: FormBuilder) {}
 
   ngOnChanges(): void {
     if (this.sections && this.sections.length > 0) {

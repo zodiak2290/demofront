@@ -6,22 +6,30 @@
     [preguntas]="sugeridas"
     [etiqueta]="textos.etiquetaPreguntas"
     [deshabilitado]="cargando"
-    (elegir)="enviar($event)">
+    (elegir)="enviar($event)"
+  >
   </app-preguntas-sugeridas>
 
-  <div class="historial" [attr.aria-label]="textos.etiquetaHistorial"
-    aria-live="polite">
-    <app-mensaje-chat *ngFor="let mensaje of mensajes"
-      [mensaje]="mensaje" [autor]="autorDe(mensaje)">
-    </app-mensaje-chat>
-    <p class="cargando" *ngIf="cargando" role="status">{{ textos.cargando }}</p>
+  <div class="historial" [attr.aria-label]="textos.etiquetaHistorial" aria-live="polite">
+    @for (mensaje of mensajes; track mensaje) {
+      <app-mensaje-chat [mensaje]="mensaje" [autor]="autorDe(mensaje)"> </app-mensaje-chat>
+    }
+    @if (cargando) {
+      <p class="cargando" role="status">{{ textos.cargando }}</p>
+    }
   </div>
 
   <form class="envio" (ngSubmit)="enviar()">
     <label class="sr-only" for="chat-ia-pregunta">{{ textos.placeholder }}</label>
-    <input id="chat-ia-pregunta" name="pregunta" type="text"
-      [(ngModel)]="borrador" [placeholder]="textos.placeholder"
-      [maxlength]="maxCaracteres" autocomplete="off" />
+    <input
+      id="chat-ia-pregunta"
+      name="pregunta"
+      type="text"
+      [(ngModel)]="borrador"
+      [placeholder]="textos.placeholder"
+      [maxlength]="maxCaracteres"
+      autocomplete="off"
+    />
     <button type="submit" [disabled]="cargando || !borrador.trim()">
       {{ textos.enviar }}
     </button>
