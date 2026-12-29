@@ -5,7 +5,6 @@ import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-dinamyc-form',
-  standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './dinamyc-form.component.html',
   styleUrls: ['./dinamyc-form.component.css'],

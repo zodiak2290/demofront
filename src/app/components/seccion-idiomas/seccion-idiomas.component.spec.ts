@@ -11,13 +11,12 @@ describe('SeccionIdiomasComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ SeccionIdiomasComponent ],
       imports: [
-        TranslateModule.forRoot() ,
-        RouterTestingModule  // <-- Aquí se importa
+        TranslateModule.forRoot(),
+        RouterTestingModule, // <-- Aquí se importa
+        SeccionIdiomasComponent,
       ],
-    })
-    .compileComponents();
+    }).compileComponents();
   }));
 
   beforeEach(() => {

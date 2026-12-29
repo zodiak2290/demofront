@@ -18,7 +18,6 @@ describe('ContactoComponent', () => {
   const contactoServiceMock = jasmine.createSpyObj('ContactoService', ['enviarFormulario']);
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ContactoComponent],
       imports: [
         // Módulos de formularios (lo necesitas para los FormBuilders, etc.)
         FormsModule,
@@ -27,6 +26,7 @@ describe('ContactoComponent', () => {
         // Toastr: Para que funcione sin error "No provider for ToastConfig!"
         BrowserAnimationsModule,
         ToastrModule.forRoot(),
+        ContactoComponent,
       ],
       providers: [
         { provide: ToastrService, useValue: toastrMock },

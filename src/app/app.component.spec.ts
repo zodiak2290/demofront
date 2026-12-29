@@ -9,15 +9,15 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 describe('AppComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [
-        AppComponent,
+      imports: [
+        RouterTestingModule,
+        TranslateModule.forRoot(),
         SidebarComponent,
-        TopBarComponent
-    ],
-    imports: [RouterTestingModule,
-        TranslateModule.forRoot()],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-}).compileComponents();
+        TopBarComponent,
+        AppComponent,
+      ],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()],
+    }).compileComponents();
   }));
 
   it('should create the app', () => {

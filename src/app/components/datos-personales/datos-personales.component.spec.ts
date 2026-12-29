@@ -8,9 +8,8 @@ describe('DatosPersonalesComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DatosPersonalesComponent ]
-    })
-    .compileComponents();
+      imports: [DatosPersonalesComponent],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -55,19 +54,19 @@ describe('DatosPersonalesComponent', () => {
     component.data = {
       fieldOrder: ['nombre', 'email'],
       nombre: 'John Doe',
-      email: 'john.doe@example.com'
+      email: 'john.doe@example.com',
     };
     component.showData();
     expect(component.orderedFields).toEqual([
       { key: 'nombre', label: 'Nombre', value: 'John Doe' },
-      { key: 'email', label: 'Email', value: 'john.doe@example.com' }
+      { key: 'email', label: 'Email', value: 'john.doe@example.com' },
     ]);
   });
 
   it('should handle missing fieldOrder gracefully', () => {
     component.data = {
       nombre: 'John Doe',
-      email: 'john.doe@example.com'
+      email: 'john.doe@example.com',
     };
     component.showData();
     expect(component.orderedFields).toEqual([]);
@@ -76,11 +75,11 @@ describe('DatosPersonalesComponent', () => {
   it('should use default label if FIELD_LABELS does not contain the key', () => {
     component.data = {
       fieldOrder: ['unknownField'],
-      unknownField: 'Some Value'
+      unknownField: 'Some Value',
     };
     component.showData();
     expect(component.orderedFields).toEqual([
-      { key: 'unknownField', label: 'unknownField', value: 'Some Value' }
+      { key: 'unknownField', label: 'unknownField', value: 'Some Value' },
     ]);
   });
 
@@ -95,5 +94,4 @@ describe('DatosPersonalesComponent', () => {
     component.showData();
     expect(component.orderedFields).toEqual([]);
   });
-
 });

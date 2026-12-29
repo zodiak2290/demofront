@@ -14,12 +14,9 @@ describe('TopBarComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-    declarations: [TopBarComponent],
-    imports: [RouterTestingModule,
-        TranslateModule.forRoot()],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-})
-    .compileComponents();
+      imports: [RouterTestingModule, TranslateModule.forRoot(), TopBarComponent],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()],
+    }).compileComponents();
   }));
 
   beforeEach(() => {
@@ -62,6 +59,4 @@ describe('TopBarComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.user-name')?.textContent).toContain('Jane Doe');
   });
-
-
 });

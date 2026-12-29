@@ -19,9 +19,10 @@ import { LanguageService } from 'src/app/services/language/language.service';
 import { SocialIconService } from 'src/app/services/social-icon/social-icon.service';
 import { ThemeService } from 'src/app/services/theme/theme.service';
 import { UserService } from 'src/app/services/user/user.service';
-import { FormulariosModule } from 'src/app/modules/formularios/formularios.module';
+
 import { BotonChatFlotanteComponent } from 'src/app/components/chat-ia/boton-chat-flotante.component';
 import { BotonWhatsappComponent } from 'src/app/components/boton-whatsapp/boton-whatsapp.component';
+import { ContactoComponent } from '../contacto/contacto.component';
 
 interface Skill {
   name: string;
@@ -46,8 +47,16 @@ interface CompanyLogo {
 
 @Component({
   selector: 'app-landing',
+  imports: [
+    CommonModule,
+    RouterModule,
+    FontAwesomeModule,
+    TranslateModule,
+    ContactoComponent,
+    BotonChatFlotanteComponent,
+    BotonWhatsappComponent,
+  ],
   standalone: true,
-  imports: [CommonModule, RouterModule, FontAwesomeModule, TranslateModule, FormulariosModule, BotonChatFlotanteComponent, BotonWhatsappComponent],
   templateUrl: './landing.component.html',
   styleUrls: ['../../shared/landing-theme.css', './landing.component.css'],
 })

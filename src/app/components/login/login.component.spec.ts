@@ -11,15 +11,15 @@ import { Router } from '@angular/router';
 describe('LoginComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    declarations: [LoginComponent],
-    imports: [
-      RouterTestingModule,
-      TranslateModule.forRoot(),
-      FormsModule,
-      ToastrModule.forRoot()
-    ],
-    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
-}).compileComponents();
+      imports: [
+        RouterTestingModule,
+        TranslateModule.forRoot(),
+        FormsModule,
+        ToastrModule.forRoot(),
+        LoginComponent,
+      ],
+      providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()],
+    }).compileComponents();
   });
 
   it('should create', () => {
@@ -49,7 +49,10 @@ describe('LoginComponent', () => {
     await component.onSubmit();
 
     expect(component.ingresando).toBeFalse();
-    expect(toastrService.error).toHaveBeenCalledWith('Error al iniciar sesión, verifique sus credenciales', 'Importante');
+    expect(toastrService.error).toHaveBeenCalledWith(
+      'Error al iniciar sesión, verifique sus credenciales',
+      'Importante',
+    );
   });
 
   it('should navigate to /home on successful login', async () => {
@@ -57,7 +60,7 @@ describe('LoginComponent', () => {
     const component = fixture.componentInstance;
     const router = TestBed.inject(Router);
     spyOn(component['_userService'], 'login').and.resolveTo({
-      user: { uid: '12345' } as any
+      user: { uid: '12345' } as any,
     } as any);
     spyOn(router, 'navigate');
 

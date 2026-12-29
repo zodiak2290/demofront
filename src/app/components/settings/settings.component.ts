@@ -6,15 +6,8 @@ import { UserPreferencesComponent } from '../user-preferences/user-preferences.c
 
 @Component({
   selector: 'app-settings',
-  standalone: true,
-  imports: [FormsModule, TranslateModule,
-    InfoCardComponent,
-    UserPreferencesComponent
-  ],
+  imports: [FormsModule, TranslateModule, InfoCardComponent, UserPreferencesComponent],
   templateUrl: './settings.component.html',
-  styleUrl: './settings.component.css'
+  styleUrl: './settings.component.css',
 })
-export class SettingsComponent {
-
-}
-
+export class SettingsComponent {}

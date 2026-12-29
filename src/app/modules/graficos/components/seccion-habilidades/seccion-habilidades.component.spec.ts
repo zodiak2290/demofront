@@ -7,15 +7,10 @@ import { of } from 'rxjs';
 describe('SeccionHabilidadesComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        SeccionHabilidadesComponent
-      ],
-      imports: [
-        TranslateModule.forRoot()
-      ],
+      imports: [TranslateModule.forRoot(), SeccionHabilidadesComponent],
     }).compileComponents();
   });
- //fix this test
+  //fix this test
   it('should create the component', () => {
     const fixture = TestBed.createComponent(SeccionHabilidadesComponent);
     const component = fixture.componentInstance;
@@ -34,13 +29,12 @@ describe('SeccionHabilidadesComponent', () => {
             forEach: (callback: Function) => {
               callback({ data: () => ({ skill1: 10, skill2: 20 }) });
             },
-          })
+          }),
         ),
       };
 
       await TestBed.configureTestingModule({
-        declarations: [SeccionHabilidadesComponent],
-        imports: [TranslateModule.forRoot()],
+        imports: [TranslateModule.forRoot(), SeccionHabilidadesComponent],
         providers: [{ provide: EmpresaService, useValue: empresaServiceMock }],
       }).compileComponents();
 
@@ -80,6 +74,4 @@ describe('SeccionHabilidadesComponent', () => {
       expect(style).toEqual({ width: '50%' });
     });
   });
-
 });
-

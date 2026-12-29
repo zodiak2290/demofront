@@ -19,7 +19,6 @@ import { MobileDetectorService } from 'src/app/services/mobile-detector/mobile-d
 
 @Component({
   selector: 'app-dinamyc-form-builder',
-  standalone: true,
   imports: [
     CommonModule,
     FormsModule,

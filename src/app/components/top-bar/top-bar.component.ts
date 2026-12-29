@@ -1,17 +1,27 @@
-import { ChangeDetectorRef, Component, effect, EffectRef, inject, OnDestroy, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import {
+  ChangeDetectorRef,
+  Component,
+  effect,
+  EffectRef,
+  inject,
+  OnDestroy,
+  OnInit,
+} from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { UserService } from '../../services/user/user.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateService, TranslatePipe } from '@ngx-translate/core';
 import { FeedVue } from '../../modelos/FeedVue/feed-vue';
 import { LANGUAGES } from 'src/app/enums/languages.enum';
+import { FormsModule } from '@angular/forms';
+import { NgIf, NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-top-bar',
   templateUrl: './top-bar.component.html',
-  styleUrls: ['./top-bar.component.css']
+  styleUrls: ['./top-bar.component.css'],
+  imports: [FormsModule, NgIf, NgFor, RouterLink, TranslatePipe],
 })
 export class TopBarComponent {
-
   public activeLang = LANGUAGES.SPANISH;
   feed: FeedVue;
   items: any[];
@@ -21,15 +31,13 @@ export class TopBarComponent {
   data!: Record<string, any>;
   name: string = 'undefined';
 
-  constructor(
-    private translate: TranslateService
-  ) {
+  constructor(private translate: TranslateService) {
     this.translate.setDefaultLang(this.activeLang);
     this.translate.use(this.activeLang);
 
     effect(() => {
       this.data = this.userService.infoUser();
-      if( this.data && this.data.hasOwnProperty('nombre')) {
+      if (this.data && this.data.hasOwnProperty('nombre')) {
         this.name = this.data.nombre;
       }
     });
@@ -43,11 +51,4 @@ export class TopBarComponent {
   login() {
     this.router.navigate(['/login']);
   }
-
-
-
-
-
 }
-
-

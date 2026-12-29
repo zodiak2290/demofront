@@ -6,7 +6,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-form-element',
-  standalone: true,
   imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './form-element.component.html',
   styleUrl: './form-element.component.css',

@@ -16,7 +16,6 @@ import { CdkDragDrop, moveItemInArray } from '@angular/cdk/drag-drop';
 import { FIELD_LABELS } from 'src/app/shared/constants/field-labels';
 @Component({
   selector: 'app-info-card',
-  standalone: true,
   imports: [FormsModule, ReactiveFormsModule, CommonModule, FontAwesomeModule, DragDropModule],
   templateUrl: './info-card.component.html',
   styleUrl: './info-card.component.css',
