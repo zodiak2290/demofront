@@ -21,10 +21,14 @@ export class TopBarComponent {
   private userService = inject(UserService);
   userSignal = this.userService.userSignal;
   private router = inject(Router);
-  readonly name = computed(() => {
+  private nameSignal = computed(() => {
     const data = this.userService.infoUser();
     return data && Object.hasOwn(data, 'nombre') ? data.nombre : 'undefined';
   });
+
+  get name(): string {
+    return this.nameSignal();
+  }
 
   constructor() {
     this.translate.setDefaultLang(this.activeLang);
