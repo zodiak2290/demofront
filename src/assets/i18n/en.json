@@ -138,6 +138,13 @@
       "novastocks": "A desktop watchlist and portfolio app with market quotes and performance calculations.",
       "novamonitor": "A Windows desktop widget that displays CPU, memory, GPU, disk, network, and battery metrics in real time.",
       "cleanapi": "A sample REST API built with clean architecture and layered design, JWT authentication, PostgreSQL persistence, caching, storage, and observability."
+    },
+    "demos": {
+      "nav": "Demos",
+      "eyebrow": "For your business",
+      "title": "Client website demos",
+      "description": "Complete examples of how a local business website would look, with services, prices and WhatsApp bookings.",
+      "all": "See all demos"
     }
   },
   "form": {

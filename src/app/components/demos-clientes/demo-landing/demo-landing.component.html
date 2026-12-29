@@ -1,0 +1,83 @@
+@if (demo) {
+  <main
+    class="demo"
+    [style.--demo-color]="demo.color"
+    [style.--demo-suave]="demo.colorSuave"
+  >
+    <p class="demo-banner">
+      Demo de ejemplo con datos ficticios, creada por Alberto Martínez.
+      <a routerLink="/demos">Ver otras profesiones</a>
+    </p>
+    <header class="demo-hero">
+      <div class="demo-hero-icono">
+        <i [class]="demo.icono" aria-hidden="true"></i>
+      </div>
+      <p class="demo-profesion">{{ demo.profesion }}</p>
+      <h1>{{ demo.negocio }}</h1>
+      <p class="demo-eslogan">{{ demo.eslogan }}</p>
+      <p class="demo-descripcion">{{ demo.descripcion }}</p>
+      <a
+        class="demo-cta"
+        [href]="demo.whatsappEjemplo"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        {{ demo.llamadaAccion }}
+      </a>
+    </header>
+    <section class="demo-seccion">
+      <h2>Servicios y precios</h2>
+      <div class="demo-servicios">
+        @for (servicio of demo.servicios; track servicio.nombre) {
+          <article class="demo-servicio">
+            <h3>{{ servicio.nombre }}</h3>
+            <p>{{ servicio.descripcion }}</p>
+            <p class="demo-precio">{{ servicio.precio }}</p>
+          </article>
+        }
+      </div>
+    </section>
+    <section class="demo-seccion demo-testimonios-fondo">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <div class="demo-testimonios">
+        @for (testimonio of demo.testimonios; track testimonio.nombre) {
+          <blockquote class="demo-testimonio">
+            <p>“{{ testimonio.texto }}”</p>
+            <footer>{{ testimonio.nombre }} · {{ testimonio.detalle }}</footer>
+          </blockquote>
+        }
+      </div>
+    </section>
+    <section class="demo-seccion demo-contacto">
+      <h2>Contacto</h2>
+      <p><i class="fas fa-clock" aria-hidden="true"></i> {{ demo.horario }}</p>
+      <p>
+        <i class="fas fa-location-dot" aria-hidden="true"></i>
+        {{ demo.direccion }}
+      </p>
+      <a
+        class="demo-cta"
+        [href]="demo.whatsappEjemplo"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp de ejemplo
+      </a>
+    </section>
+    <footer class="demo-pie">
+      <p>{{ demo.negocio }} — negocio ficticio de demostración.</p>
+      <p>
+        ¿Quieres una página así?
+        <a routerLink="/" fragment="contact">Contacta a Alberto Martínez</a> ·
+        <a routerLink="/demos">Más demos</a>
+      </p>
+    </footer>
+  </main>
+} @else {
+  <main class="demo-no-encontrada">
+    <h1>Demo no encontrada</h1>
+    <p>Esa profesión todavía no tiene demo.</p>
+    <a routerLink="/demos">Ver las demos disponibles</a>
+  </main>
+}

@@ -1,0 +1,13 @@
+<div class="seccion-demos">
+  <p class="demos-eyebrow">{{ "landing.demos.eyebrow" | translate }}</p>
+  <h2>{{ "landing.demos.title" | translate }}</h2>
+  <p class="demos-descripcion">{{ "landing.demos.description" | translate }}</p>
+  <div class="demos-grid">
+    @for (demo of demos; track demo.slug) {
+      <app-tarjeta-demo [demo]="demo"></app-tarjeta-demo>
+    }
+  </div>
+  <a class="demos-todas" routerLink="/demos">{{
+    "landing.demos.all" | translate
+  }}</a>
+</div>

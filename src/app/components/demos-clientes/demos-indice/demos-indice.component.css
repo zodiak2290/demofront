@@ -1,0 +1,25 @@
+.indice {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+.volver {
+  font-weight: 700;
+  text-decoration: none;
+}
+.indice h1 {
+  margin: 1.2rem 0 0.6rem;
+}
+.indice-intro {
+  max-width: 44rem;
+  color: #4b5563;
+}
+.indice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.indice-cta {
+  font-size: 1.05rem;
+}

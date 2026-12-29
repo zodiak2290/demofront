@@ -23,6 +23,7 @@ import { UserService } from 'src/app/services/user/user.service';
 import { BotonChatFlotanteComponent } from 'src/app/components/chat-ia/boton-chat-flotante.component';
 import { BotonWhatsappComponent } from 'src/app/components/boton-whatsapp/boton-whatsapp.component';
 import { ContactoComponent } from '../contacto/contacto.component';
+import { SeccionDemosComponent } from '../demos-clientes/seccion-demos/seccion-demos.component';
 
 interface Skill {
   name: string;
@@ -55,6 +56,7 @@ interface CompanyLogo {
     ContactoComponent,
     BotonChatFlotanteComponent,
     BotonWhatsappComponent,
+    SeccionDemosComponent,
   ],
   standalone: true,
   templateUrl: './landing.component.html',

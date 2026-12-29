@@ -1,0 +1,135 @@
+.demo {
+  font-family: inherit;
+  color: #111827;
+}
+.demo-banner {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  background: #111827;
+  color: #f9fafb;
+  font-size: 0.9rem;
+}
+.demo-banner a {
+  color: #93c5fd;
+  font-weight: 700;
+}
+.demo-hero {
+  background: linear-gradient(160deg, var(--demo-suave), #fff);
+  text-align: center;
+  padding: 3.5rem 1.25rem;
+}
+.demo-hero-icono {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto;
+  border-radius: 1.2rem;
+  background: var(--demo-color);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+.demo-profesion {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--demo-color);
+  margin: 1.2rem 0 0;
+}
+.demo-hero h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  margin: 0.4rem 0;
+}
+.demo-eslogan {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 600;
+  margin: 0.2rem 0;
+}
+.demo-descripcion {
+  max-width: 40rem;
+  margin: 1rem auto;
+  color: #4b5563;
+}
+.demo-cta {
+  display: inline-block;
+  margin-top: 1rem;
+  background: #25d366;
+  color: #052e16;
+  font-weight: 800;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.demo-cta:hover {
+  filter: brightness(0.95);
+}
+.demo-seccion {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+.demo-seccion h2 {
+  text-align: center;
+  color: var(--demo-color);
+}
+.demo-servicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.demo-servicio {
+  border: 1px solid #e5e7eb;
+  border-top: 4px solid var(--demo-color);
+  border-radius: 0.8rem;
+  padding: 1.2rem;
+}
+.demo-precio {
+  font-weight: 800;
+  color: var(--demo-color);
+  font-size: 1.1rem;
+}
+.demo-testimonios-fondo {
+  background: var(--demo-suave);
+  max-width: none;
+}
+.demo-testimonios-fondo h2,
+.demo-testimonios {
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.demo-testimonios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.demo-testimonio {
+  background: #fff;
+  border-radius: 0.8rem;
+  padding: 1.2rem;
+  margin: 0;
+}
+.demo-testimonio footer {
+  font-weight: 700;
+  color: var(--demo-color);
+}
+.demo-contacto {
+  text-align: center;
+}
+.demo-pie {
+  text-align: center;
+  padding: 2rem 1.25rem;
+  background: #111827;
+  color: #e5e7eb;
+}
+.demo-pie a {
+  color: #93c5fd;
+  font-weight: 700;
+}
+.demo-no-encontrada {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem;
+  text-align: center;
+}
