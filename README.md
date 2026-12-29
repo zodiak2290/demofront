@@ -1,81 +1,62 @@
-# DemoFront - Personal Portfolio Web Application
+# DemoFront — Portafolio personal de Alberto Martínez
 
-DemoFront is a modern and responsive web application built with Angular, designed to showcase a personal portfolio. This application allows users to present their skills, projects, contact information, and social media links in an engaging and user-friendly manner.
+Portafolio web de Alberto Martínez, Fullstack Developer (Angular/TypeScript y Java/Spring Boot), construido con **Angular 19.2** y desplegado en Firebase Hosting.
 
-## Live Demo
-
-The application is live at:
+## Demo en vivo
 
 * [https://albertomartinez.dev/](https://albertomartinez.dev/)
 
-It is hosted on Firebase, also available at:
+También disponible en Firebase:
 
 * [https://angulardemo-68c02.web.app](https://angulardemo-68c02.web.app)
 * [https://angulardemo-68c02.firebaseapp.com](https://angulardemo-68c02.firebaseapp.com)
 
-## Features
+## Contacto
 
-*   **Dynamic Content:** Displays personal information, skills, projects, and contact details dynamically.
-*   **Multi-language Support:** Supports multiple languages, allowing users to switch between different language versions of the content.
-*   **Theming:** Offers multiple theme options for a personalized user experience.
-*   **Social Media Integration:** Integrates links to various social media platforms.
-*   **Responsive Design:** Adapts seamlessly to different screen sizes and devices.
-* **Timeline:** Shows a timeline of events.
-* **Settings:** The user can modify the language and the theme.
+* Correo: [contacto@albertomartinez.dev](mailto:contacto@albertomartinez.dev)
+* LinkedIn: [linkedin.com/in/albonmarvel](https://www.linkedin.com/in/albonmarvel)
+* GitHub: [github.com/zodiak2290](https://github.com/zodiak2290)
 
-## Project Structure
+## Qué incluye
 
-The project follows a modular structure, typical of Angular applications. Here's a breakdown:
+* **Landing** con experiencia profesional, proyectos destacados y contacto, en español e inglés.
+* **Chat IA** en `/home` que responde preguntas sobre la experiencia de Alberto (proxy en Cloudflare Worker; la clave de la API nunca va en el cliente).
+* **Demos vivos de patrones de diseño** en la sección Componentes:
+  * **Decorator — Cafetería** (`/componentes/decorator`): bebidas base con ingredientes que se envuelven como decoradores, precio en vivo y panel interno con la cadena de objetos.
+  * **Strategy — Personajes y armas** (`/componentes/strategy`): personajes que cambian de arma en tiempo de ejecución sin recrearse.
+  * **State — Pedidos** (`/componentes/state`): pedido de cafetería que cambia de estado (Recibido → Preparando → Listo → Entregado), con cada estado como clase.
+* **Botones flotantes** en la landing para el chat IA y WhatsApp.
+* Diseño responsive, pensado también para móvil.
 
-*   **`src/`**: Contains the source code of the application.
-    *   **`app/`**: Contains the core modules, components, services, and other application-specific files.
-        *   **`app.component.*`**: The root component of the application.
-        *   **`app.module.ts`**: The root module of the application.
-        *   **`components/`**: Contains all the components of the application like `home`, `login`, `profile` etc...
-        * **`modelos/`**: Contains the application models
-        * **`modules/`**: Contains all the feature modules of the application
-        *   **`enums/`**: Contains the enumeration types.
-        *   **`pipes/`**: Contains the pipes.
-        *   **`route/`**: Contains the routing logic.
-        *   **`validacion/`**: Contains the guards.
-        *   **`services/`**: Contains the services.
-    *   **`assets/`**: Contains static assets like images, internationalization files (`i18n/`), and other static content.
-    *   **`environments/`**: Contains environment-specific configuration files.
-    *   **`main.ts`**: The main entry point of the application.
-    * **`styles.css`**: Contains the general styles of the project.
-    *   **`index.html`**: The main HTML file.
-*   **`e2e/`**: Contains end-to-end (e2e) test files.
-*   **`angular.json`**: Angular CLI configuration file.
-*   **`package.json`**: Node.js project file that lists the packages and dependencies.
-*   **`tsconfig.json`**: TypeScript configuration file.
-*   **`tslint.json`**: TSLint configuration file.
-* **`firebase.json`**: Firebase configuration file.
-* **`.vscode/`**: Contains settings for visual studio code.
-* **`src/browserslist`**: Configures the browsers.
+## Tecnologías
 
-## Technologies Used
+* Angular 19.2 (componentes standalone)
+* TypeScript
+* Firebase Hosting y AngularFire
+* Cloudflare Worker (proxy del chat IA)
+* HTML5 / CSS3
 
-*   Angular (version 7.1.1)
-*   TypeScript
-*   HTML5
-*   CSS3
-*   Angular CLI
-*   Firebase
+## Requisitos
 
-## Installation and Setup
+* Node.js 20.11 o superior (recomendado 22; el `package.json` declara `>=18.0.0`) y npm 8 o superior.
 
-1.  **Prerequisites:**
-    *   Node.js (v10 or higher) and npm installed.
-    *   Angular CLI installed globally (`npm install -g @angular/cli`).
+## Instalación y uso
 
-2.  **Clone the repository:**
-    
+```bash
+git clone https://github.com/zodiak2290/demofront.git
+cd demofront
+npm install
+npx ng serve
+```
 
-## Running end-to-end tests
+Comandos útiles:
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+```bash
+npm run build   # build de producción
+npm test        # pruebas unitarias con cobertura (Karma/Jasmine)
+npm run lint    # ESLint
+```
 
-## Further help
+## Flujo de trabajo
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
-# demofront
+Los cambios van primero a la rama `develop` mediante pull request; `master` recibe `develop` ya probado y despliega a producción en Firebase Hosting. Las especificaciones de cada cambio viven en `specs/`.
