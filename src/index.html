@@ -1,18 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta
+      name="description"
+      content="Alberto Martínez, Senior Software Engineer enfocado en arquitectura de software, desarrollo empresarial e inteligencia artificial."
+    />
+    <meta name="author" content="Alberto Martínez" />
 
-<head>
+    <title>Alberto Martínez | Software Engineer & AI Architecture</title>
+    <base href="/" />
 
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Alberto Martínez, Senior Software Engineer enfocado en arquitectura de software, desarrollo empresarial e inteligencia artificial.">
-  <meta name="author" content="Alberto Martínez">
-
-  <title>Alberto Martínez | Software Engineer & AI Architecture</title>
-  <base href="/">
-
-  <!-- Google Analytics 4, solo en el dominio de producción: en local,
+    <!-- Google Analytics 4, solo en el dominio de producción: en local,
        previews de Firebase y cualquier otro hostname ni se carga gtag.js
        ni se define window.gtag, para no ensuciar los datos con visitas
        de prueba (environment.production también es true en los previews,
@@ -21,32 +22,50 @@
        params: gtag.js solo procesa el objeto `arguments`; si se empuja
        un Array a dataLayer, los comandos se ignoran en silencio y GA
        marca 0. -->
-  <script>
-    if (window.location.hostname === 'albertomartinez.dev' ||
-        window.location.hostname === 'www.albertomartinez.dev') {
-      var gaScript = document.createElement('script');
-      gaScript.async = true;
-      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-3EQPKRCKB0';
-      document.head.appendChild(gaScript);
+    <script>
+      if (
+        window.location.hostname === 'albertomartinez.dev' ||
+        window.location.hostname === 'www.albertomartinez.dev'
+      ) {
+        var gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-3EQPKRCKB0';
+        document.head.appendChild(gaScript);
 
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', 'G-3EQPKRCKB0');
-    }
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-3EQPKRCKB0');
+      }
+    </script>
+
+    <!-- Custom fonts for this template-->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.2/css/all.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body id="page-top">
+    <app-root></app-root>
+  </body>
+
+  <script type="text/javascript">
+    (function () {
+      var ldk = document.createElement('script');
+      ldk.type = 'text/javascript';
+      ldk.async = true;
+      ldk.src =
+        'https://s.cliengo.com/weboptimizer/5d606764e4b04910ecc8138e/5d606765e4b04910ecc81391.js';
+      var s = document.getElementsByTagName('script')[0];
+      s.parentNode.insertBefore(ldk, s);
+    })();
   </script>
-
-  <!-- Custom fonts for this template-->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.2/css/all.min.css" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
-
-</head>
-
-<body id="page-top">
-
-  <app-root></app-root>
-</body>
-
-<script type="text/javascript">(function () { var ldk = document.createElement('script'); ldk.type = 'text/javascript'; ldk.async = true; ldk.src = 'https://s.cliengo.com/weboptimizer/5d606764e4b04910ecc8138e/5d606765e4b04910ecc81391.js'; var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ldk, s); })();</script>
-
 </html>
