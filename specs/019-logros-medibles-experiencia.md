@@ -9,7 +9,7 @@ números solo donde Alberto los confirme; nada inventado.
 - Landing `/` sección Experiencia y /experience.
 - Reemplaza: bullets genéricos por 2–4 logros por empleo reciente
   (Santander, CEMEX, Advancio), stack por empleo.
-- No toca: fechas (spec 014), empleos antiguos salvo ortografía (spec 017).
+- No toca: fechas, empleos antiguos salvo ortografía (spec 017).
 - Navegación: sin cambios.
 
 ## Requisitos
