@@ -50,7 +50,6 @@
   "settings.theme": "Theme",
   "settings.theme.dark": "Dark Mode",
   "settings.theme.light": "Light Mode",
-  "menu.coverage": "Coverage Report",
   "landing": {
     "brand": "Go to home",
     "navigation": "Main navigation",

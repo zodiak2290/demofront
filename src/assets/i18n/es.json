@@ -50,7 +50,6 @@
   "settings.theme": "Tema",
   "settings.theme.dark": "Modo oscuro",
   "settings.theme.light": "Modo claro",
-  "menu.coverage": "Reporte de Cobertura",
   "landing": {
     "brand": "Ir al inicio",
     "navigation": "Navegación principal",
