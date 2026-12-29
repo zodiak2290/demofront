@@ -117,8 +117,10 @@ export class AppComponent implements OnInit {
     }
   }
 
-  // GA4 se carga con el snippet oficial en src/index.html, que define
-  // window.gtag empujando el objeto `arguments` a dataLayer. El loader
+  // GA4 se carga en src/index.html solo en el dominio de producción
+  // (albertomartinez.dev); en local/preview window.gtag no existe y este
+  // método no manda nada. Ahí window.gtag empuja el objeto `arguments`
+  // a dataLayer. El loader
   // anterior definía un gtag local con rest params (dataLayer.push(args),
   // un Array) que gtag.js ignora en silencio, y nunca asignaba
   // window.gtag, así que ningún hit llegaba a GA.

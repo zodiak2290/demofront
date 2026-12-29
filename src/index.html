@@ -12,18 +12,28 @@
   <title>Alberto Martínez | Software Engineer & AI Architecture</title>
   <base href="/">
 
-  <!-- Google Analytics 4 (snippet oficial de Google). El ID debe coincidir
-       con environment.firebase.measurementId. No "modernizar" gtag con
-       rest params: gtag.js solo procesa el objeto `arguments`; si se
-       empuja un Array a dataLayer, los comandos se ignoran en silencio
-       y GA marca 0. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3EQPKRCKB0"></script>
+  <!-- Google Analytics 4, solo en el dominio de producción: en local,
+       previews de Firebase y cualquier otro hostname ni se carga gtag.js
+       ni se define window.gtag, para no ensuciar los datos con visitas
+       de prueba (environment.production también es true en los previews,
+       así que no basta para distinguirlos). El ID debe coincidir con
+       environment.firebase.measurementId. No "modernizar" gtag con rest
+       params: gtag.js solo procesa el objeto `arguments`; si se empuja
+       un Array a dataLayer, los comandos se ignoran en silencio y GA
+       marca 0. -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    if (window.location.hostname === 'albertomartinez.dev' ||
+        window.location.hostname === 'www.albertomartinez.dev') {
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-3EQPKRCKB0';
+      document.head.appendChild(gaScript);
 
-    gtag('config', 'G-3EQPKRCKB0');
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-3EQPKRCKB0');
+    }
   </script>
 
   <!-- Custom fonts for this template-->
