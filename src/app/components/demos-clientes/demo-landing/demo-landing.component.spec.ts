@@ -27,6 +27,9 @@ describe("DemoLandingComponent", () => {
     expect(el.textContent).toContain("datos ficticios");
     expect(el.textContent).toContain("$180 MXN");
     expect(el.querySelector(".demo--barberias")).toBeTruthy();
+    expect(el.textContent).toContain("Beneficios que se notan");
+    expect(el.textContent).toContain("Preguntas frecuentes");
+    expect(el.querySelector(".demo-wa-flotante")).toBeTruthy();
   });
 
   it("con slug desconocido muestra aviso sin romper", async () => {

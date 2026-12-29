@@ -11,6 +11,11 @@ describe("DEMOS", () => {
       expect(demo.servicios.length).toBeGreaterThan(0);
       expect(demo.testimonios.length).toBeGreaterThan(0);
       expect(demo.whatsappEjemplo).toContain("wa.me/529510000000");
+      expect(demo.beneficios.length).toBeGreaterThan(2);
+      expect(demo.estadisticas.length).toBe(4);
+      expect(demo.galeria.length).toBeGreaterThan(2);
+      expect(demo.proceso.length).toBeGreaterThan(2);
+      expect(demo.faq.length).toBeGreaterThan(1);
     }
   });
 

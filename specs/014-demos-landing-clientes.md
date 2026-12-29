@@ -72,3 +72,8 @@ esporádico que los cuatro anteriores.
 - [ ] Sidebar con menú «Landings» y las 4 demos enlazadas.
 - [ ] Las 4 demos con diseño distinto entre sí (no solo el color).
 - [ ] jscpd 0 clones y tests del código nuevo en verde.
+
+## Actualización 28-dic (noche, pedida por Alberto)
+- Las demos ya NO van en la landing principal `/` (sin sección ni enlace en su menú); quedan solo en el menú «Landings» del sidebar del panel y en el índice `/demos`.
+- Nivel visual subido: cada demo trae nav propia, hero con panel visual y elementos flotantes, estadísticas, beneficios, servicios con CTA, especialidades/galería, proceso paso a paso, testimonios con estrellas, FAQ, CTA final, tarjetas de contacto y WhatsApp flotante, con animaciones suaves y respeto a `prefers-reduced-motion`.
+- Identidad distinta por profesión: barbería negra/dorada industrial con neón, dentista cristal futurista cian/menta, abogados serif clásico marino/dorado, restaurante cálido crema/terracota con arco y script.

@@ -1,609 +1,775 @@
-/* Base común mínima: cada profesión redefine layout, tipografía y color.
-   Barber = oscuro/dorado industrial · Dentista = cristal futurista claro
-   Abogados = clásico serif marino/dorado · Restaurante = cálido tipo menú */
+/* Demos de landing para clientes: estructura compartida, identidad por profesión */
 .demo {
-  --demo-color: #111827;
-  --demo-suave: #f3f4f6;
-  color: #111827;
-  overflow-x: hidden;
+  --fondo: #ffffff;
+  --superficie: #ffffff;
+  --texto: #17202a;
+  --texto-suave: #52616f;
+  --borde: rgba(23, 32, 42, 0.1);
+  --radio: 20px;
+  --fuente-titulo: "Segoe UI", system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
 }
 .demo-banner {
   margin: 0;
   padding: 0.55rem 1rem;
   text-align: center;
-  background: #0b0f19;
-  color: #e5e7eb;
   font-size: 0.85rem;
-  letter-spacing: 0.02em;
+  background: #111827;
+  color: #f9fafb;
 }
 .demo-banner a {
-  color: #7dd3fc;
+  color: #fbbf24;
+  font-weight: 600;
+}
+.demo-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.85rem clamp(1rem, 5vw, 3.5rem);
+  background: color-mix(in srgb, var(--fondo) 86%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--borde);
+}
+.demo-marca {
+  font-family: var(--fuente-titulo);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--demo-color);
+  white-space: nowrap;
+}
+.demo-nav-enlaces {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+}
+.demo-nav-enlaces a {
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.demo-nav-enlaces a:hover {
+  color: var(--demo-color);
+}
+.demo-nav-cta {
+  background: var(--demo-color);
+  color: #fff;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
   font-weight: 700;
-  margin-left: 0.4rem;
+  white-space: nowrap;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.demo-nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+.demo-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 5vw, 3.5rem);
+}
+.demo-hero-texto > * {
+  animation: demo-subir 0.7s ease both;
+}
+.demo-hero-texto > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.demo-hero-texto > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.demo-hero-texto > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+.demo-hero-texto > *:nth-child(5) {
+  animation-delay: 0.32s;
+}
+@keyframes demo-subir {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.demo-profesion {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--demo-color);
+}
+.demo-hero h1 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.04;
+  margin: 0.4rem 0;
+}
+.demo-eslogan {
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  color: var(--demo-color);
+  margin: 0.3rem 0;
+}
+.demo-descripcion {
+  color: var(--texto-suave);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 34rem;
+}
+.demo-hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.6rem;
 }
 .demo-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  background: #25d366;
-  color: #052e16;
-  font-weight: 800;
-  padding: 0.9rem 1.7rem;
+  background: linear-gradient(
+    135deg,
+    var(--demo-color),
+    color-mix(in srgb, var(--demo-color) 62%, #000)
+  );
+  color: #fff;
+  padding: 0.95rem 1.7rem;
+  border-radius: 999px;
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 800;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
 }
 .demo-cta:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.02);
+}
+.demo-cta--grande {
+  font-size: 1.15rem;
+  padding: 1.1rem 2.2rem;
+}
+.demo-cta-secundario {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--demo-color);
+  color: var(--demo-color);
+  font-weight: 700;
+  text-decoration: none;
+}
+.demo-hero-nota {
+  color: var(--texto-suave);
+  font-weight: 600;
+}
+.demo-hero-nota i {
+  color: #f59e0b;
+}
+.demo-hero-visual {
+  position: relative;
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+}
+.demo-orbe {
+  position: absolute;
+  border-radius: 50%;
+  animation: demo-flotar 7s ease-in-out infinite;
+}
+.demo-orbe--uno {
+  width: 300px;
+  height: 300px;
+  opacity: 0.9;
+  background: radial-gradient(
+    circle at 32% 30%,
+    color-mix(in srgb, var(--demo-color) 45%, #fff),
+    var(--demo-color)
+  );
+}
+.demo-orbe--dos {
+  width: 170px;
+  height: 170px;
+  right: 4%;
+  bottom: 6%;
+  animation-delay: -3s;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.5), transparent),
+    var(--demo-suave);
+}
+@keyframes demo-flotar {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-16px) scale(1.04);
+  }
+}
+.demo-panel {
+  position: relative;
+  z-index: 2;
+  width: min(340px, 86%);
+  text-align: center;
+  padding: 2.2rem 1.6rem;
+  border-radius: var(--radio);
+  background: color-mix(in srgb, var(--superficie) 82%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--borde);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+}
+.demo-panel-icono {
+  font-size: 3.4rem;
+  color: var(--demo-color);
+}
+.demo-panel-negocio {
+  font-family: var(--fuente-titulo);
+  font-weight: 800;
+  font-size: 1.35rem;
+  margin: 0.7rem 0 0.2rem;
+}
+.demo-panel-eslogan {
+  color: var(--texto-suave);
+  margin: 0 0 1rem;
+}
+.demo-panel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.demo-panel-chips span {
+  background: var(--demo-suave);
+  color: var(--demo-color);
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+.demo-flotante {
+  position: absolute;
+  z-index: 3;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
+  border-radius: 14px;
+  padding: 0.6rem 0.95rem;
+  font-weight: 700;
+  font-size: 0.88rem;
+  animation: demo-flotar 6s ease-in-out infinite;
+}
+.demo-flotante--uno {
+  top: 6%;
+  left: 0;
+}
+.demo-flotante--dos {
+  bottom: 4%;
+  right: 0;
+  animation-delay: -2s;
+  color: #128c4a;
+}
+.demo-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 0 clamp(1rem, 5vw, 3.5rem) 1rem;
+}
+.demo-stat {
+  text-align: center;
+  padding: 1.3rem 0.6rem;
+  border-radius: var(--radio);
+  background: var(--demo-suave);
+  border: 1px solid var(--borde);
+}
+.demo-stat strong {
+  display: block;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.5rem, 3.4vw, 2.2rem);
+  color: var(--demo-color);
+}
+.demo-stat span {
+  color: var(--texto-suave);
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 .demo-seccion {
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem;
+  padding: clamp(2.6rem, 6vw, 4.5rem) clamp(1rem, 5vw, 3.5rem);
+}
+.demo-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--demo-color);
+  margin: 0;
+}
+.demo-seccion h2 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  margin: 0.45rem 0 2rem;
+  max-width: 42rem;
+}
+.demo-beneficios,
+.demo-servicios,
+.demo-galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+}
+.demo-beneficio,
+.demo-servicio {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 1.7rem;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.demo-beneficio:hover,
+.demo-servicio:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 44px rgba(0, 0, 0, 0.14);
+}
+.demo-beneficio-icono {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 1.4rem;
+  background: linear-gradient(
+    140deg,
+    var(--demo-color),
+    color-mix(in srgb, var(--demo-color) 55%, #000)
+  );
+}
+.demo-beneficio h3,
+.demo-servicio h3,
+.demo-pieza h3 {
+  font-family: var(--fuente-titulo);
+  margin: 1rem 0 0.45rem;
+  font-size: 1.18rem;
+}
+.demo-beneficio p,
+.demo-servicio p,
+.demo-pieza p {
+  color: var(--texto-suave);
+  line-height: 1.6;
+}
+.demo-servicios-fondo,
+.demo-proceso-fondo {
+  background: var(--demo-suave);
+}
+.demo-precio {
+  font-family: var(--fuente-titulo);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--demo-color) !important;
+}
+.demo-servicio-cta {
+  font-weight: 800;
+  color: var(--demo-color);
+  text-decoration: none;
+}
+.demo-pieza {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio);
+  padding: 2rem 1.6rem;
+  color: #fff;
+  min-height: 190px;
+  background: linear-gradient(
+    150deg,
+    var(--demo-color),
+    color-mix(in srgb, var(--demo-color) 45%, #000)
+  );
+}
+.demo-pieza::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  right: -70px;
+  top: -70px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.demo-pieza i {
+  font-size: 2.3rem;
+}
+.demo-pieza p {
+  color: rgba(255, 255, 255, 0.88);
+}
+.demo-proceso {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+.demo-paso {
+  background: var(--superficie);
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+  padding: 1.7rem;
+}
+.demo-paso-numero {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--demo-color);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.demo-paso h3 {
+  font-family: var(--fuente-titulo);
+  margin: 0.9rem 0 0.4rem;
+}
+.demo-paso p {
+  color: var(--texto-suave);
+  line-height: 1.6;
+}
+.demo-testimonios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.2rem;
 }
 .demo-testimonio {
   margin: 0;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-left: 6px solid var(--demo-color);
+  border-radius: var(--radio);
+  padding: 1.8rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.demo-estrellas {
+  color: #f59e0b;
+  letter-spacing: 0.25rem;
+  margin: 0;
+}
+.demo-testimonio footer {
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+.demo-faq {
+  max-width: 820px;
+  display: grid;
+  gap: 0.9rem;
+}
+.demo-pregunta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 1.1rem 1.4rem;
+}
+.demo-pregunta summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-family: var(--fuente-titulo);
+}
+.demo-pregunta p {
+  color: var(--texto-suave);
+  line-height: 1.65;
+}
+.demo-cta-final {
+  margin: 0 clamp(1rem, 5vw, 3.5rem);
+  border-radius: calc(var(--radio) + 10px);
+  padding: clamp(2.6rem, 6vw, 4.5rem);
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 18% 20%,
+      rgba(255, 255, 255, 0.28),
+      transparent 42%
+    ),
+    linear-gradient(
+      135deg,
+      var(--demo-color),
+      color-mix(in srgb, var(--demo-color) 40%, #000)
+    );
+}
+.demo-cta-final h2 {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  margin: 0 0 0.6rem;
+}
+.demo-cta-final .demo-cta {
+  background: #fff;
+  color: var(--demo-color);
+  margin-top: 1.2rem;
+}
+.demo-contacto-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+}
+.demo-contacto-tarjetas article {
+  background: var(--demo-suave);
+  border-radius: var(--radio);
+  padding: 1.7rem;
+  text-align: center;
+}
+.demo-contacto-tarjetas i {
+  font-size: 1.9rem;
+  color: var(--demo-color);
+}
+.demo-contacto-tarjetas p {
+  color: var(--texto-suave);
 }
 .demo-pie {
   text-align: center;
-  padding: 2.2rem 1.25rem;
-  background: #0b0f19;
-  color: #cbd5e1;
+  padding: 2.2rem 1rem 3rem;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--borde);
 }
 .demo-pie a {
-  color: #7dd3fc;
+  color: var(--demo-color);
   font-weight: 700;
+}
+.demo-wa-flotante {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 30;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  font-size: 1.9rem;
+  box-shadow: 0 16px 34px rgba(18, 140, 74, 0.45);
+  animation: demo-flotar 5s ease-in-out infinite;
 }
 .demo-no-encontrada {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 4rem 1.25rem;
   text-align: center;
-}
-@media (prefers-reduced-motion: reduce) {
-  .demo-cta {
-    transition: none;
-  }
+  padding: 5rem 1rem;
+  font-family: system-ui, sans-serif;
 }
 
-/* ============ BARBERÍA: negro, dorado, industrial, alineado a la izquierda ============ */
+/* Barbería: negro y dorado industrial, neón, esquinas rectas */
 .demo--barberias {
-  background: #0c0a09;
-  color: #f5f0e8;
-  font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fondo: #0a0a0d;
+  --superficie: #141419;
+  --texto: #f5efe2;
+  --texto-suave: #b8b0a0;
+  --borde: rgba(212, 175, 55, 0.35);
+  --radio: 6px;
+  --fuente-titulo: "Arial Narrow", "Segoe UI", sans-serif;
 }
 .demo--barberias .demo-hero {
-  position: relative;
-  text-align: left;
-  padding: 5rem max(1.25rem, 8vw) 4rem;
   background:
-    repeating-linear-gradient(115deg, transparent 0 46px, rgba(212, 175, 55, 0.07) 46px 48px),
-    radial-gradient(60rem 30rem at 85% -10%, rgba(212, 175, 55, 0.28), transparent 60%),
-    linear-gradient(160deg, #1c1917, #0c0a09 70%);
-  border-bottom: 3px solid #d4af37;
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 46px,
+      rgba(212, 175, 55, 0.07) 46px 48px
+    ),
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(212, 175, 55, 0.28),
+      transparent 45%
+    );
 }
-.demo--barberias .demo-hero-icono {
-  width: 4rem;
-  height: 4rem;
-  display: grid;
-  place-items: center;
-  font-size: 1.7rem;
-  color: #0c0a09;
-  background: linear-gradient(135deg, #f6d365, #b8860b);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-}
-.demo--barberias .demo-profesion {
+.demo--barberias h1,
+.demo--barberias h2 {
   text-transform: uppercase;
-  letter-spacing: 0.45em;
-  color: #d4af37;
-  font-weight: 700;
-  margin: 1.4rem 0 0;
-}
-.demo--barberias h1 {
-  font-size: clamp(2.6rem, 8vw, 5rem);
-  text-transform: uppercase;
-  line-height: 0.95;
-  margin: 0.4rem 0;
-  max-width: 12ch;
+  letter-spacing: 0.04em;
 }
 .demo--barberias .demo-eslogan {
-  font-size: clamp(1.15rem, 3vw, 1.6rem);
-  color: #e7d8ae;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.demo--barberias .demo-descripcion {
-  max-width: 34rem;
-  color: #d6d3cd;
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-.demo--barberias .demo-cta {
-  margin-top: 1.2rem;
-  border-radius: 0;
-  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.demo--barberias .demo-seccion h2 {
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
   color: #d4af37;
-  font-size: 1.1rem;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
-  padding-bottom: 0.8rem;
+  text-transform: uppercase;
 }
-.demo--barberias .demo-servicios {
-  display: block;
+.demo--barberias .demo-panel {
+  border: 2px solid #d4af37;
+  box-shadow: 0 0 44px rgba(212, 175, 55, 0.35);
+}
+.demo--barberias .demo-panel-icono {
+  color: #d4af37;
+  text-shadow: 0 0 22px rgba(212, 175, 55, 0.8);
 }
 .demo--barberias .demo-servicio {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  column-gap: 1.5rem;
-  padding: 1.1rem 0.4rem;
-  border-bottom: 1px dotted rgba(245, 240, 232, 0.35);
-}
-.demo--barberias .demo-servicio h3 {
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 1.25rem;
-}
-.demo--barberias .demo-servicio p {
-  grid-column: 1;
-  margin: 0.25rem 0 0;
-  color: #a8a29e;
+  border-top: 4px solid #d4af37;
 }
 .demo--barberias .demo-precio {
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  color: #f6d365;
-  font-size: 1.4rem;
-  font-weight: 800;
-  white-space: nowrap;
+  color: #d4af37 !important;
 }
-.demo--barberias .demo-testimonios-fondo {
-  background: linear-gradient(180deg, #171412, #0c0a09);
-  max-width: none;
+.demo--barberias .demo-stat,
+.demo--barberias .demo-contacto-tarjetas article {
+  background: #17171e;
 }
-.demo--barberias .demo-testimonios-fondo h2,
-.demo--barberias .demo-testimonios {
-  max-width: 72rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-.demo--barberias .demo-testimonios {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.2rem;
-}
-.demo--barberias .demo-testimonio {
-  border-left: 4px solid #d4af37;
-  background: rgba(255, 255, 255, 0.04);
-  padding: 1.3rem;
-  font-size: 1.1rem;
-}
-.demo--barberias .demo-testimonio footer {
-  color: #d4af37;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.85rem;
-}
-.demo--barberias .demo-contacto {
-  text-align: left;
-}
-.demo--barberias .demo-contacto i {
-  color: #d4af37;
+.demo--barberias .demo-servicios-fondo,
+.demo--barberias .demo-proceso-fondo {
+  background: #101016;
 }
 
-/* ============ DENTISTA: cristal futurista, claro, hero partido con orbe ============ */
+/* Dentista: cristal futurista claro, cian y menta */
 .demo--dentistas {
-  background:
-    radial-gradient(50rem 26rem at 110% 0%, rgba(45, 212, 191, 0.35), transparent 60%),
-    radial-gradient(42rem 24rem at -10% 30%, rgba(56, 189, 248, 0.3), transparent 60%),
-    linear-gradient(180deg, #f0fdfa, #ffffff 55%);
-  color: #134e4a;
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fondo: linear-gradient(180deg, #f0fdff, #ffffff 55%);
+  --superficie: rgba(255, 255, 255, 0.78);
+  --texto: #0b2b36;
+  --texto-suave: #4a6b76;
+  --borde: rgba(14, 116, 144, 0.18);
+  --radio: 28px;
 }
 .demo--dentistas .demo-hero {
-  position: relative;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 4.5rem 1.25rem 3.5rem;
-  text-align: left;
-}
-.demo--dentistas .demo-hero::after {
-  content: "";
-  position: absolute;
-  right: max(1rem, 6vw);
-  top: 3rem;
-  width: clamp(9rem, 26vw, 17rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
   background:
-    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95), rgba(153, 246, 228, 0.55) 42%, rgba(14, 116, 144, 0.55) 100%);
-  box-shadow: 0 30px 60px rgba(14, 116, 144, 0.35), inset 0 -18px 34px rgba(14, 116, 144, 0.35);
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(45, 212, 191, 0.35),
+      transparent 40%
+    ),
+    radial-gradient(circle at 8% 90%, rgba(56, 189, 248, 0.3), transparent 42%);
 }
-.demo--dentistas .demo-hero-icono {
-  width: 4.6rem;
-  height: 4.6rem;
-  display: grid;
-  place-items: center;
-  font-size: 2rem;
-  color: #0e7490;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 38% 62% 55% 45% / 45% 40% 60% 55%;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 14px 34px rgba(14, 116, 144, 0.22);
+.demo--dentistas .demo-panel {
+  border-radius: 36px;
 }
-.demo--dentistas .demo-profesion {
-  text-transform: uppercase;
-  letter-spacing: 0.28em;
-  font-weight: 700;
-  color: #0d9488;
-  margin: 1.3rem 0 0;
-}
-.demo--dentistas h1 {
-  font-size: clamp(2.4rem, 6.5vw, 4.2rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
-  margin: 0.4rem 0;
-  max-width: 14ch;
-  background: linear-gradient(92deg, #0e7490, #14b8a6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.demo--dentistas .demo-eslogan {
-  font-size: clamp(1.15rem, 3vw, 1.55rem);
-  font-weight: 650;
-  color: #115e59;
-}
-.demo--dentistas .demo-descripcion {
-  max-width: 32rem;
-  color: #40666b;
-  line-height: 1.65;
-  font-size: 1.05rem;
-}
-.demo--dentistas .demo-cta {
-  margin-top: 1.1rem;
-  border-radius: 999px;
-  box-shadow: 0 14px 30px rgba(37, 211, 102, 0.4);
-}
-.demo--dentistas .demo-seccion h2 {
-  font-size: clamp(1.5rem, 4vw, 2.1rem);
-  letter-spacing: -0.01em;
-  color: #0f766e;
-}
-.demo--dentistas .demo-servicios {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1.1rem;
-}
-.demo--dentistas .demo-servicio {
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  border-radius: 1.6rem;
-  padding: 1.5rem;
+.demo--dentistas .demo-beneficio,
+.demo--dentistas .demo-servicio,
+.demo--dentistas .demo-paso,
+.demo--dentistas .demo-testimonio {
   backdrop-filter: blur(12px);
-  box-shadow: 0 18px 40px rgba(14, 116, 144, 0.14);
-}
-.demo--dentistas .demo-servicio h3 {
-  margin-top: 0;
-  color: #155e75;
-}
-.demo--dentistas .demo-servicio p {
-  color: #40666b;
-  line-height: 1.55;
+  box-shadow: 0 18px 40px rgba(14, 116, 144, 0.12);
 }
 .demo--dentistas .demo-precio {
   display: inline-block;
-  background: linear-gradient(92deg, #ccfbf1, #e0f2fe);
-  color: #0e7490;
-  font-weight: 800;
-  padding: 0.3rem 0.8rem;
+  background: #ccfbf1;
+  padding: 0.3rem 1rem;
   border-radius: 999px;
 }
-.demo--dentistas .demo-testimonios {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.1rem;
-}
-.demo--dentistas .demo-testimonio {
-  background: rgba(255, 255, 255, 0.75);
-  border-radius: 1.6rem 1.6rem 1.6rem 0.4rem;
-  padding: 1.5rem;
-  box-shadow: 0 14px 34px rgba(14, 116, 144, 0.12);
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-.demo--dentistas .demo-testimonio footer {
-  font-weight: 700;
-  color: #0d9488;
-}
-.demo--dentistas .demo-contacto {
-  text-align: center;
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: 2rem;
-  backdrop-filter: blur(10px);
-  margin-bottom: 3rem;
-}
-.demo--dentistas .demo-contacto i {
-  color: #0d9488;
+.demo--dentistas .demo-pieza {
+  background: linear-gradient(150deg, #0891b2, #2dd4bf);
 }
 
-/* ============ ABOGADOS: serif clásico, marino/dorado, centrado y formal ============ */
+/* Abogados: clásico elegante, serif marino y dorado */
 .demo--abogados {
-  background: #f7f4ec;
-  color: #1e293b;
-  font-family: Georgia, "Times New Roman", serif;
+  --fondo: #f7f4ec;
+  --superficie: #fffdf7;
+  --texto: #16283f;
+  --texto-suave: #5a6a7d;
+  --borde: rgba(176, 141, 62, 0.4);
+  --radio: 4px;
+  --fuente-titulo: Georgia, "Times New Roman", serif;
 }
 .demo--abogados .demo-hero {
-  text-align: center;
-  padding: 4.5rem 1.25rem 3.5rem;
-  background:
-    linear-gradient(rgba(15, 35, 64, 0.94), rgba(15, 35, 64, 0.97)),
-    repeating-linear-gradient(90deg, transparent 0 90px, rgba(201, 162, 39, 0.12) 90px 91px);
-  color: #f1ead8;
-  border-bottom: 6px double #c9a227;
+  border-bottom: 6px double #b08d3e;
 }
-.demo--abogados .demo-hero-icono {
-  width: 5rem;
-  height: 5rem;
-  margin: 0 auto;
-  display: grid;
-  place-items: center;
-  font-size: 2rem;
-  color: #c9a227;
-  border: 1px solid #c9a227;
-  outline: 4px double rgba(201, 162, 39, 0.55);
-  outline-offset: 5px;
-  border-radius: 50%;
-}
-.demo--abogados .demo-profesion {
-  text-transform: uppercase;
-  letter-spacing: 0.38em;
-  color: #c9a227;
-  margin: 1.6rem 0 0;
-  font-size: 0.9rem;
-}
-.demo--abogados h1 {
-  font-size: clamp(2.3rem, 6vw, 3.9rem);
-  font-weight: 500;
-  margin: 0.5rem 0;
-}
-.demo--abogados .demo-eslogan {
-  font-style: italic;
-  font-size: clamp(1.1rem, 3vw, 1.45rem);
-  color: #e7dcc0;
-}
-.demo--abogados .demo-descripcion {
-  max-width: 38rem;
-  margin: 1rem auto;
-  line-height: 1.75;
-  color: #cbd5e1;
-}
-.demo--abogados .demo-cta {
-  margin-top: 1rem;
+.demo--abogados .demo-panel {
+  border: 3px double #b08d3e;
   border-radius: 2px;
-  font-family: Georgia, serif;
-  letter-spacing: 0.04em;
-  box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.7), 0 12px 26px rgba(0, 0, 0, 0.35);
 }
-.demo--abogados .demo-seccion h2 {
-  text-align: center;
-  font-weight: 500;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  color: #16324f;
+.demo--abogados .demo-panel-icono {
+  color: #b08d3e;
 }
-.demo--abogados .demo-seccion h2::after {
-  content: "";
-  display: block;
-  width: 5rem;
-  height: 3px;
-  margin: 0.7rem auto 0;
-  background: linear-gradient(90deg, transparent, #c9a227, transparent);
-}
-.demo--abogados .demo-servicios {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 0 3rem;
-  counter-reset: area;
+.demo--abogados .demo-kicker {
+  color: #b08d3e;
 }
 .demo--abogados .demo-servicio {
-  counter-increment: area;
-  padding: 1.4rem 0 1.4rem 3.4rem;
-  position: relative;
-  border-bottom: 1px solid #ddd3ba;
-}
-.demo--abogados .demo-servicio::before {
-  content: counter(area, upper-roman);
-  position: absolute;
-  left: 0;
-  top: 1.5rem;
-  color: #c9a227;
-  font-size: 1.3rem;
-  font-style: italic;
-}
-.demo--abogados .demo-servicio h3 {
-  margin: 0 0 0.35rem;
-  color: #16324f;
-  font-weight: 600;
-}
-.demo--abogados .demo-servicio p {
-  margin: 0.2rem 0;
-  color: #526173;
-  line-height: 1.6;
-}
-.demo--abogados .demo-precio {
-  font-style: italic;
-  color: #8a6d14;
-  font-weight: 700;
-}
-.demo--abogados .demo-testimonios-fondo {
-  background: #efe9da;
-  max-width: none;
-}
-.demo--abogados .demo-testimonios-fondo h2,
-.demo--abogados .demo-testimonios {
-  max-width: 72rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-.demo--abogados .demo-testimonios {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  border-top: 3px solid #b08d3e;
 }
 .demo--abogados .demo-testimonio {
-  text-align: center;
+  border-left: none;
+  border-top: 3px solid #b08d3e;
   font-style: italic;
-  font-size: 1.15rem;
-  line-height: 1.7;
-  padding: 0 1rem;
-}
-.demo--abogados .demo-testimonio footer {
-  font-style: normal;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.8rem;
-  color: #8a6d14;
-}
-.demo--abogados .demo-contacto {
   text-align: center;
 }
-.demo--abogados .demo-contacto i {
-  color: #c9a227;
+.demo--abogados .demo-pieza {
+  background: linear-gradient(160deg, #1e3a5f, #0d1f36);
+}
+.demo--abogados .demo-paso-numero {
+  background: #b08d3e;
+  border-radius: 2px;
+}
+.demo--abogados .demo-servicios-fondo,
+.demo--abogados .demo-proceso-fondo {
+  background: #efe9da;
 }
 
-/* ============ RESTAURANTE: crema/terracota, arco, menú a dos columnas ============ */
+/* Restaurante: cálido crema y terracota, arcos y menú */
 .demo--restaurantes {
-  background: #fff8ec;
-  color: #431407;
-  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --fondo: #fff8ef;
+  --superficie: #fffdf8;
+  --texto: #3d2314;
+  --texto-suave: #7a5a44;
+  --borde: rgba(185, 28, 28, 0.2);
+  --radio: 22px;
+  --fuente-titulo: "Brush Script MT", "Segoe Script", cursive;
 }
 .demo--restaurantes .demo-hero {
-  text-align: center;
-  padding: 4rem 1.25rem 3rem;
-  margin: 1.25rem auto 0;
-  max-width: 62rem;
-  background:
-    radial-gradient(34rem 16rem at 50% -6rem, rgba(234, 88, 12, 0.35), transparent 65%),
-    linear-gradient(180deg, #ffedd5, #fff8ec);
-  border: 2px solid #fed7aa;
-  border-radius: 999px 999px 2rem 2rem;
+  background: radial-gradient(
+    circle at 85% 15%,
+    rgba(245, 158, 11, 0.32),
+    transparent 44%
+  );
 }
-.demo--restaurantes .demo-hero-icono {
-  width: 4.4rem;
-  height: 4.4rem;
-  margin: 0 auto;
-  display: grid;
-  place-items: center;
-  font-size: 1.9rem;
-  color: #fff7ed;
-  background: radial-gradient(circle at 32% 28%, #fb923c, #c2410c);
-  border-radius: 50%;
-  box-shadow: 0 16px 32px rgba(194, 65, 12, 0.35);
+.demo--restaurantes h1,
+.demo--restaurantes h2 {
+  font-weight: 500;
 }
-.demo--restaurantes .demo-profesion {
-  text-transform: uppercase;
-  letter-spacing: 0.32em;
-  font-weight: 800;
-  color: #c2410c;
-  margin: 1.2rem 0 0;
-}
-.demo--restaurantes h1 {
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-size: clamp(2.8rem, 8vw, 4.8rem);
-  font-weight: 400;
-  color: #9a3412;
-  margin: 0.2rem 0;
-}
-.demo--restaurantes .demo-eslogan {
-  font-size: clamp(1.1rem, 3vw, 1.45rem);
-  font-weight: 700;
-  color: #7c2d12;
-}
-.demo--restaurantes .demo-descripcion {
-  max-width: 36rem;
-  margin: 0.9rem auto;
-  line-height: 1.65;
-  color: #6b3a22;
-}
-.demo--restaurantes .demo-cta {
-  margin-top: 0.9rem;
-  border-radius: 999px;
-  box-shadow: 0 14px 28px rgba(194, 65, 12, 0.28);
-}
-.demo--restaurantes .demo-seccion h2 {
-  text-align: center;
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-weight: 400;
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  color: #9a3412;
-}
-.demo--restaurantes .demo-servicios {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 0.4rem 3.5rem;
-  background: #fffdf7;
-  border: 1px solid #fed7aa;
-  border-radius: 1.4rem;
-  padding: 1.6rem clamp(1.2rem, 4vw, 2.6rem);
-  box-shadow: 0 20px 44px rgba(154, 52, 18, 0.1);
+.demo--restaurantes .demo-panel {
+  border-radius: 160px 160px 24px 24px;
+  padding-top: 3rem;
 }
 .demo--restaurantes .demo-servicio {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  column-gap: 1rem;
-  padding: 0.9rem 0;
-  border-bottom: 2px dotted #fdba74;
+  border: 2px dashed rgba(185, 28, 28, 0.35);
 }
-.demo--restaurantes .demo-servicio h3 {
-  margin: 0;
-  color: #7c2d12;
+.demo--restaurantes .demo-testimonio:nth-child(odd) {
+  transform: rotate(-1.2deg);
 }
-.demo--restaurantes .demo-servicio p {
-  grid-column: 1;
-  margin: 0.25rem 0 0;
-  color: #8a5a3b;
-  line-height: 1.5;
-}
-.demo--restaurantes .demo-precio {
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  font-weight: 900;
-  color: #c2410c;
-  white-space: nowrap;
-}
-.demo--restaurantes .demo-testimonios {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.4rem;
-}
-.demo--restaurantes .demo-testimonio {
-  background: #ffffff;
-  border-radius: 1.2rem;
-  padding: 1.5rem;
-  box-shadow: 0 16px 36px rgba(154, 52, 18, 0.13);
-  line-height: 1.6;
-}
-.demo--restaurantes .demo-testimonio:first-child {
-  transform: rotate(-1.4deg);
-}
-.demo--restaurantes .demo-testimonio:last-child {
+.demo--restaurantes .demo-testimonio:nth-child(even) {
   transform: rotate(1.2deg);
 }
-.demo--restaurantes .demo-testimonio footer {
-  font-weight: 800;
-  color: #c2410c;
+.demo--restaurantes .demo-pieza {
+  background: linear-gradient(150deg, #c2410c, #7c2d12);
 }
-.demo--restaurantes .demo-contacto {
-  text-align: center;
+.demo--restaurantes .demo-servicios-fondo,
+.demo--restaurantes .demo-proceso-fondo {
+  background: #fdeeda;
 }
-.demo--restaurantes .demo-contacto i {
-  color: #ea580c;
+
+@media (max-width: 860px) {
+  .demo-hero {
+    grid-template-columns: 1fr;
+  }
+  .demo-hero-visual {
+    min-height: 320px;
+  }
+  .demo-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .demo-nav-enlaces {
+    display: none;
+  }
+  .demo-nav-cta {
+    margin-left: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo *,
+  .demo *::before,
+  .demo *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
