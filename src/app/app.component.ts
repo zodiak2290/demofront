@@ -33,6 +33,7 @@ declare global {
       transition('open <=> closed', [animate('300ms ease-in-out')]),
     ]),
   ],
+  standalone: false,
 })
 export class AppComponent implements OnInit {
   public title: string;

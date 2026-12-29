@@ -8,7 +8,6 @@ import { ThemeService } from 'src/app/services/theme/theme.service';
 
 @Component({
   selector: 'app-user-preferences',
-  standalone: true,
   imports: [FormsModule, TranslateModule],
   templateUrl: './user-preferences.component.html',
   styleUrl: './user-preferences.component.css',

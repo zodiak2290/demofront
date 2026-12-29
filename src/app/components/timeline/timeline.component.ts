@@ -7,11 +7,13 @@ import {
   experienceDateToDate,
   sortExperiencesNewestFirst,
 } from '../../services/experience/experience.service';
+import { NgFor, NgClass, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-timeline',
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.css'],
+  imports: [NgFor, NgClass, NgIf],
 })
 export class TimelineComponent implements OnInit, OnDestroy {
   @ViewChildren('timelineEl') timelineEls!: QueryList<ElementRef>;

@@ -46,8 +46,15 @@ interface CompanyLogo {
 
 @Component({
   selector: 'app-landing',
-  standalone: true,
-  imports: [CommonModule, RouterModule, FontAwesomeModule, TranslateModule, FormulariosModule, BotonChatFlotanteComponent, BotonWhatsappComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    FontAwesomeModule,
+    TranslateModule,
+    FormulariosModule,
+    BotonChatFlotanteComponent,
+    BotonWhatsappComponent,
+  ],
   templateUrl: './landing.component.html',
   styleUrls: ['../../shared/landing-theme.css', './landing.component.css'],
 })

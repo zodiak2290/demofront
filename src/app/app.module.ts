@@ -43,20 +43,7 @@ export function HttpLoaderFactory(http: HttpClient) {
 }
 
 @NgModule({
-  declarations: [
-    AppComponent,
-    LoginComponent,
-    RegisterComponent,
-    HomeComponent,
-    SidebarComponent,
-    TopBarComponent,
-    DatosPersonalesComponent,
-    SeccionIdiomasComponent,
-    RedesSocialesComponent,
-    ProfileComponent,
-    TimelineComponent,
-    LocalizeDatePipe,
-  ],
+  declarations: [AppComponent],
   bootstrap: [AppComponent],
   imports: [
     AppRoutingModule,
@@ -73,6 +60,17 @@ export function HttpLoaderFactory(http: HttpClient) {
     FormulariosModule,
     GraficosModule,
     ChatIaComponent,
+    LoginComponent,
+    RegisterComponent,
+    HomeComponent,
+    SidebarComponent,
+    TopBarComponent,
+    DatosPersonalesComponent,
+    SeccionIdiomasComponent,
+    RedesSocialesComponent,
+    ProfileComponent,
+    TimelineComponent,
+    LocalizeDatePipe,
   ],
   providers: [RutaGuard, DatePipe, provideHttpClient(withInterceptorsFromDi())],
 })

@@ -5,21 +5,17 @@ import { ToastrModule } from 'ngx-toastr';
 import { TranslateModule } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
 
-
 describe('RedesSocialesComponent', () => {
-
   let component: RedesSocialesComponent;
   let fixture: ComponentFixture<RedesSocialesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        ContactoComponent,
-        RedesSocialesComponent
-      ],
       imports: [
         ToastrModule.forRoot(),
         TranslateModule.forRoot(),
+        ContactoComponent,
+        RedesSocialesComponent,
       ],
     }).compileComponents();
   });
@@ -41,14 +37,14 @@ describe('RedesSocialesComponent', () => {
       socialLinks: [
         { url: 'https://linkedin.com/in/example' },
         { url: 'https://twitter.com/example' },
-        { url: 'https://github.com/example' }
-      ]
+        { url: 'https://github.com/example' },
+      ],
     };
     const socialLinks = component.getSocialLinks();
     expect(socialLinks).toEqual([
       'https://linkedin.com/in/example',
       'https://twitter.com/example',
-      'https://github.com/example'
+      'https://github.com/example',
     ]);
   });
 
@@ -62,10 +58,11 @@ describe('RedesSocialesComponent', () => {
 
   it('should call getIcon from SocialIconService with correct URL', () => {
     const fakeIcon = {} as any;
-    const socialIconServiceSpy = spyOn(component['socialIconService'], 'getIcon').and.returnValue(fakeIcon);
+    const socialIconServiceSpy = spyOn(component['socialIconService'], 'getIcon').and.returnValue(
+      fakeIcon,
+    );
     const icon = component.getIcon('https://linkedin.com/in/example');
     expect(socialIconServiceSpy).toHaveBeenCalledWith('https://linkedin.com/in/example');
     expect(icon).toBe(fakeIcon);
   });
-
 });

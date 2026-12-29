@@ -5,15 +5,20 @@ import {
   UntypedFormGroup,
   Validators,
   UntypedFormControl,
+  FormsModule,
+  ReactiveFormsModule,
 } from '@angular/forms';
 import { ToastrService } from 'ngx-toastr';
 import * as moment from 'moment';
 import { ContactoService } from 'src/app/services/contacto/contacto.service';
+import { NgClass, NgIf } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-contacto',
   templateUrl: './contacto.component.html',
   styleUrls: ['../../shared/landing-theme.css', './contacto.component.css'],
+  imports: [FormsModule, ReactiveFormsModule, NgClass, NgIf, TranslatePipe],
 })
 export class ContactoComponent implements OnInit {
   form: UntypedFormGroup = new UntypedFormGroup({

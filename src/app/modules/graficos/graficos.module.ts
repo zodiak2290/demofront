@@ -5,8 +5,7 @@ import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
-  declarations: [SeccionHabilidadesComponent],
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslateModule, SeccionHabilidadesComponent],
   exports: [SeccionHabilidadesComponent, TranslateModule],
 })
 export class GraficosModule {}

@@ -6,7 +6,6 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-field-editor',
-  standalone: true,
   imports: [CommonModule, FormsModule, TranslateModule],
   templateUrl: './field-editor.component.html',
   styleUrls: ['./field-editor.component.css'],

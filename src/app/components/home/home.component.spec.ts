@@ -12,14 +12,8 @@ describe('HomeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        TranslateModule.forRoot(),
-        ChatIaComponent
-      ],
+      imports: [TranslateModule.forRoot(), ChatIaComponent, HomeComponent],
       providers: [provideHttpClient(), provideHttpClientTesting()],
-      declarations: [
-        HomeComponent
-      ],
     }).compileComponents();
   });
 
@@ -43,5 +37,4 @@ describe('HomeComponent', () => {
     expect(compiled.querySelector('app-seccion-habilidades')).toBeNull();
     expect(compiled.querySelector('app-seccion-idiomas')).toBeNull();
   });
-
 });

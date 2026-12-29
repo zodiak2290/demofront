@@ -7,7 +7,6 @@ import { MobileDetectorService } from 'src/app/services/mobile-detector/mobile-d
 
 @Component({
   selector: 'app-form-field-palette',
-  standalone: true,
   imports: [CommonModule, DragDropModule, TranslateModule],
   templateUrl: './form-field-palette.component.html',
   styleUrls: ['./form-field-palette.component.css'],

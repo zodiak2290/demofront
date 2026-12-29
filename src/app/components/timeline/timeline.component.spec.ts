@@ -32,7 +32,7 @@ describe('TimelineComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [TimelineComponent, MockLocalizeDatePipe],
+      imports: [TimelineComponent, MockLocalizeDatePipe],
       providers: [
         {
           provide: ExperienceService,

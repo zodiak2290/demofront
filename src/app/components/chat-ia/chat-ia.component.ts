@@ -10,11 +10,7 @@ import {
   PREGUNTAS_SUGERIDAS,
   TEXTOS_CHAT,
 } from './constantes/chat.constantes';
-import {
-  IdiomaChat,
-  MensajeChat,
-  TextosChat,
-} from './interfaces/chat.interface';
+import { IdiomaChat, MensajeChat, TextosChat } from './interfaces/chat.interface';
 import { MensajeChatComponent } from './mensaje-chat.component';
 import { PreguntasSugeridasComponent } from './preguntas-sugeridas.component';
 
@@ -22,13 +18,7 @@ import { PreguntasSugeridasComponent } from './preguntas-sugeridas.component';
 // La lógica de red va en ChatIaService; aquí solo estado de la vista.
 @Component({
   selector: 'app-chat-ia',
-  standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    MensajeChatComponent,
-    PreguntasSugeridasComponent,
-  ],
+  imports: [CommonModule, FormsModule, MensajeChatComponent, PreguntasSugeridasComponent],
   templateUrl: './chat-ia.component.html',
   styleUrls: ['./chat-ia.component.css'],
 })
@@ -70,15 +60,11 @@ export class ChatIaComponent {
     this.chat.preguntar({ pregunta, idioma: this.idioma }).subscribe({
       next: ({ respuesta }) => {
         this.cargando = false;
-        this.mensajes = [
-          ...this.mensajes,
-          { rol: 'asistente', texto: respuesta },
-        ];
+        this.mensajes = [...this.mensajes, { rol: 'asistente', texto: respuesta }];
       },
       error: (error: unknown) => {
         this.cargando = false;
-        const limite =
-          error instanceof HttpErrorResponse && error.status === 429;
+        const limite = error instanceof HttpErrorResponse && error.status === 429;
         this.mensajes = [
           ...this.mensajes,
           {

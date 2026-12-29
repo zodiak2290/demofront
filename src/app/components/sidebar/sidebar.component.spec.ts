@@ -10,8 +10,7 @@ describe('SidebarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterTestingModule, TranslateModule.forRoot()],
-      declarations: [SidebarComponent],
+      imports: [RouterTestingModule, TranslateModule.forRoot(), SidebarComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SidebarComponent);
