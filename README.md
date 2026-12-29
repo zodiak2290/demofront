@@ -1,6 +1,6 @@
 # DemoFront — Portafolio personal de Alberto Martínez
 
-Portafolio web de Alberto Martínez, Fullstack Developer (Angular/TypeScript y Java/Spring Boot), construido con **Angular 19.2** y desplegado en Firebase Hosting.
+Portafolio web de Alberto Martínez, Fullstack Developer (Angular/TypeScript y Java/Spring Boot), construido con **Angular 20.3** y desplegado en Firebase Hosting.
 
 ## Demo en vivo
 
@@ -30,7 +30,7 @@ También disponible en Firebase:
 
 ## Tecnologías
 
-* Angular 19.2 (componentes standalone)
+* Angular 20.3 (componentes standalone)
 * TypeScript
 * Firebase Hosting y AngularFire
 * Cloudflare Worker (proxy del chat IA)
@@ -38,14 +38,14 @@ También disponible en Firebase:
 
 ## Requisitos
 
-* Node.js 20.11 o superior (recomendado 22; el `package.json` declara `>=18.0.0`) y npm 8 o superior.
+* Node.js `^20.19.0`, `^22.12.0` o `>=24.0.0`, y npm 8 o superior.
 
 ## Instalación y uso
 
 ```bash
 git clone https://github.com/zodiak2290/demofront.git
 cd demofront
-npm install
+npm ci
 npx ng serve
 ```
 
