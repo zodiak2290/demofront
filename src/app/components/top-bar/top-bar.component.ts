@@ -1,12 +1,4 @@
-import {
-  ChangeDetectorRef,
-  Component,
-  effect,
-  EffectRef,
-  inject,
-  OnDestroy,
-  OnInit,
-} from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { UserService } from '../../services/user/user.service';
 import { TranslateService, TranslatePipe } from '@ngx-translate/core';
@@ -29,19 +21,18 @@ export class TopBarComponent {
   private userService = inject(UserService);
   userSignal = this.userService.userSignal;
   private router = inject(Router);
-  data!: Record<string, any>;
-  name: string = 'undefined';
+  private nameSignal = computed(() => {
+    const data = this.userService.infoUser();
+    return data && Object.hasOwn(data, 'nombre') ? data.nombre : 'undefined';
+  });
+
+  get name(): string {
+    return this.nameSignal();
+  }
 
   constructor() {
     this.translate.setDefaultLang(this.activeLang);
     this.translate.use(this.activeLang);
-
-    effect(() => {
-      this.data = this.userService.infoUser();
-      if (this.data && this.data.hasOwnProperty('nombre')) {
-        this.name = this.data.nombre;
-      }
-    });
   }
 
   async logout() {
