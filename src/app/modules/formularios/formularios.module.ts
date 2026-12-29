@@ -5,14 +5,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { ContactoComponent } from '../../components/contacto/contacto.component';
 import { TranslateModule } from '@ngx-translate/core';
 @NgModule({
-  declarations: [ContactoComponent],
-  imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    TranslateModule,
-    //NgxLoadingModule.forRoot({})
-  ],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, TranslateModule, ContactoComponent],
   exports: [CommonModule, ContactoComponent, FormsModule],
 })
 export class FormulariosModule {}

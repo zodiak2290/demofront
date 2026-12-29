@@ -1,30 +1,28 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRoute, Params } from '@angular/router';
+import { Router, ActivatedRoute, Params, RouterLink } from '@angular/router';
 import { UserModel } from '../../modelos/user';
 import { UserService } from '../../services/user/user.service';
+import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-register',
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css'],
-  providers: [UserService]
+  providers: [UserService],
+  imports: [FormsModule, RouterLink],
 })
 export class RegisterComponent {
   public user: UserModel;
 
-  constructor(
-    private _userService: UserService
-  ) {
-      this.user = new UserModel("", "", "", "", "", "", "");
-   }
+  constructor(private _userService: UserService) {
+    this.user = new UserModel('', '', '', '', '', '', '');
+  }
 
-  async onSubmit(registerForm){
+  async onSubmit(registerForm) {
     try {
       const result = await this._userService.register(this.user.email, this.user.pass);
       registerForm.reset();
     } catch (error) {
       console.error(error);
     }
-
   }
-
 }
