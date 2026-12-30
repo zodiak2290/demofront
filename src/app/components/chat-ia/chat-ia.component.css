@@ -28,3 +28,6 @@ h2{font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.2;margin:0 0 .5rem;
   .chat{padding:1.1rem;border-radius:1rem}
   .envio button{padding:.7rem 1rem}
 }
+.como-funciona{margin-top:.75rem;color:#475569;font-size:.9rem;line-height:1.55}
+.como-funciona summary{cursor:pointer;font-weight:700;color:#0369a1}
+.como-funciona p{margin:.4rem 0 0;overflow-wrap:anywhere}

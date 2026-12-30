@@ -11,7 +11,12 @@ describe('ChatIaComponent', () => {
 
   beforeEach(async () => {
     chat = jasmine.createSpyObj<ChatIaService>('ChatIaService', ['preguntar']);
-    chat.preguntar.and.returnValue(of({ respuesta: 'Sí, en banca.' }));
+    chat.preguntar.and.returnValue(
+      of({
+        respuesta: 'Sí, en banca.',
+        fuentes: [{ documento: 'CV', seccion: 'Santander' }],
+      }),
+    );
     await TestBed.configureTestingModule({
       imports: [ChatIaComponent, TranslateModule.forRoot()],
       providers: [{ provide: ChatIaService, useValue: chat }],
@@ -40,6 +45,7 @@ describe('ChatIaComponent', () => {
       'asistente',
     ]);
     expect(component.cargando).toBeFalse();
+    expect(component.mensajes[1].fuentes?.length).toBe(1);
   });
 
   it('should show an error message when the proxy fails', () => {

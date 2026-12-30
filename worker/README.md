@@ -1,4 +1,4 @@
-# Chat IA — Cloudflare Worker proxy (spec 006)
+# Chat IA — Cloudflare Worker proxy con RAG (specs 006 y 021)
 
 Proxy entre el chat de `/home` y Gemini, alternativa sin plan Blaze a la
 Cloud Function de `functions/`. La API key vive solo como secreto del
@@ -6,8 +6,15 @@ Worker; nunca en el cliente ni en este repo. Capa gratuita de Cloudflare,
 sin tarjeta.
 
 Contrato: `POST { pregunta: string, idioma: 'es' | 'en' }` →
-`{ respuesta: string }`. Mismo contexto fijo del perfil, rechazo fuera de
-tema y límites que `functions/`.
+`{ respuesta: string, fuentes: [{ documento, seccion, url? }] }`.
+
+RAG (spec 021): los documentos de `worker/fuentes/` (perfil, CV ES/EN,
+proyectos; sin datos privados) se parten en fragmentos, se vectorizan con
+Workers AI (`@cf/baai/bge-m3`, 1024 dimensiones, coseno) y se guardan en
+Vectorize (índice `perfil-alberto`). Al preguntar, el Worker busca los
+fragmentos más similares y Gemini responde solo con ellos, citando
+fuentes. Sin fragmentos relevantes responde que no tiene el dato, sin
+inventar. Fecha de primer indexado: pendiente de ejecutar la ingesta.
 
 ## Despliegue (lo hace Alberto)
 
@@ -29,7 +36,25 @@ tema y límites que `functions/`.
    wrangler secret put GEMINI_API_KEY
    ```
 
-5. Desplegar:
+5. Crear el índice Vectorize e indexar las fuentes (spec 021):
+
+   ```bash
+   cd worker
+   npx wrangler vectorize create perfil-alberto --dimensions=1024 --metric=cosine
+   ```
+
+   Crear un API token en Cloudflare (My Profile → API Tokens) con permisos
+   Workers AI Edit y Vectorize Edit, y correr la ingesta con el token solo
+   en variables de entorno de tu terminal (nunca en el repo ni en el chat):
+
+   ```bash
+   CLOUDFLARE_ACCOUNT_ID=<tu-account-id> CLOUDFLARE_API_TOKEN=<tu-token> node scripts/indexar.mjs
+   ```
+
+   Reindexar tras cada cambio en `worker/fuentes/` con el mismo comando;
+   es idempotente (IDs deterministas, borra fragmentos obsoletos).
+
+6. Desplegar:
 
    ```bash
    wrangler deploy
@@ -38,7 +63,7 @@ tema y límites que `functions/`.
    Al final imprime la URL, algo como
    `https://chat-ia-alberto.<tu-subdominio>.workers.dev`.
 
-6. Apuntar el cliente a esa URL: en `src/environments/environment.ts` y
+7. Apuntar el cliente a esa URL: en `src/environments/environment.ts` y
    `src/environments/environment.prod.ts` cambiar
 
    ```ts

@@ -20,7 +20,7 @@ También disponible en Firebase:
 ## Qué incluye
 
 * **Landing** con experiencia profesional, proyectos destacados y contacto, en español e inglés.
-* **Chat IA** en `/home` que responde preguntas sobre la experiencia de Alberto (proxy en Cloudflare Worker; la clave de la API nunca va en el cliente).
+* **Chat IA con RAG** en `/home` que responde preguntas sobre la experiencia de Alberto buscando en su CV y proyectos indexados, con fuentes citadas (Cloudflare Worker + Vectorize; la clave de la API nunca va en el cliente). Ver [Chat IA con RAG](#chat-ia-con-rag).
 * **Demos vivos de patrones de diseño** en la sección Componentes:
   * **Decorator — Cafetería** (`/componentes/decorator`): bebidas base con ingredientes que se envuelven como decoradores, precio en vivo y panel interno con la cadena de objetos.
   * **Strategy — Personajes y armas** (`/componentes/strategy`): personajes que cambian de arma en tiempo de ejecución sin recrearse.
@@ -33,7 +33,8 @@ También disponible en Firebase:
 * Angular 21.2 (componentes standalone)
 * TypeScript
 * Firebase Hosting y AngularFire
-* Cloudflare Worker (proxy del chat IA)
+* Cloudflare Worker (chat IA), Workers AI (embeddings) y Vectorize (índice del RAG)
+* Gemini (generación de respuestas del chat)
 * HTML5 / CSS3
 
 ## Requisitos
@@ -60,3 +61,32 @@ npm run lint    # ESLint
 ## Flujo de trabajo
 
 Los cambios van primero a la rama `develop` mediante pull request; `master` recibe `develop` ya probado y despliega a producción en Firebase Hosting. Las especificaciones de cada cambio viven en `specs/`.
+
+## Chat IA con RAG
+
+El chat de `/home` usa **RAG** (Retrieval-Augmented Generation): en vez de meter todo el perfil en el prompt, busca primero los fragmentos relevantes y el modelo responde solo con esa información, citando las fuentes en la interfaz.
+
+Cómo funciona:
+
+1. **Fuentes**: documentos Markdown versionados en `worker/fuentes/` (perfil, CV en español e inglés y proyectos). Cualquier `.md` que se agregue a esa carpeta entra en la siguiente indexación. No se indexan datos privados.
+2. **Indexación**: `worker/scripts/indexar.mjs` parte las fuentes en fragmentos, genera embeddings con Workers AI (`@cf/baai/bge-m3`, 1024 dimensiones) y los guarda en el índice de Cloudflare Vectorize `perfil-alberto`. Es idempotente: reejecutarlo actualiza los fragmentos cambiados y borra los obsoletos.
+3. **Consulta**: el Cloudflare Worker genera el embedding de la pregunta, busca los fragmentos más parecidos en Vectorize y se los pasa a Gemini, que responde con grounding estricto (si no hay fragmentos relevantes, dice que no tiene el dato en vez de inventar) y devuelve las fuentes citadas.
+
+### Reindexar las fuentes
+
+Tras editar o agregar documentos en `worker/fuentes/`, desde la carpeta `worker/`:
+
+```bash
+CLOUDFLARE_ACCOUNT_ID=<tu-account-id> CLOUDFLARE_API_TOKEN=<tu-token> node scripts/indexar.mjs
+```
+
+El token necesita permisos de Workers AI y Vectorize (Edit). Nunca se guarda en el repo ni se comparte: va solo en las variables de entorno de la terminal.
+
+### Desplegar el Worker
+
+```bash
+cd worker
+npx wrangler deploy
+```
+
+El índice de Vectorize debe existir antes del deploy (`npx wrangler vectorize create perfil-alberto --dimensions=1024 --metric=cosine`, una sola vez). La clave de Gemini vive como secret del Worker (`GEMINI_API_KEY`), nunca en el cliente. Todo corre en los tiers gratuitos de Cloudflare.

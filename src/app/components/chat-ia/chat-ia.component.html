@@ -12,7 +12,7 @@
 
   <div class="historial" [attr.aria-label]="textos.etiquetaHistorial" aria-live="polite">
     @for (mensaje of mensajes; track mensaje) {
-      <app-mensaje-chat [mensaje]="mensaje" [autor]="autorDe(mensaje)"> </app-mensaje-chat>
+      <app-mensaje-chat [mensaje]="mensaje" [autor]="autorDe(mensaje)" [etiquetaFuentes]="textos.fuentes"> </app-mensaje-chat>
     }
     @if (cargando) {
       <p class="cargando" role="status">{{ textos.cargando }}</p>
@@ -36,4 +36,9 @@
   </form>
 
   <p class="aviso">{{ textos.aviso }}</p>
+
+  <details class="como-funciona">
+    <summary>{{ textos.comoFuncionaTitulo }}</summary>
+    <p>{{ textos.comoFunciona }}</p>
+  </details>
 </section>
