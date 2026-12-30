@@ -12,6 +12,8 @@ export interface MensajeChat {
   rol: RolMensaje;
   texto: string;
   fuentes?: FuenteChat[];
+  /** Spec 022: true solo si el correo de escalación se envió. */
+  escalado?: boolean;
 }
 
 export interface PreguntaChat {
@@ -19,9 +21,22 @@ export interface PreguntaChat {
   idioma: IdiomaChat;
 }
 
+export interface OfertaEscalacion {
+  motivo: string;
+  correoVisitante?: string;
+}
+
+export interface VisitanteEscalacion {
+  nombre: string;
+  telefono: string;
+  correo: string;
+}
+
 export interface RespuestaChat {
   respuesta: string;
   fuentes?: FuenteChat[];
+  escalado?: boolean;
+  ofertaEscalacion?: OfertaEscalacion;
 }
 
 export interface TextosChat {
@@ -38,6 +53,14 @@ export interface TextosChat {
   tu: string;
   asistente: string;
   fuentes: string;
+  avisoEscalado: string;
+  ofertaTitulo: string;
+  ofertaNombre: string;
+  ofertaTelefono: string;
+  ofertaCorreo: string;
+  ofertaEnviar: string;
+  ofertaCancelar: string;
+  ofertaError: string;
   comoFuncionaTitulo: string;
   comoFunciona: string;
 }

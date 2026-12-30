@@ -7,6 +7,11 @@ compatibility_date = "2025-01-01"
 # se carga como secreto con `wrangler secret put GEMINI_API_KEY`.
 [vars]
 GEMINI_MODEL = "gemini-3.5-flash-lite"
+# Escalación por correo (spec 022). La API key de Resend NO va aquí:
+# se carga como secreto con `wrangler secret put RESEND_API_KEY`.
+# El remitente exige verificar albertomartinez.dev en Resend (DNS).
+ESCALACION_DESTINO = "contacto@albertomartinez.dev"
+ESCALACION_REMITENTE = "chat@albertomartinez.dev"
 
 # Embeddings de la pregunta (spec 021): @cf/baai/bge-m3, 1024 dims.
 [ai]

@@ -10,7 +10,12 @@ import {
   PREGUNTAS_SUGERIDAS,
   TEXTOS_CHAT,
 } from './constantes/chat.constantes';
-import { IdiomaChat, MensajeChat, TextosChat } from './interfaces/chat.interface';
+import {
+  IdiomaChat,
+  MensajeChat,
+  OfertaEscalacion,
+  TextosChat,
+} from './interfaces/chat.interface';
 import { MensajeChatComponent } from './mensaje-chat.component';
 import { PreguntasSugeridasComponent } from './preguntas-sugeridas.component';
 
@@ -30,6 +35,10 @@ export class ChatIaComponent {
   mensajes: MensajeChat[] = [];
   borrador = '';
   cargando = false;
+  oferta: (OfertaEscalacion & { pregunta: string }) | null = null;
+  visitante = { nombre: '', telefono: '', correo: '' };
+  enviandoAviso = false;
+  errorOferta = false;
 
   get idioma(): IdiomaChat {
     return this.language.lang() === LANGUAGES.ENGLISH ? 'en' : 'es';
@@ -56,15 +65,24 @@ export class ChatIaComponent {
     this.borrador = '';
     this.cargando = true;
     this.chat.preguntar({ pregunta, idioma: this.idioma }).subscribe({
-      next: ({ respuesta, fuentes }) => {
+      next: ({ respuesta, fuentes, escalado, ofertaEscalacion }) => {
         this.cargando = false;
         this.mensajes = [
           ...this.mensajes,
-          { rol: 'asistente', texto: respuesta, fuentes: fuentes ?? [] },
+          { rol: 'asistente', texto: respuesta, fuentes: fuentes ?? [], escalado: !!escalado },
         ];
+        // Nada se envía aún: el visitante decide y deja sus datos.
+        this.oferta = ofertaEscalacion
+          ? { ...ofertaEscalacion, pregunta }
+          : null;
+        this.errorOferta = false;
+        if (ofertaEscalacion?.correoVisitante) {
+          this.visitante.correo = ofertaEscalacion.correoVisitante;
+        }
       },
       error: (error: unknown) => {
         this.cargando = false;
+        this.oferta = null;
         const limite = error instanceof HttpErrorResponse && error.status === 429;
         this.mensajes = [
           ...this.mensajes,
@@ -75,5 +93,48 @@ export class ChatIaComponent {
         ];
       },
     });
+  }
+
+  cancelarOferta(): void {
+    this.oferta = null;
+    this.errorOferta = false;
+  }
+
+  confirmarAviso(): void {
+    if (!this.oferta || this.enviandoAviso) {
+      return;
+    }
+    const visitante = {
+      nombre: this.visitante.nombre.trim(),
+      telefono: this.visitante.telefono.trim(),
+      correo: this.visitante.correo.trim(),
+    };
+    const digitos = visitante.telefono.replace(/\D/g, '');
+    if (
+      visitante.nombre.length < 2 ||
+      digitos.length < 7 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(visitante.correo)
+    ) {
+      this.errorOferta = true;
+      return;
+    }
+    this.errorOferta = false;
+    this.enviandoAviso = true;
+    this.chat
+      .escalar(this.oferta.pregunta, this.idioma, visitante)
+      .subscribe({
+        next: ({ respuesta, escalado }) => {
+          this.enviandoAviso = false;
+          this.oferta = null;
+          this.mensajes = [
+            ...this.mensajes,
+            { rol: 'asistente', texto: respuesta, escalado: !!escalado },
+          ];
+        },
+        error: () => {
+          this.enviandoAviso = false;
+          this.errorOferta = true;
+        },
+      });
   }
 }
