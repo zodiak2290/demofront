@@ -1,4 +1,4 @@
-# Chat IA — Cloudflare Worker proxy (spec 006, alternativa sin Blaze)
+# Chat IA — Cloudflare Worker proxy con RAG (specs 006 y 021)
 name = "chat-ia-alberto"
 main = "src/index.ts"
 compatibility_date = "2025-01-01"
@@ -7,3 +7,13 @@ compatibility_date = "2025-01-01"
 # se carga como secreto con `wrangler secret put GEMINI_API_KEY`.
 [vars]
 GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# Embeddings de la pregunta (spec 021): @cf/baai/bge-m3, 1024 dims.
+[ai]
+binding = "AI"
+
+# Índice vectorial del perfil. Crear ANTES de desplegar:
+#   npx wrangler vectorize create perfil-alberto --dimensions=1024 --metric=cosine
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "perfil-alberto"

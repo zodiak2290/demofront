@@ -2,6 +2,7 @@ import { EntornoWorker } from "./interfaces/chat.interface";
 import { GeminiProveedor } from "./clases/gemini-proveedor";
 import { LimitadorTasa } from "./clases/limitador-tasa";
 import { ManejadorChat } from "./clases/manejador-chat";
+import { BuscadorRag } from "./clases/buscador-rag";
 import {
   MAX_PREGUNTAS_POR_DIA,
   MAX_PREGUNTAS_POR_MINUTO,
@@ -44,9 +45,9 @@ function responderJson(
 }
 
 /**
- * Proxy del chat IA (spec 006), alternativa sin Blaze a functions/.
+ * Proxy del chat IA con RAG (specs 006 y 021), sin Blaze.
  * Contrato: POST { pregunta: string, idioma: 'es' | 'en' }
- *        -> { respuesta: string }
+ *        -> { respuesta: string, fuentes: [{ documento, seccion, url? }] }
  */
 export default {
   async fetch(request: Request, env: EntornoWorker): Promise<Response> {
@@ -70,7 +71,11 @@ export default {
       env.GEMINI_API_KEY,
       env.GEMINI_MODEL ?? MODELO_POR_DEFECTO,
     );
-    const manejador = new ManejadorChat(proveedor, limitador);
+    const manejador = new ManejadorChat(
+      proveedor,
+      limitador,
+      new BuscadorRag(env.AI, env.VECTORIZE),
+    );
     const ip = request.headers.get("CF-Connecting-IP") ?? "desconocida";
     const resultado = await manejador.atender(ip, cuerpo);
     return responderJson(resultado.estado, resultado.cuerpo, origen);
