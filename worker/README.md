@@ -6,7 +6,7 @@ Worker; nunca en el cliente ni en este repo. Capa gratuita de Cloudflare,
 sin tarjeta.
 
 Contrato: `POST { pregunta: string, idioma: 'es' | 'en' }` →
-`{ respuesta, fuentes: [{ documento, seccion, url? }], escalado }`.
+`{ respuesta, fuentes, escalado, ofertaEscalacion? }`.
 
 RAG (spec 021): los documentos de `worker/fuentes/` (perfil, CV ES/EN,
 proyectos; sin datos privados) se parten en fragmentos, se vectorizan con
@@ -104,13 +104,16 @@ proxies a la vez.
 
 ## Escalación a Alberto (spec 022)
 
-Solo tres casos envían correo a Alberto: intención explícita de
+Solo tres casos ofrecen avisar a Alberto: intención explícita de
 contratar/entrevistar/agendar, datos de contacto dejados a propósito
 por el visitante, o tema clave (disponibilidad, salario, contrato,
 visa, reubicación, horario, proceso de entrevista) sin respuesta en
-las fuentes. Todo lo demás no escala. Topes: 1 por IP cada 24 h y 5
-al día. Sin configurar, el chat responde igual y no afirma haber
-avisado.
+las fuentes. Detectar el caso no envía nada: la UI pide nombre, número
+y correo, y el correo solo sale si el visitante confirma (el Worker
+revalida el caso y los datos; el aviso incluye nombre, número y
+correo, con `reply_to` al visitante). Todo lo demás no escala. Topes:
+1 por IP cada 24 h y 5 al día. Sin configurar, el chat responde igual
+y no afirma haber avisado.
 
 Para activarla: cuenta gratuita en Resend, verificar el dominio
 `albertomartinez.dev` (registros DNS en Porkbun, sin tocar Firebase

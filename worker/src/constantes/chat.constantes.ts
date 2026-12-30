@@ -113,9 +113,9 @@ export const CORREOS_PROPIOS = [
   'albon.marvel2290@gmail.com',
 ];
 
-export const AVISO_ESCALADO: Record<'es' | 'en', string> = {
-  es: 'Ya le avisé a Alberto por correo para que te responda directamente.',
-  en: 'I have emailed Alberto so he can reply to you directly.',
+export const AVISO_OFERTA_ESCALACION: Record<'es' | 'en', string> = {
+  es: 'Si quieres, puedo avisarle a Alberto por correo. Completa tus datos y confirma el envío; sin tu confirmación no se manda nada.',
+  en: 'If you want, I can email Alberto. Fill in your details and confirm; nothing is sent without your confirmation.',
 };
 
 export const AVISO_SIN_ESCALAR: Record<'es' | 'en', string> = {

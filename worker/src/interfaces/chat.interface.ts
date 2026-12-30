@@ -11,11 +11,32 @@ export interface FuenteChat {
   url?: string;
 }
 
+export type MotivoEscalacion =
+  | "intencion_contacto"
+  | "datos_contacto"
+  | "tema_clave_sin_respuesta";
+
+/** Datos que el visitante confirma antes de enviar el aviso. */
+export interface VisitanteEscalacion {
+  nombre: string;
+  telefono: string;
+  correo: string;
+}
+
+export interface OfertaEscalacion {
+  motivo: MotivoEscalacion;
+  /** Correo detectado en el mensaje, para precargar el formulario. */
+  correoVisitante?: string;
+}
+
 export interface RespuestaChat {
   respuesta: string;
   fuentes: FuenteChat[];
   /** Spec 022: true solo si el correo de escalación se envió de verdad. */
   escalado: boolean;
+  /** Presente solo en los tres casos específicos: la UI ofrece enviar
+   * el aviso y nada se manda sin confirmación del visitante. */
+  ofertaEscalacion?: OfertaEscalacion;
 }
 
 /** Fragmento recuperado de Vectorize con su metadato de fuente. */

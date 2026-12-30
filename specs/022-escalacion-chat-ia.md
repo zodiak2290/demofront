@@ -10,8 +10,10 @@ respuesta en un correo. Nada de spam.
 
 - Superficie: el chat existente en `/home` y su Worker
   (`chat-ia-alberto`). No se crea ruta nueva ni se toca la landing.
-- Reemplaza: nada. Agrega un aviso visual en la burbuja del asistente
-  cuando la escalación sí se envió.
+- Reemplaza: nada. Al detectar un caso específico, el chat **ofrece**
+  enviar el aviso con un formulario (nombre, número y correo del
+  visitante) y solo manda el correo si el visitante confirma. Sin
+  confirmación no se envía nada.
 - Queda intacto: RAG, fuentes citadas, rate limit, grounding.
 
 ## Disparadores exactos (los únicos tres)
@@ -42,8 +44,9 @@ modelo que clasifique (evita falsos positivos del LLM):
 
 - Máximo 1 escalación por IP cada 24 horas y 5 al día en total
   (conteo en memoria del isolate, aproximado como el rate limit).
-- El correo incluye motivo, pregunta, idioma y dato de contacto si lo
-  dejó; nunca la IP. Texto plano, sin HTML.
+- El correo incluye motivo, pregunta, idioma y nombre, número y correo
+  que el visitante confirmó en el formulario; nunca la IP. Texto
+  plano, sin HTML.
 - Solo se afirma «le avisé a Alberto» si el proveedor confirmó el
   envío. Si la escalación no está configurada, falla o se alcanzó el
   tope, el chat dirige a los canales públicos sin afirmar el aviso.
@@ -55,15 +58,18 @@ modelo que clasifique (evita falsos positivos del LLM):
 - Destino y remitente en `wrangler.toml` (`ESCALACION_DESTINO`,
   `ESCALACION_REMITENTE`); el remitente exige verificar el dominio
   `albertomartinez.dev` en Resend (registros DNS en Porkbun).
-- Si el visitante dejó su correo, va como `reply_to` para que Alberto
-  responda directo.
+- El correo confirmado por el visitante va como `reply_to` para que
+  Alberto responda directo; su número va en el cuerpo.
 
 ## Contrato
 
-`POST { pregunta, idioma }` → `{ respuesta, fuentes, escalado }`.
-`escalado: true` solo cuando el correo se envió de verdad. La UI
-muestra «Aviso enviado a Alberto» / "Notice sent to Alberto" en la
-burbuja.
+`POST { pregunta, idioma }` → `{ respuesta, fuentes, escalado,
+ofertaEscalacion? }`. Detectar un caso solo agrega `ofertaEscalacion`;
+no envía correo. La UI pide nombre, número y correo y, solo si el
+visitante confirma, manda `POST { accion: 'escalar', confirmado: true,
+pregunta, idioma, visitante: { nombre, telefono, correo } }`. El Worker
+revalida el caso específico y los datos antes de enviar.
+`escalado: true` solo cuando el correo se envió de verdad.
 
 ## Pasos manuales de Alberto
 
@@ -74,14 +80,17 @@ burbuja.
    solo en el prompt oculto, nunca en el chat ni en capturas).
 3. Mergear el PR a develop y luego develop → master con merge commit.
 4. `cd worker && npx wrangler deploy`.
-5. Probar en `/home` con «Quiero agendar una entrevista con Alberto»
-   y confirmar que llega el correo; probar una pregunta normal y
-   confirmar que NO llega nada.
+5. Probar en `/home` con «Quiero agendar una entrevista con Alberto»:
+   sin confirmar no llega nada; al completar nombre, número y correo y
+   confirmar, llega el aviso con esos datos. Una pregunta normal no
+   ofrece escalación.
 
 ## Criterios de aceptación
 
-- Los tres disparadores envían correo; preguntas normales, preguntas
-  sin respuesta fuera de temas clave y «¿cómo lo contacto?» no.
+- Los tres disparadores ofrecen el aviso; el correo solo sale tras la
+  confirmación del visitante con nombre, número y correo válidos, y
+  los incluye. Preguntas normales, preguntas sin respuesta fuera de
+  temas clave y «¿cómo lo contacto?» no ofrecen nada.
 - Segunda escalación de la misma IP en 24 h no envía otro correo.
 - Sin `RESEND_API_KEY` el chat sigue respondiendo igual que hoy y no
   afirma haber avisado.

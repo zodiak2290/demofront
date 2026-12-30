@@ -52,7 +52,9 @@ function responderJson(
 /**
  * Proxy del chat IA con RAG (specs 006, 021 y 022), sin Blaze.
  * Contrato: POST { pregunta: string, idioma: 'es' | 'en' }
- *        -> { respuesta, fuentes: [{ documento, seccion, url? }], escalado }
+ *        -> { respuesta, fuentes, escalado, ofertaEscalacion? }
+ * Confirmación del visitante: POST { accion: 'escalar', confirmado: true,
+ *   pregunta, idioma, visitante: { nombre, telefono, correo } }
  */
 export default {
   async fetch(request: Request, env: EntornoWorker): Promise<Response> {

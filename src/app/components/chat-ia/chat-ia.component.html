@@ -19,6 +19,33 @@
     }
   </div>
 
+  @if (oferta) {
+    <form class="oferta" (ngSubmit)="confirmarAviso()">
+      <p class="oferta-titulo">{{ textos.ofertaTitulo }}</p>
+      <label>
+        {{ textos.ofertaNombre }}
+        <input name="nombre" type="text" [(ngModel)]="visitante.nombre" autocomplete="name" maxlength="80" required />
+      </label>
+      <label>
+        {{ textos.ofertaTelefono }}
+        <input name="telefono" type="tel" [(ngModel)]="visitante.telefono" autocomplete="tel" maxlength="20" required />
+      </label>
+      <label>
+        {{ textos.ofertaCorreo }}
+        <input name="correo" type="email" [(ngModel)]="visitante.correo" autocomplete="email" maxlength="120" required />
+      </label>
+      @if (errorOferta) {
+        <p class="oferta-error" role="alert">{{ textos.ofertaError }}</p>
+      }
+      <div class="oferta-acciones">
+        <button type="submit" [disabled]="enviandoAviso">{{ textos.ofertaEnviar }}</button>
+        <button type="button" class="secundario" (click)="cancelarOferta()" [disabled]="enviandoAviso">
+          {{ textos.ofertaCancelar }}
+        </button>
+      </div>
+    </form>
+  }
+
   <form class="envio" (ngSubmit)="enviar()">
     <label class="sr-only" for="chat-ia-pregunta">{{ textos.placeholder }}</label>
     <input

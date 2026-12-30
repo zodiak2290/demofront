@@ -1,4 +1,8 @@
-import { IdiomaChat } from "../interfaces/chat.interface";
+import {
+  IdiomaChat,
+  MotivoEscalacion,
+  VisitanteEscalacion,
+} from "../interfaces/chat.interface";
 import {
   CORREOS_PROPIOS,
   MAX_ESCALACIONES_DIA,
@@ -8,11 +12,6 @@ import {
   REGEX_CORREO,
   REGEX_TELEFONO,
 } from "../constantes/chat.constantes";
-
-export type MotivoEscalacion =
-  | "intencion_contacto"
-  | "datos_contacto"
-  | "tema_clave_sin_respuesta";
 
 export interface DeteccionEscalacion {
   motivo: MotivoEscalacion;
@@ -87,6 +86,7 @@ export class EscaladorChat {
     deteccion: DeteccionEscalacion,
     pregunta: string,
     idioma: IdiomaChat,
+    visitante: VisitanteEscalacion,
     ahora: number = Date.now(),
   ): Promise<boolean> {
     if (!this.apiKey || !this.destino || !this.remitente) {
@@ -112,9 +112,10 @@ export class EscaladorChat {
       "",
       `Motivo: ${ETIQUETAS_MOTIVO[deteccion.motivo]}`,
       `Idioma: ${idioma}`,
-      deteccion.correoVisitante
-        ? `Correo del visitante: ${deteccion.correoVisitante}`
-        : "El visitante no dejó correo.",
+      `Nombre del visitante: ${visitante.nombre}`,
+      `Número del visitante: ${visitante.telefono}`,
+      `Correo del visitante: ${visitante.correo}`,
+      "El visitante confirmó el envío de este aviso.",
       "",
       "Mensaje del visitante:",
       pregunta,
@@ -129,8 +130,8 @@ export class EscaladorChat {
         body: JSON.stringify({
           from: `Chat IA <${this.remitente}>`,
           to: [this.destino],
-          reply_to: deteccion.correoVisitante,
-          subject: `[Chat IA] ${ETIQUETAS_MOTIVO[deteccion.motivo]}`,
+          reply_to: visitante.correo,
+          subject: `[Chat IA] ${ETIQUETAS_MOTIVO[deteccion.motivo]} — ${visitante.nombre}`,
           text: lineas.join("\n"),
         }),
         signal: AbortSignal.timeout(5000),

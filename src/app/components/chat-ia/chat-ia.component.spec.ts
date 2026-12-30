@@ -10,7 +10,7 @@ describe('ChatIaComponent', () => {
   let chat: jasmine.SpyObj<ChatIaService>;
 
   beforeEach(async () => {
-    chat = jasmine.createSpyObj<ChatIaService>('ChatIaService', ['preguntar']);
+    chat = jasmine.createSpyObj<ChatIaService>('ChatIaService', ['preguntar', 'escalar']);
     chat.preguntar.and.returnValue(
       of({
         respuesta: 'Sí, en banca.',
@@ -48,12 +48,45 @@ describe('ChatIaComponent', () => {
     expect(component.mensajes[1].fuentes?.length).toBe(1);
   });
 
-  it('should mark the answer when the escalation email was sent', () => {
+  it('should offer escalation without sending anything', () => {
     chat.preguntar.and.returnValue(
-      of({ respuesta: 'Claro.', fuentes: [], escalado: true }),
+      of({
+        respuesta: 'Claro.',
+        fuentes: [],
+        escalado: false,
+        ofertaEscalacion: { motivo: 'intencion_contacto' },
+      }),
     );
     component.enviar('Quiero agendar una entrevista con Alberto');
-    expect(component.mensajes[1].escalado).toBeTrue();
+    expect(component.oferta).toBeTruthy();
+    expect(chat.escalar).not.toHaveBeenCalled();
+  });
+
+  it('should send the notice only after visitor confirms with name, number and email', () => {
+    chat.preguntar.and.returnValue(
+      of({
+        respuesta: 'Claro.',
+        fuentes: [],
+        ofertaEscalacion: { motivo: 'intencion_contacto' },
+      }),
+    );
+    chat.escalar.and.returnValue(
+      of({ respuesta: 'Aviso enviado a Alberto.', escalado: true }),
+    );
+    component.enviar('Quiero agendar una entrevista con Alberto');
+    component.visitante = {
+      nombre: 'Ana Reclutadora',
+      telefono: '+52 951 000 0000',
+      correo: 'ana@empresa.com',
+    };
+    component.confirmarAviso();
+    expect(chat.escalar).toHaveBeenCalledWith(
+      'Quiero agendar una entrevista con Alberto',
+      'es',
+      component.visitante,
+    );
+    expect(component.oferta).toBeNull();
+    expect(component.mensajes.at(-1)?.escalado).toBeTrue();
   });
 
   it('should show an error message when the proxy fails', () => {
