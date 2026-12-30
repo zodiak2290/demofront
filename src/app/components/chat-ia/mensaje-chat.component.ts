@@ -13,6 +13,9 @@ import { MensajeChat } from './interfaces/chat.interface';
   >
     <span class="autor">{{ autor }}</span>
     <p>{{ mensaje.texto }}</p>
+    @if (mensaje.escalado) {
+      <p class="escalado">{{ etiquetaEscalado }}</p>
+    }
     @if (mensaje.fuentes?.length) {
       <p class="fuentes">
         <span class="fuentes-titulo">{{ etiquetaFuentes }}:</span>
@@ -54,6 +57,12 @@ import { MensajeChat } from './interfaces/chat.interface';
         line-height: 1.55;
         white-space: pre-wrap;
       }
+      .escalado {
+        margin-top: 0.55rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #166534;
+      }
       .fuentes {
         display: flex;
         flex-wrap: wrap;
@@ -83,4 +92,5 @@ export class MensajeChatComponent {
   @Input({ required: true }) mensaje!: MensajeChat;
   @Input() autor = '';
   @Input() etiquetaFuentes = 'Fuentes';
+  @Input() etiquetaEscalado = 'Aviso enviado a Alberto';
 }

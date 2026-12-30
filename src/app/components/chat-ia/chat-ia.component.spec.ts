@@ -48,6 +48,14 @@ describe('ChatIaComponent', () => {
     expect(component.mensajes[1].fuentes?.length).toBe(1);
   });
 
+  it('should mark the answer when the escalation email was sent', () => {
+    chat.preguntar.and.returnValue(
+      of({ respuesta: 'Claro.', fuentes: [], escalado: true }),
+    );
+    component.enviar('Quiero agendar una entrevista con Alberto');
+    expect(component.mensajes[1].escalado).toBeTrue();
+  });
+
   it('should show an error message when the proxy fails', () => {
     chat.preguntar.and.returnValue(throwError(() => new Error('down')));
     component.enviar('¿Qué stack domina?');

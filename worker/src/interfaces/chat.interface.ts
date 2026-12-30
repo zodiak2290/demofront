@@ -14,6 +14,8 @@ export interface FuenteChat {
 export interface RespuestaChat {
   respuesta: string;
   fuentes: FuenteChat[];
+  /** Spec 022: true solo si el correo de escalación se envió de verdad. */
+  escalado: boolean;
 }
 
 /** Fragmento recuperado de Vectorize con su metadato de fuente. */
@@ -50,6 +52,11 @@ export interface EntornoWorker {
   GEMINI_API_KEY: string;
   /** Variable opcional de wrangler.toml. */
   GEMINI_MODEL?: string;
+  /** Secreto spec 022: `wrangler secret put RESEND_API_KEY`. */
+  RESEND_API_KEY?: string;
+  /** Variables de wrangler.toml para la escalación (spec 022). */
+  ESCALACION_DESTINO?: string;
+  ESCALACION_REMITENTE?: string;
   AI: BindingAi;
   VECTORIZE: BindingVectorize;
 }

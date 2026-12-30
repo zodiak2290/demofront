@@ -1,4 +1,4 @@
-# Chat IA — Cloudflare Worker proxy con RAG (specs 006 y 021)
+# Chat IA — Cloudflare Worker proxy con RAG (specs 006, 021 y 022)
 
 Proxy entre el chat de `/home` y Gemini, alternativa sin plan Blaze a la
 Cloud Function de `functions/`. La API key vive solo como secreto del
@@ -6,7 +6,7 @@ Worker; nunca en el cliente ni en este repo. Capa gratuita de Cloudflare,
 sin tarjeta.
 
 Contrato: `POST { pregunta: string, idioma: 'es' | 'en' }` →
-`{ respuesta: string, fuentes: [{ documento, seccion, url? }] }`.
+`{ respuesta, fuentes: [{ documento, seccion, url? }], escalado }`.
 
 RAG (spec 021): los documentos de `worker/fuentes/` (perfil, CV ES/EN,
 proyectos; sin datos privados) se parten en fragmentos, se vectorizan con
@@ -100,3 +100,24 @@ Opcional: cambiar el modelo editando `GEMINI_MODEL` en `wrangler.toml`
 Si algún día se activa Blaze, la Cloud Function de `functions/` sigue
 disponible: basta volver `chatIaUrl` a `/api/chat-ia`. No usar ambos
 proxies a la vez.
+
+
+## Escalación a Alberto (spec 022)
+
+Solo tres casos envían correo a Alberto: intención explícita de
+contratar/entrevistar/agendar, datos de contacto dejados a propósito
+por el visitante, o tema clave (disponibilidad, salario, contrato,
+visa, reubicación, horario, proceso de entrevista) sin respuesta en
+las fuentes. Todo lo demás no escala. Topes: 1 por IP cada 24 h y 5
+al día. Sin configurar, el chat responde igual y no afirma haber
+avisado.
+
+Para activarla: cuenta gratuita en Resend, verificar el dominio
+`albertomartinez.dev` (registros DNS en Porkbun, sin tocar Firebase
+ni Zoho) y cargar la key como secreto:
+
+```bash
+cd worker
+npx wrangler secret put RESEND_API_KEY
+npx wrangler deploy
+```

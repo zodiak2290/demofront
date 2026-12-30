@@ -56,11 +56,11 @@ export class ChatIaComponent {
     this.borrador = '';
     this.cargando = true;
     this.chat.preguntar({ pregunta, idioma: this.idioma }).subscribe({
-      next: ({ respuesta, fuentes }) => {
+      next: ({ respuesta, fuentes, escalado }) => {
         this.cargando = false;
         this.mensajes = [
           ...this.mensajes,
-          { rol: 'asistente', texto: respuesta, fuentes: fuentes ?? [] },
+          { rol: 'asistente', texto: respuesta, fuentes: fuentes ?? [], escalado: !!escalado },
         ];
       },
       error: (error: unknown) => {

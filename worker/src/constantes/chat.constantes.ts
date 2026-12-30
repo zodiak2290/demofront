@@ -67,3 +67,58 @@ export const RESPUESTA_SIN_DATO: Record<'es' | 'en', string> = {
   es: 'No tengo ese dato en el perfil de Alberto. Para confirmarlo, contacta a Alberto por los canales públicos de su portafolio o LinkedIn.',
   en: "I don't have that information in Alberto's profile. To confirm it, contact Alberto through the public channels on his portfolio or LinkedIn.",
 };
+
+/**
+ * Escalación a Alberto (spec 022): solo tres disparadores muy
+ * específicos. Patrones sobre texto normalizado (minúsculas, sin
+ * acentos). Preguntar cómo contactarlo NO escala.
+ */
+export const MAX_ESCALACIONES_DIA = 5;
+
+export const PATRONES_INTENCION: RegExp[] = [
+  /\b(quiero|quisiera|me gustaria|necesito)\b[^.]{0,40}\b(contratar|entrevistar|agendar|hablar con|contactar)\b/,
+  /\b(tenemos|tengo|hay)\b[^.]{0,30}\b(vacante|oferta|proyecto|puesto)\b[^.]{0,30}\bpara (alberto|el|ti)\b/,
+  /\bagendar\b[^.]{0,30}\b(entrevista|llamada|reunion)\b/,
+  /\bcontratarlo\b|\bcontratar a alberto\b|\bhacerle una oferta\b/,
+  /\b(we|i)\b[^.]{0,30}\b(want|would like|need) to (hire|interview|schedule|talk|contact)\b/,
+  /\bschedule\b[^.]{0,30}\b(interview|call|meeting)\b/,
+  /\b(we have|i have)\b[^.]{0,30}\b(job|role|position|project|offer)\b[^.]{0,30}\bfor (alberto|him|you)\b/,
+  /\bhire (alberto|him|you)\b/,
+];
+
+/** Frases con las que el visitante deja sus datos a propósito. */
+export const PATRONES_CONTACTO: RegExp[] = [
+  /\b(mi correo|mi email|mi mail|mi telefono|mi whatsapp|escribeme|contactame|llamame)\b/,
+  /\b(my email|my phone|my whatsapp|reach me|contact me|email me|call me)\b/,
+];
+
+/** Temas clave: solo escalan si el RAG no encontró respuesta. */
+export const PATRONES_TEMA_CLAVE: RegExp[] = [
+  /\b(disponibilidad|cuando puede empezar|fecha de inicio|notice period|preaviso)\b/,
+  /\b(salario|tarifa|salary|rate|compensacion|pretension)\b/,
+  /\b(tipo de contrato|contract type|factura|invoice|nomina|payroll)\b/,
+  /\b(visa|permiso de trabajo|work permit|autorizacion para trabajar|work authorization)\b/,
+  /\b(reubic|relocat|zona horaria|timezone|horario de trabajo|working hours)\b/,
+  /\b(proceso de entrevista|interview process)\b/,
+];
+
+export const REGEX_CORREO =
+  /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+export const REGEX_TELEFONO = /\+?\d[\d\s-]{7,}\d/;
+
+/** Correos de Alberto: mencionarlos no es dejar datos de contacto. */
+export const CORREOS_PROPIOS = [
+  'contacto@albertomartinez.dev',
+  'albon_marvel@hotmail.com',
+  'albon.marvel2290@gmail.com',
+];
+
+export const AVISO_ESCALADO: Record<'es' | 'en', string> = {
+  es: 'Ya le avisé a Alberto por correo para que te responda directamente.',
+  en: 'I have emailed Alberto so he can reply to you directly.',
+};
+
+export const AVISO_SIN_ESCALAR: Record<'es' | 'en', string> = {
+  es: 'Para avanzar, contacta a Alberto por los canales públicos de su portafolio o LinkedIn.',
+  en: 'To move forward, contact Alberto through the public channels on his portfolio or LinkedIn.',
+};

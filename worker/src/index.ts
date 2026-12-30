@@ -3,6 +3,7 @@ import { GeminiProveedor } from "./clases/gemini-proveedor";
 import { LimitadorTasa } from "./clases/limitador-tasa";
 import { ManejadorChat } from "./clases/manejador-chat";
 import { BuscadorRag } from "./clases/buscador-rag";
+import { EscaladorChat } from "./clases/escalador-chat";
 import {
   MAX_PREGUNTAS_POR_DIA,
   MAX_PREGUNTAS_POR_MINUTO,
@@ -16,6 +17,10 @@ const limitador = new LimitadorTasa(
   MAX_PREGUNTAS_POR_MINUTO,
   MAX_PREGUNTAS_POR_DIA,
 );
+// Spec 022: un solo escalador por isolate para que los topes anti-spam
+// (1 por IP/24 h, máximo diario) se compartan entre peticiones. La API
+// key llega por env en cada petición; se guarda solo en esta instancia.
+let escalador: EscaladorChat | null = null;
 
 function cabecerasCors(origen: string | null): Record<string, string> {
   if (!origen || !ORIGENES_PERMITIDOS.includes(origen)) {
@@ -45,9 +50,9 @@ function responderJson(
 }
 
 /**
- * Proxy del chat IA con RAG (specs 006 y 021), sin Blaze.
+ * Proxy del chat IA con RAG (specs 006, 021 y 022), sin Blaze.
  * Contrato: POST { pregunta: string, idioma: 'es' | 'en' }
- *        -> { respuesta: string, fuentes: [{ documento, seccion, url? }] }
+ *        -> { respuesta, fuentes: [{ documento, seccion, url? }], escalado }
  */
 export default {
   async fetch(request: Request, env: EntornoWorker): Promise<Response> {
@@ -71,10 +76,16 @@ export default {
       env.GEMINI_API_KEY,
       env.GEMINI_MODEL ?? MODELO_POR_DEFECTO,
     );
+    escalador ??= new EscaladorChat(
+      env.RESEND_API_KEY,
+      env.ESCALACION_DESTINO,
+      env.ESCALACION_REMITENTE,
+    );
     const manejador = new ManejadorChat(
       proveedor,
       limitador,
       new BuscadorRag(env.AI, env.VECTORIZE),
+      escalador,
     );
     const ip = request.headers.get("CF-Connecting-IP") ?? "desconocida";
     const resultado = await manejador.atender(ip, cuerpo);

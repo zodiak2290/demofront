@@ -6,11 +6,14 @@ import {
   RespuestaChat,
 } from "../interfaces/chat.interface";
 import {
+  AVISO_ESCALADO,
+  AVISO_SIN_ESCALAR,
   MAX_CARACTERES_PREGUNTA,
   RESPUESTA_SIN_DATO,
   promptSistema,
 } from "../constantes/chat.constantes";
 import { LimitadorTasa } from "./limitador-tasa";
+import { detectarEscalacion, EscaladorChat } from "./escalador-chat";
 
 export interface ResultadoChat {
   estado: number;
@@ -27,6 +30,7 @@ export class ManejadorChat {
     private proveedor: ProveedorModelo,
     private limitador: LimitadorTasa,
     private buscador: BuscadorFragmentos,
+    private escalador: EscaladorChat,
   ) {}
 
   async atender(ip: string, cuerpo: unknown): Promise<ResultadoChat> {
@@ -44,23 +48,44 @@ export class ManejadorChat {
       return { estado: 429, cuerpo: { error: "limite_alcanzado" } };
     }
     const idiomaSeguro: IdiomaChat = idioma === "en" ? "en" : "es";
+    const texto = pregunta.trim();
     try {
-      const fragmentos = await this.buscador.buscar(pregunta.trim());
+      const fragmentos = await this.buscador.buscar(texto);
+      // Spec 022: escalar solo en los tres casos específicos; el tema
+      // clave exige que el RAG ya haya buscado sin encontrar respuesta.
+      const deteccion = detectarEscalacion(texto, !fragmentos.length);
+      const escalado = deteccion
+        ? await this.escalador.escalar(ip, deteccion, texto, idiomaSeguro)
+        : false;
+      const aviso = deteccion
+        ? escalado
+          ? AVISO_ESCALADO[idiomaSeguro]
+          : AVISO_SIN_ESCALAR[idiomaSeguro]
+        : null;
       if (!fragmentos.length) {
         // Fallback honesto: sin fragmentos relevantes no se inventa
         // y ni siquiera se llama al modelo.
+        const base = RESPUESTA_SIN_DATO[idiomaSeguro];
         return {
           estado: 200,
-          cuerpo: { respuesta: RESPUESTA_SIN_DATO[idiomaSeguro], fuentes: [] },
+          cuerpo: {
+            respuesta: aviso ? `${base} ${aviso}` : base,
+            fuentes: [],
+            escalado,
+          },
         };
       }
       const respuesta = await this.proveedor.responder(
         promptSistema(idiomaSeguro, fragmentos),
-        pregunta.trim(),
+        texto,
       );
       return {
         estado: 200,
-        cuerpo: { respuesta, fuentes: this.fuentesUnicas(fragmentos) },
+        cuerpo: {
+          respuesta: aviso ? `${respuesta}\n\n${aviso}` : respuesta,
+          fuentes: this.fuentesUnicas(fragmentos),
+          escalado,
+        },
       };
     } catch {
       // Error genérico: nunca filtrar detalles internos ni la key.

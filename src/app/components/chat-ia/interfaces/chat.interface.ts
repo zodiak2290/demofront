@@ -12,6 +12,8 @@ export interface MensajeChat {
   rol: RolMensaje;
   texto: string;
   fuentes?: FuenteChat[];
+  /** Spec 022: true solo si el correo de escalación se envió. */
+  escalado?: boolean;
 }
 
 export interface PreguntaChat {
@@ -22,6 +24,7 @@ export interface PreguntaChat {
 export interface RespuestaChat {
   respuesta: string;
   fuentes?: FuenteChat[];
+  escalado?: boolean;
 }
 
 export interface TextosChat {
@@ -38,6 +41,7 @@ export interface TextosChat {
   tu: string;
   asistente: string;
   fuentes: string;
+  avisoEscalado: string;
   comoFuncionaTitulo: string;
   comoFunciona: string;
 }
